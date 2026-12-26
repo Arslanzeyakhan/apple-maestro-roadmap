@@ -1,0 +1,1858 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:,">
+<title>Zero to Apple Maestro: Core ML, iOS, System Design, DevOps &amp; Cybersecurity Architect</title>
+<meta name="description" content="A free 90-day milestone path — Beginner, then Deep, then Maestro — across iOS, Core ML, system design, DevOps and cybersecurity. About 60 minutes a day for 3 months.">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#09090B; --surface:#121318; --surface2:#171922; --border:rgba(255,255,255,.34);--line:#000;--ink:#fff;
+  --text:#F5F5F7; --muted:#A1A1AA; --faint:#86868B;
+  --ios:#0A84FF; --ml:#BF5AF2; --sys:#FF9F0A; --devops:#64D2FF; --cyber:#30D158;
+  --spring:cubic-bezier(.22,1,.36,1); color-scheme:dark;
+}
+html[data-theme="light"]{
+  --bg:#F5F5F7; --surface:#FFFFFF; --surface2:#ECECF1; --border:rgba(0,0,0,.72);--line:#111;--ink:#111;
+  --text:#1D1D1F; --muted:#515154; --faint:#6E6E73; color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+.mono{font-family:"JetBrains Mono","SF Mono",ui-monospace,monospace}
+.card{background:var(--surface);border:2px solid var(--border);border-radius:20px;box-shadow:6px 6px 0 rgba(0,0,0,.55)}
+.spot{position:relative;overflow:hidden}
+.spot::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s var(--spring);
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.09),transparent 65%)}
+html[data-theme="light"] .spot::before{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(10,132,255,.10),transparent 65%)}
+.spot:hover::before{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:.65rem 1.1rem;
+  border-radius:999px;font-weight:600;font-size:.925rem;border:2px solid var(--border);
+  background:var(--surface2);color:var(--text);cursor:pointer;text-decoration:none;
+  transition:transform .25s var(--spring),background .25s,border-color .25s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--ios);border-color:transparent;color:#fff}
+.btn-primary:hover{background:#0071E3}
+.chip{display:inline-flex;align-items:center;gap:.35rem;min-height:36px;padding:.3rem .8rem;border-radius:999px;
+  border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:.82rem;font-weight:600;cursor:pointer;
+  transition:all .25s var(--spring)}
+.chip[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:transparent}
+.tag{display:inline-flex;align-items:center;padding:.18rem .55rem;border-radius:6px;font-size:.68rem;font-weight:700;letter-spacing:.04em}
+.meter{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.meter>i{display:block;height:100%;width:0;border-radius:99px;transition:width .8s var(--spring)}
+/* chapter map beam */
+.mapwrap{position:relative}
+.beam{position:absolute;left:27px;top:12px;bottom:12px;width:3px;border-radius:99px;background:var(--surface2)}
+.beam>i{display:block;width:100%;height:0;border-radius:99px;background:linear-gradient(180deg,var(--ios),var(--sys),var(--devops),var(--ml),var(--cyber));transition:height 1s var(--spring)}
+@media(min-width:900px){.beam{left:50%;transform:translateX(-50%)}}
+.node{position:relative;display:flex;gap:1rem;width:100%;text-align:left;cursor:pointer;background:none;border:none;color:inherit;padding:0;font:inherit}
+.node .dot{flex:none;width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-weight:800;font-size:1.05rem;
+  background:var(--surface);border:1.5px solid var(--border);z-index:1;transition:all .4s var(--spring)}
+.node:hover .dot{transform:scale(1.06)}
+.node.done .dot{color:#fff;border-color:transparent}
+.node .body{flex:1}
+@media(min-width:900px){
+  .node{width:calc(50% - 44px)}
+  .node:nth-child(odd){margin-right:auto;flex-direction:row-reverse;text-align:right}
+  .node:nth-child(even){margin-left:auto}
+  .node:nth-child(odd) .meta{justify-content:flex-end}
+}
+/* drawer + modal */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .35s;z-index:60}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{border-left:3px solid var(--border);position:fixed;top:0;right:0;height:100dvh;width:min(560px,100vw);z-index:70;overflow-y:auto;
+  background:var(--surface);border-left:1px solid var(--border);transform:translateX(105%);transition:transform .55s var(--spring);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.drawer.open{transform:none}
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:end center;padding:0;pointer-events:none}
+.modal .sheet{width:min(680px,100vw);max-height:92dvh;overflow-y:auto;background:var(--surface);border:1px solid var(--border);
+  border-radius:24px 24px 0 0;transform:translateY(105%);transition:transform .55s var(--spring);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+@media(min-width:720px){.modal{place-items:center;padding:1rem}.modal .sheet{border-radius:24px}}
+.modal.open{pointer-events:auto}.modal.open .sheet{transform:none}
+/* skill checkbox */
+.skill{display:flex;gap:.8rem;align-items:flex-start;width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit;
+  background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:.85rem 1rem;min-height:52px;transition:all .3s var(--spring)}
+.skill .box{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--faint);display:grid;place-items:center;color:transparent;transition:all .3s var(--spring);margin-top:1px}
+.skill[aria-checked="true"] .box{background:var(--cyber);border-color:transparent;color:#fff}
+.skill[aria-checked="true"] .lbl{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+.reslink{display:flex;align-items:center;gap:.7rem;min-height:52px;padding:.7rem .9rem;border-radius:14px;border:1px solid var(--border);
+  background:var(--surface2);color:var(--text);text-decoration:none;transition:all .25s var(--spring)}
+.reslink:hover{border-color:var(--ios);transform:translateX(3px)}
+input[type="text"],select{background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:12px;
+  min-height:48px;padding:.65rem .9rem;font:inherit;width:100%}
+input[type="range"]{width:100%;accent-color:var(--ml);min-height:44px}
+.bar-row{display:grid;grid-template-columns:110px 1fr 64px;gap:.6rem;align-items:center;font-size:.82rem}
+@media(max-width:480px){.bar-row{grid-template-columns:88px 1fr 56px}}
+.particle{position:fixed;width:8px;height:8px;border-radius:2px;z-index:100;pointer-events:none}
+.shimmer{position:relative;overflow:hidden}
+.shimmer::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%);
+  transform:translateX(-120%);animation:shim 2.8s var(--spring) infinite}
+@keyframes shim{to{transform:translateX(120%)}}
+.pulse-dot{flex:none;width:9px;height:9px;border-radius:99px;background:var(--cyber);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(48,209,88,.5)}70%{box-shadow:0 0 0 9px rgba(48,209,88,0)}100%{box-shadow:0 0 0 0 rgba(48,209,88,0)}}
+.step-num{flex:none;width:34px;height:34px;border-radius:99px;display:grid;place-items:center;font-weight:800;background:var(--ios);color:#fff}
+code.k{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:.08rem .4rem;font-family:"JetBrains Mono",monospace;font-size:.85em}
+:focus-visible{outline:2px solid var(--ios);outline-offset:2px}
+/* Layout utilities baked in so the page renders identically with or without the Tailwind CDN */
+h1,h2,h3,p{margin:0}
+.block{display:block}.hidden{display:none}.flex{display:flex}.grid{display:grid}.flex-col{flex-direction:column}
+.flex-wrap{flex-wrap:wrap}.flex-1{flex:1}.items-center{align-items:center}.items-start{align-items:flex-start}
+.items-end{align-items:flex-end}.items-baseline{align-items:baseline}.justify-between{justify-content:space-between}
+.gap-1{gap:.25rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}
+.gap-x-6{column-gap:1.5rem}.gap-x-8{column-gap:2rem}.gap-y-4{row-gap:1rem}
+.grid-cols-2{grid-template-columns:repeat(2,1fr)}.grid-cols-3{grid-template-columns:repeat(3,1fr)}
+.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-6xl{max-width:72rem}.mx-auto{margin-left:auto;margin-right:auto}
+.ml-auto{margin-left:auto}.ml-4{margin-left:1rem}.m-0{margin:0}
+.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}
+.mt-6{margin-top:1.5rem}.mt-7{margin-top:1.75rem}.mt-8{margin-top:2rem}.mt-9{margin-top:2.25rem}.mt-10{margin-top:2.5rem}
+.p-0{padding:0}.p-3{padding:.75rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}
+.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}
+.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}
+.py-8{padding-top:2rem;padding-bottom:2rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-12{padding-top:3rem;padding-bottom:3rem}
+.pt-12{padding-top:3rem}.pb-10{padding-bottom:2.5rem}
+.h-16{height:4rem}.w-5{width:1.25rem}.w-full{width:100%}
+.sticky{position:sticky}.fixed{position:fixed}.top-0{top:0}.z-50{z-index:50}
+.text-xs{font-size:.75rem}.text-sm{font-size:.875rem}.text-lg{font-size:1.125rem}.text-xl{font-size:1.25rem}
+.text-2xl{font-size:1.5rem}.text-3xl{font-size:1.875rem}.text-4xl{font-size:2.25rem}
+.font-medium{font-weight:500}.font-semibold{font-weight:600}.font-bold{font-weight:700}.font-extrabold{font-weight:800}
+.tracking-tight{letter-spacing:-.025em}.tracking-widest{letter-spacing:.1em}
+.leading-relaxed{line-height:1.625}.text-center{text-align:center}.text-right{text-align:right}
+.no-underline{text-decoration:none}.list-none{list-style:none}.break-all{word-break:break-all}
+.rounded-full{border-radius:999px}.rounded-xl{border-radius:.75rem}.tabular-nums{font-variant-numeric:tabular-nums}
+.shadow-2xl{box-shadow:0 25px 50px -12px rgba(0,0,0,.5)}
+.left-1\/2{left:50%}#toast{z-index:90}
+[class~="text-[15px]"]{font-size:15px}[class~="leading-[1.04]"]{line-height:1.04}
+@media(min-width:640px){.sm\:block{display:block}.sm\:inline{display:inline}.sm\:grid-cols-2{grid-template-columns:repeat(2,1fr)}
+ .sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:pt-16{padding-top:4rem}
+ .sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-base{font-size:1rem}}
+@media(min-width:768px){.md\:flex{display:flex}}
+@media(min-width:1024px){.lg\:grid-cols-3{grid-template-columns:repeat(3,1fr)}.lg\:grid-cols-5{grid-template-columns:repeat(5,1fr)}}
+
+/* ===== PHASE 4 interaction layer ===== */
+html{scroll-padding-top:84px}
+body{overflow-x:hidden}
+a,button{-webkit-tap-highlight-color:transparent}
+.btn{box-shadow:4px 4px 0 rgba(0,0,0,.55)}
+.btn:hover{transform:translate(-1px,-2px);box-shadow:6px 6px 0 rgba(0,0,0,.55)}
+.chip{border-width:2px;min-height:44px}
+.chip:hover{transform:translateY(-2px);border-color:var(--text)}
+.cta{display:inline-flex;align-items:center;gap:.4rem;margin-top:.9rem;font-weight:800;font-size:.85rem;
+ padding:.45rem .8rem;border:2px solid currentColor;border-radius:999px;transition:all .3s var(--spring)}
+.node:hover .cta,.cert-card:hover .cta,.lab-card:hover .cta,.link-row:hover .cta{transform:translateX(6px);background:var(--text);color:var(--bg)}
+#cursorRing{position:fixed;left:0;top:0;width:54px;height:54px;border:2px solid var(--text);border-radius:50%;
+ pointer-events:none;z-index:120;display:grid;place-items:center;opacity:0;will-change:transform;
+ font:700 9px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--bg);background:transparent;transition:opacity .25s,background .25s,color .25s}
+#cursorRing.on{opacity:1}
+#cursorRing.hot{background:var(--text);color:var(--bg)}
+@media(pointer:coarse){#cursorRing{display:none}}
+#wipe{position:fixed;inset:0;z-index:110;pointer-events:none;display:flex}
+#wipe i{flex:1;background:var(--ios);transform:scaleY(0);transform-origin:top}
+#wipe i:nth-child(2){background:var(--ml)}#wipe i:nth-child(3){background:var(--sys)}
+#wipe i:nth-child(4){background:var(--devops)}#wipe i:nth-child(5){background:var(--cyber)}
+#wipe.go i{animation:wipeIn .55s var(--spring) forwards}
+#wipe.go i:nth-child(2){animation-delay:.05s}#wipe.go i:nth-child(3){animation-delay:.1s}
+#wipe.go i:nth-child(4){animation-delay:.15s}#wipe.go i:nth-child(5){animation-delay:.2s}
+@keyframes wipeIn{0%{transform:scaleY(0);transform-origin:top}45%,55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.hero{position:relative;height:calc(100dvh - 70px);min-height:600px;display:flex;flex-direction:column;justify-content:center;
+ overflow:hidden;border-bottom:3px solid var(--border);padding:2.5rem 1rem 6.5rem}
+.hero-grid{position:absolute;inset:-12%;pointer-events:none;opacity:.5;will-change:transform;
+ background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+ background-size:56px 56px;mask-image:radial-gradient(70% 60% at 50% 42%,#000 30%,transparent 100%)}
+.hero-ring{position:absolute;border:2px solid var(--border);border-radius:50%;pointer-events:none;will-change:transform}
+.hero-inner{position:relative;z-index:2;width:min(72rem,100%);margin:0 auto;display:grid;gap:1.5rem;align-items:center}
+@media(min-width:960px){.hero-inner{grid-template-columns:1.05fr .95fr}}
+.hero-title{font-size:clamp(2.7rem,8.5vw,5.4rem);line-height:.98;font-weight:900;letter-spacing:-.035em}
+.hero-title .word{display:inline-block;white-space:nowrap}
+.hero-title .ltr{display:inline-block;will-change:transform;transition:color .2s}
+.hero-title .ltr:hover{color:var(--ml)}
+.hero-title .accent{color:var(--ml)}
+#heroCanvasWrap{position:relative;border:3px solid var(--border);border-radius:24px;background:var(--surface);
+ box-shadow:10px 10px 0 rgba(0,0,0,.6);overflow:hidden;min-height:340px;cursor:grab;touch-action:pan-y}
+#heroCanvasWrap:active{cursor:grabbing}
+#heroCanvas{display:block;width:100%;height:min(420px,54dvh)}
+@media(max-width:640px){#heroCanvas{height:320px}}
+.canvas-tag{position:absolute;left:12px;top:12px;z-index:2;background:var(--bg);color:var(--text);
+ border:2px solid var(--border);border-radius:999px;padding:.4rem .75rem;font:700 .72rem "JetBrains Mono",monospace}
+.canvas-tag.b{top:auto;bottom:12px}
+.scroll-prompt{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;
+ align-items:center;gap:2px;background:var(--text);color:var(--bg);border:3px solid var(--border);border-radius:999px;
+ padding:.7rem 1.4rem;font-weight:900;font-size:1rem;cursor:pointer;box-shadow:5px 5px 0 rgba(0,0,0,.6);min-height:56px}
+.scroll-prompt:hover{transform:translateX(-50%) translateY(-3px)}
+.scroll-prompt .arrow{display:block;font-size:1.3rem;line-height:1;animation:bob 1.4s var(--spring) infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.float-chip{position:absolute;z-index:2;background:var(--surface);color:var(--text);border:2px solid var(--border);
+ border-radius:999px;padding:.5rem .85rem;font:700 .75rem "JetBrains Mono",monospace;cursor:pointer;box-shadow:4px 4px 0 rgba(0,0,0,.55);will-change:transform}
+.float-chip:hover{transform:translateY(-3px) scale(1.04)}
+@media(max-width:1279px){.float-chip{display:none}}
+@media(max-width:640px){
+ header .brand{font-size:.82rem!important;white-space:nowrap}
+ #themeBtn{padding:.55rem .6rem!important}
+ #themeBtn .theme-word{display:none}
+ #goLiveBtn{padding:.55rem .7rem!important;white-space:nowrap;font-size:.82rem}
+ #goLiveBtn .golive-long{display:none}
+ .hero{padding-top:1.6rem}
+ .hero-title{font-size:clamp(2.35rem,11.5vw,3.2rem)}
+ .stat-btn{padding:.65rem .55rem}.stat-btn b{font-size:1.2rem}
+ .hero{padding:1.2rem 1rem 6rem}
+ .hero-inner{gap:1rem}
+ .hero-inner p{font-size:1rem!important;line-height:1.45!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ .hero-inner .grid-cols-3{display:none}
+ .hero-inner .btn{padding:.55rem .85rem;font-size:.88rem;min-height:44px}
+ #heroCanvas{height:218px}
+ #heroCanvasWrap{min-height:218px}
+ .hero{min-height:560px}
+ .scroll-prompt{font-size:.92rem;padding:.55rem 1.1rem;bottom:12px}
+}
+.stat-btn{text-align:left;background:var(--surface);border:2px solid var(--border);border-radius:16px;color:var(--text);
+ padding:.8rem 1rem;cursor:pointer;box-shadow:4px 4px 0 rgba(0,0,0,.55);transition:transform .3s var(--spring)}
+.stat-btn:hover{transform:translateY(-4px) rotate(-1deg)}
+.stat-btn b{font-size:1.5rem;display:block}
+.reveal{transform:translateY(26px);opacity:1;transition:transform .55s var(--spring)}
+.reveal.in{transform:none}
+h2.react,h3.react{transition:transform .35s var(--spring);display:inline-block}
+h2.react:hover,h3.react:hover{transform:translateX(6px) skewX(-3deg)}
+.rail-wrap{position:relative}
+#chapterMap{display:flex!important;flex-direction:row!important;gap:1.1rem;overflow-x:auto;scroll-snap-type:x mandatory;
+ padding:.6rem .4rem 1.4rem;cursor:grab;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+#chapterMap:active{cursor:grabbing}
+#chapterMap .node{flex:0 0 min(400px,84vw);scroll-snap-align:start;width:auto!important;margin:0!important;flex-direction:column!important;text-align:left!important}
+#chapterMap .node .body{width:100%}
+#chapterMap .node .meta{justify-content:flex-start!important}
+.node .preview{height:120px;border:2px solid var(--border);border-radius:14px;margin-bottom:1rem;position:relative;overflow:hidden;background:var(--surface2)}
+.node .preview i{position:absolute;border-radius:50%;border:2px solid currentColor;transition:transform .6s var(--spring)}
+.node:hover .preview i{transform:scale(1.25) rotate(24deg)}
+.node .preview b{position:absolute;right:12px;bottom:6px;font-size:3.2rem;line-height:1;opacity:.9}
+.rail-btns{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.cert-card{transition:transform .35s var(--spring)}
+.cert-card:hover{transform:translateY(-6px) rotate(-.5deg)}
+.link-row{position:relative;display:flex;align-items:center;gap:1rem;width:100%;text-align:left;text-decoration:none;color:var(--text);
+ background:var(--surface);border:2px solid var(--border);border-radius:18px;padding:1.1rem 1.2rem;overflow:hidden;isolation:isolate;min-height:76px}
+.link-row::before{content:"";position:absolute;inset:0;background:var(--flood,var(--ios));transform:scaleX(0);transform-origin:left;transition:transform .45s var(--spring);z-index:-1}
+.link-row:hover::before,.link-row:focus-visible::before{transform:scaleX(1)}
+.link-row:hover,.link-row:focus-visible{color:#fff}
+.link-row .arr{margin-left:auto;font-size:1.6rem;font-weight:900;transition:transform .35s var(--spring)}
+.link-row:hover .arr{transform:translateX(8px)}
+@media(min-width:1024px){.link-rows{grid-column:span 2}}
+.lab-card{text-align:left;cursor:pointer;color:var(--text);font:inherit;transition:transform .35s var(--spring)}
+.lab-card:hover{transform:translateY(-6px)}
+.lab-card:active{transform:scale(.98)}
+.reslink{border-width:2px}
+.skill{border-width:2px}
+.skill:hover{transform:translateX(4px);border-color:var(--text)}
+header nav a{transition:all .3s var(--spring)}
+header nav a:hover{background:var(--text);color:var(--bg)!important;transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){.scroll-prompt .arrow{animation:none}.reveal{transform:none}#cursorRing{display:none}}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ===== Clarity pass: calmer, easier to scan & tap ===== */
+:root{--border:rgba(255,255,255,.16)}
+html[data-theme="light"]{--border:rgba(0,0,0,.18)}
+body{line-height:1.55;font-size:16px}
+.card{border:1px solid var(--border);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.22)}
+.btn{border:1px solid var(--border);box-shadow:none;font-weight:650}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.chip{border-width:1px}
+#cursorRing,.float-chip,#wipe{display:none!important}
+header{border-bottom:1px solid var(--border)!important}
+.hero{height:auto;min-height:0;padding:3.2rem 1rem 3rem;border-bottom:1px solid var(--border)}
+.hero-grid{opacity:.22}
+.hero-ring{display:none}
+.hero-title{font-size:clamp(2.5rem,6.5vw,4.4rem)}
+#heroCanvasWrap{border:1px solid var(--border);border-radius:20px;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+#heroCanvas{height:min(360px,46dvh)}
+.scroll-prompt{position:static;transform:none;margin:1.6rem auto 0;align-self:center;border:1px solid var(--border);box-shadow:none;font-size:.95rem;min-height:48px}
+.scroll-prompt:hover{transform:translateY(-2px)}
+.stat-btn{border:1px solid var(--border);box-shadow:none}
+.stat-btn:hover{transform:translateY(-2px)}
+section h2{font-size:clamp(1.7rem,4vw,2.3rem)!important;letter-spacing:-.02em}
+section .lede{color:var(--muted);max-width:46rem;margin-top:.55rem;font-size:1.02rem;line-height:1.65}
+.kicker{font:700 .72rem "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:.5rem}
+.rail-btns{display:none!important}
+#chapterMap{display:grid!important;grid-template-columns:1fr;gap:1rem;overflow:visible;padding:.4rem 0 0;cursor:default}
+@media(min-width:700px){#chapterMap{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){#chapterMap{grid-template-columns:1fr 1fr 1fr}}
+#chapterMap .node{flex:none;width:auto!important}
+.node .preview{height:74px;border:1px solid var(--border)}
+.node .preview b{font-size:2.2rem}
+.cta{border-width:1px;font-size:.82rem}
+.link-row{border:1px solid var(--border)}
+.reslink,.skill{border-width:1px}
+.drawer{border-left:1px solid var(--border)}
+#themeBtn{min-width:48px}
+.mobile-nav{display:flex;gap:.4rem;flex-wrap:wrap;padding:.55rem 1rem .7rem;border-top:1px solid var(--border)}
+.mobile-nav a{padding:.5rem .8rem;border:1px solid var(--border);border-radius:999px;color:var(--text);text-decoration:none;font-size:.86rem;font-weight:650;min-height:40px;display:inline-flex;align-items:center}
+@media(min-width:768px){.mobile-nav{display:none}}
+@media(max-width:767px){html{scroll-padding-top:158px}}
+.steps{display:grid;gap:0;border:1px solid var(--border);border-radius:18px;overflow:hidden;background:var(--surface)}
+@media(min-width:820px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{padding:1.25rem}
+.step+.step{border-top:1px solid var(--border)}
+@media(min-width:820px){.step+.step{border-top:0;border-left:1px solid var(--border)}}
+.step .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--surface2);border:1px solid var(--border);margin-bottom:.7rem}
+.continue-bar{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;margin-top:1rem;padding:1.1rem 1.25rem;border:1px solid var(--border);border-radius:18px;background:var(--surface)}
+/* System design */
+.scale-btns{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
+.scale-btn{min-height:48px;padding:.65rem 1rem;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.scale-btn[aria-pressed="true"]{background:var(--sys);border-color:transparent;color:#1a1200}
+.diagram{display:flex;flex-wrap:wrap;align-items:stretch;gap:.45rem;margin-top:1.2rem}
+.dnode{flex:1 1 118px;text-align:center;padding:.85rem .55rem;border-radius:14px;border:1px solid var(--border);background:var(--surface2);color:var(--faint);transition:all .35s var(--spring)}
+.dnode b{display:block;color:inherit;font-size:.92rem}
+.dnode span{font-size:.74rem;line-height:1.35;display:block;margin-top:.2rem}
+.dnode.on{background:rgba(255,159,10,.14);border-color:var(--sys);color:var(--muted)}
+.dnode.on b{color:var(--text)}
+.darrow{align-self:center;color:var(--faint);font-weight:900}
+@media(max-width:640px){.darrow{display:none}.dnode{flex:1 1 42%}}
+.scale-out{display:grid;gap:1rem;margin-top:1.2rem}
+@media(min-width:820px){.scale-out{grid-template-columns:1fr 1fr 1fr}}
+.scale-out>div{border:1px solid var(--border);border-radius:14px;padding:1rem;background:var(--surface2)}
+.scale-out h4{margin:0 0 .4rem;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+.scale-out p{color:var(--muted);font-size:.94rem;line-height:1.6}
+details.block{border:1px solid var(--border);border-radius:14px;background:var(--surface);margin-top:.6rem;overflow:hidden}
+details.block summary{cursor:pointer;list-style:none;padding:1rem 1.1rem;font-weight:750;display:flex;gap:.7rem;align-items:center;min-height:52px}
+details.block summary::-webkit-details-marker{display:none}
+details.block summary .plus{margin-left:auto;color:var(--sys);font-size:1.25rem;font-weight:900}
+details.block[open ] summary .plus{transform:rotate(45deg)}
+details.block .inner{padding:0 1.1rem 1.1rem;color:var(--muted);line-height:1.65;font-size:.96rem}
+details.block .inner strong{color:var(--text)}
+.framework{display:grid;gap:.7rem;margin-top:1.1rem;counter-reset:fw}
+@media(min-width:820px){.framework{grid-template-columns:1fr 1fr}}
+.fw{display:flex;gap:.9rem;border:1px solid var(--border);border-radius:14px;padding:1rem;background:var(--surface)}
+.fw .n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--sys);color:#1a1200;font-weight:900;display:grid;place-items:center}
+.fw p{color:var(--muted);font-size:.93rem;line-height:1.55;margin-top:.2rem}
+.glossary{display:grid;gap:.7rem;margin-top:1.1rem}
+@media(min-width:700px){.glossary{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.glossary{grid-template-columns:repeat(4,1fr)}}
+.glossary div{border-top:3px solid var(--sys);padding:.8rem .2rem 0}
+.glossary dt{font-weight:800}.glossary dd{margin:.3rem 0 0;color:var(--muted);font-size:.9rem;line-height:1.55}
+@media(max-width:640px){
+ .hero{padding:2rem 1rem 2.2rem}
+ .hero-inner p{display:block!important;-webkit-line-clamp:unset}
+ #heroCanvas{height:240px}#heroCanvasWrap{min-height:240px}
+ .hero-inner .grid-cols-3{display:grid}
+}
+
+/* ===== Duolingo-style milestone path + 90-day plan ===== */
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;max-width:640px;margin:1.4rem auto 0}
+.hud>div{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:.8rem .9rem;text-align:center}
+.hud b{display:block;font-size:1.05rem;line-height:1.2}
+.hud span{font:700 .66rem "JetBrains Mono",monospace;letter-spacing:.1em;color:var(--faint);text-transform:uppercase}
+.path-wrap{position:relative;max-width:640px;margin:0 auto;padding:.4rem 0 1rem}
+.path-line{position:absolute;left:50%;top:8px;bottom:8px;width:8px;transform:translateX(-50%);opacity:.85;
+ background:radial-gradient(circle,var(--faint) 3.2px,transparent 3.8px);background-size:8px 24px;background-repeat:repeat-y}
+.unit-banner{position:relative;z-index:2;border-radius:20px;padding:1.15rem 1.3rem;margin:1.7rem 0 .6rem;color:#fff;
+ box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.unit-banner:first-child{margin-top:.6rem}
+.unit-banner .u-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem .9rem}
+.unit-banner h3{font-size:1.45rem;font-weight:900;letter-spacing:-.02em}
+.unit-banner .u-when{font:700 .72rem "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;opacity:.92}
+.unit-banner p{margin-top:.35rem;font-size:.94rem;line-height:1.55;opacity:.95;max-width:34rem}
+.unit-banner .u-bar{height:12px;border-radius:99px;background:rgba(255,255,255,.28);margin-top:.85rem;overflow:hidden}
+.unit-banner .u-bar i{display:block;height:100%;background:#fff;border-radius:99px;transition:width .8s var(--spring)}
+.unit-banner .u-meta{display:flex;justify-content:space-between;gap:1rem;margin-top:.45rem;font:700 .72rem "JetBrains Mono",monospace;letter-spacing:.06em}
+.path-item{position:relative;z-index:1;display:block;width:100%;background:none;border:none;color:inherit;font:inherit;
+ cursor:pointer;padding:1rem 0 .35rem;-webkit-tap-highlight-color:transparent}
+.path-inner{display:flex;flex-direction:column;align-items:center;width:fit-content;max-width:100%;margin:0 auto;transform:translateX(var(--off,0px));transition:transform .35s var(--spring)}
+@media(max-width:640px){.path-inner{transform:translateX(calc(var(--off,0px)*.34))}}
+.path-node{position:relative;width:88px;height:88px;border-radius:50%;display:grid;place-items:center;
+ box-shadow:0 7px 0 rgba(0,0,0,.38);transition:transform .18s var(--spring),box-shadow .18s var(--spring)}
+.path-node svg{width:40px;height:40px}
+.path-item:hover .path-node{transform:translateY(-3px);box-shadow:0 10px 0 rgba(0,0,0,.38)}
+.path-item:active .path-node{transform:translateY(5px);box-shadow:0 2px 0 rgba(0,0,0,.38)}
+.path-node.upcoming{background:var(--surface2)!important;color:var(--faint)!important;box-shadow:0 7px 0 rgba(0,0,0,.28)}
+.path-node.milestone{width:96px;height:96px}
+.path-node.current::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:3px solid currentColor;opacity:.55;
+ animation:ringPulse 1.8s var(--spring) infinite}
+@keyframes ringPulse{0%{transform:scale(.92);opacity:.6}70%{transform:scale(1.08);opacity:0}100%{opacity:0}}
+.start-bubble{position:absolute;top:-40px;left:50%;transform:translateX(-50%);z-index:3;background:var(--surface);
+ border:2px solid var(--border);border-radius:12px;padding:.32rem .8rem;font:800 .78rem "JetBrains Mono",monospace;
+ letter-spacing:.12em;color:var(--text);white-space:nowrap;animation:bob 1.4s var(--spring) infinite;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.path-label{margin-top:.7rem;width:min(350px,88vw);background:var(--surface);border:1px solid var(--border);
+ border-radius:16px;padding:.8rem 1rem;text-align:center;transition:border-color .25s,transform .25s var(--spring)}
+.path-item:hover .path-label{border-color:var(--text);transform:translateY(-2px)}
+.path-label .pl-tag{font:700 .68rem "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.path-label .pl-title{display:block;font-weight:850;font-size:1.08rem;letter-spacing:-.01em;margin-top:.2rem;line-height:1.3}
+.path-label .pl-sub{display:block;font-size:.86rem;color:var(--muted);margin-top:.25rem;line-height:1.45}
+.path-label .pl-meta{display:flex;justify-content:center;flex-wrap:wrap;gap:.4rem .9rem;margin-top:.55rem;
+ font:700 .72rem "JetBrains Mono",monospace;color:var(--faint)}
+.path-label .pl-cta{display:inline-block;margin-top:.6rem;font-weight:800;font-size:.84rem}
+@media(max-width:640px){.path-label{width:min(300px,68vw)}.hud b{font-size:.92rem}}
+@media(prefers-reduced-motion:reduce){.start-bubble,.path-node.current::after{animation:none}}
+/* 90-day plan */
+.pace-btns{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.pace-btn{min-height:48px;padding:.65rem 1.05rem;border-radius:999px;border:1px solid var(--border);background:var(--surface);
+ color:var(--text);font:inherit;font-weight:750;cursor:pointer}
+.pace-btn[aria-pressed="true"]{background:var(--cyber);border-color:transparent;color:#052b12}
+.week-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1.2rem}
+@media(min-width:700px){.week-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1024px){.week-grid{grid-template-columns:repeat(4,1fr)}}
+.week-btn{text-align:left;background:var(--surface);border:1px solid var(--border);border-top:5px solid var(--wc,var(--ios));
+ border-radius:16px;padding:.9rem 1rem;color:var(--text);font:inherit;cursor:pointer;min-height:104px;
+ transition:transform .25s var(--spring),border-color .25s}
+.week-btn:hover{transform:translateY(-3px)}
+.week-btn[aria-pressed="true"]{border-color:var(--wc,var(--ios));box-shadow:0 0 0 2px var(--wc,var(--ios)) inset}
+.week-btn .w-when{font:700 .68rem "JetBrains Mono",monospace;letter-spacing:.08em;color:var(--faint);text-transform:uppercase}
+.week-btn .w-title{display:block;font-weight:800;line-height:1.3;margin-top:.3rem;font-size:.98rem}
+.week-btn .w-stage{display:block;font-size:.78rem;font-weight:700;margin-top:.35rem;color:var(--wc,var(--ios))}
+.week-detail{margin-top:1rem}
+.week-detail ul{margin:.8rem 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.week-detail li{display:flex;gap:.7rem;color:var(--muted);line-height:1.6;font-size:.96rem}
+.week-detail li b{color:var(--text);flex:none;font-family:"JetBrains Mono",monospace;font-size:.8rem;padding-top:.15rem}
+.proof{margin-top:1rem;border:1px dashed var(--border);border-radius:14px;padding:.9rem 1rem;background:var(--surface2);
+ font-size:.95rem;line-height:1.6;color:var(--muted)}
+.proof strong{color:var(--text)}
+.day-slider{margin-top:1.2rem}
+.day-slider input[type="range"]{accent-color:var(--cyber)}
+/* drawer lesson flow + depth tiers */
+.lesson-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:.45rem;margin-top:1rem}
+.lesson-flow div{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:.6rem .4rem;text-align:center}
+.lesson-flow b{display:block;font-size:.95rem}
+.lesson-flow span{font-size:.68rem;font-weight:700;color:var(--muted);line-height:1.3;display:block;margin-top:.15rem}
+@media(max-width:520px){.lesson-flow{grid-template-columns:repeat(3,1fr)}}
+.depth-grid{display:grid;gap:.6rem;margin-top:.8rem}
+@media(min-width:640px){.depth-grid{grid-template-columns:repeat(3,1fr)}}
+.depth-grid>div{border:1px solid var(--border);border-top:5px solid var(--dc);border-radius:14px;padding:.85rem .95rem;background:var(--surface2)}
+.depth-grid h4{margin:0;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dc)}
+.depth-grid p{margin-top:.4rem;font-size:.88rem;line-height:1.55;color:var(--muted)}
+.meta-pills{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem}
+.meta-pills span{border:1px solid var(--border);background:var(--surface2);border-radius:999px;padding:.38rem .75rem;
+ font:700 .74rem "JetBrains Mono",monospace}
+
+</style>
+</head>
+<body>
+
+<header class="sticky top-0 z-50" style="background:var(--bg);border-bottom:3px solid var(--border)">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center gap-3">
+    <a href="#top" data-cursor="Top" class="brand font-extrabold tracking-tight text-[15px] sm:text-base no-underline" style="color:var(--text)">Zero&nbsp;to&nbsp;Apple&nbsp;Maestro</a>
+    <nav class="hidden md:flex items-center gap-1 ml-4 text-sm font-medium" style="color:var(--muted)">
+      <a class="px-3 py-2 rounded-full no-underline" style="color:inherit" href="#chapters">The path</a>
+      <a class="px-3 py-2 rounded-full no-underline" style="color:inherit" href="#plan">90-day plan</a>
+      <a class="px-3 py-2 rounded-full no-underline" style="color:inherit" href="#system-design">System design</a>
+      <a class="px-3 py-2 rounded-full no-underline" style="color:inherit" href="#labs">Labs</a>
+      <a class="px-3 py-2 rounded-full no-underline" style="color:inherit" href="#certs">Free certs</a>
+    </nav>
+    <div class="ml-auto flex items-center gap-2">
+      <button id="themeBtn" class="btn" style="padding:.65rem .9rem" aria-label="Toggle dark and light mode" data-cursor="Theme">◐<span class="theme-word"> Theme</span></button>
+      <button id="goLiveBtn" class="btn btn-primary">Publish free ↗</button>
+    </div>
+  </div>
+  <nav class="mobile-nav" aria-label="Sections">
+    <a href="#chapters">The path</a><a href="#plan">90-day plan</a><a href="#system-design">System design</a><a href="#labs">Labs</a><a href="#certs">Free certs</a>
+  </nav>
+</header>
+
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div id="cursorRing" aria-hidden="true"></div>
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="hero-grid" data-depth="14"></div>
+    <div class="hero-ring" data-depth="30" style="width:520px;height:520px;right:-160px;top:-160px"></div>
+    <div class="hero-ring" data-depth="20" style="width:300px;height:300px;left:-110px;bottom:40px"></div>
+    <button class="float-chip" data-depth="42" data-goto="#chapters" style="left:1.2%;top:104px;z-index:3">Core ML ↗ Open</button>
+    <button class="float-chip" data-depth="36" data-goto="#certs" style="right:1.2%;top:104px;z-index:3">$0 certs ↗ Open</button>
+    <button class="float-chip" data-depth="48" data-goto="#labs" style="right:1.2%;bottom:118px;z-index:3">Playable labs ↗ Open</button>
+    <div class="hero-inner">
+      <div>
+        <div class="flex items-center gap-2 text-sm font-semibold" style="color:var(--cyber)"><span class="pulse-dot"></span> 90 days · Beginner → Deep → Maestro · 100% free</div>
+        <h1 class="hero-title mt-4" id="heroTitle">Zero to Apple Maestro</h1>
+        <p class="mt-5 text-lg leading-relaxed max-w-2xl" style="color:var(--muted)">One milestone path, three stages, <strong style="color:var(--text)">done thoroughly in 3 months</strong> at about 60 minutes a day. <strong style="color:var(--cyber)">Beginner</strong> builds real iOS apps, <strong style="color:var(--devops)">Deep</strong> adds system design, DevOps and Core ML, and <strong style="color:var(--ml)">Maestro</strong> hardens, ships and proves it. Follow the nodes in order — each one is a lesson, a lab and a checklist.</p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <button class="btn btn-primary" data-open-chapter="1">Start Day 1 →</button>
+          <a href="#plan" class="btn">See the 90-day plan</a>
+          <a href="#chapters" class="btn">See the path</a>
+        </div>
+        <div class="grid grid-cols-3 gap-3 mt-7" style="max-width:560px">
+          <button class="stat-btn" data-goto="#plan" data-cursor="Open"><b>90</b><span class="text-xs font-bold">DAYS, START TO SHIPPED</span></button>
+          <button class="stat-btn" data-goto="#chapters" data-cursor="Open"><b>3</b><span class="text-xs font-bold">STAGES · 7 CHAPTERS</span></button>
+          <button class="stat-btn" data-goto="#how" data-cursor="Open"><b>60m</b><span class="text-xs font-bold">A DAY · $0 TOTAL</span></button>
+        </div>
+      </div>
+      <div id="heroCanvasWrap" data-cursor="Drag">
+        <span class="canvas-tag">THE FIVE PILLARS, AS ONE CORE</span>
+        <canvas id="heroCanvas" tabindex="0" role="img" aria-label="Rotating 3D neural core. Drag to spin it, or use left and right arrow keys."></canvas>
+        <span class="canvas-tag b">Drag to spin it</span>
+      </div>
+    </div>
+    <button class="scroll-prompt" id="scrollPrompt">Start the path <span class="arrow" aria-hidden="true">↓</span></button>
+  </section>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+
+  <section id="how" class="py-10">
+    <div class="kicker">The daily loop · 60 minutes</div>
+    <h2 class="font-extrabold tracking-tight">Same loop every day, for 90 days</h2>
+    <p class="lede">No account, no setup, no deciding what to study. Open the current node on the path, run the loop, check off what you can now explain out loud. Saturdays build the week's proof; Sundays are a lighter checkpoint and review.</p>
+    <div class="steps mt-6">
+      <div class="step"><div class="n">15m</div><h3 class="font-bold">Learn one idea</h3><p class="text-sm mt-1" style="color:var(--muted);line-height:1.6">Read the chapter's mental model and watch or read one linked free resource. One idea only — depth comes from the build.</p></div>
+      <div class="step"><div class="n">35m</div><h3 class="font-bold">Build &amp; play the lab</h3><p class="text-sm mt-1" style="color:var(--muted);line-height:1.6">Run the chapter's simulation, then write the real version in Xcode. Break it on purpose until you can predict it.</p></div>
+      <div class="step"><div class="n">10m</div><h3 class="font-bold">Check &amp; earn XP</h3><p class="text-sm mt-1" style="color:var(--muted);line-height:1.6">Run the AI code-auditor checklist on your code, then tick the skill only if you can teach it back without notes.</p></div>
+    </div>
+    <div class="continue-bar">
+      <div><div class="font-extrabold" id="continueTitle">Day 1 · Beginner — Chapter 1: Core Foundations</div>
+      <div class="text-sm" id="continueText" style="color:var(--muted)">Weeks 1–2. How code, memory and apps actually work — 15m learn, 35m build, 10m check.</div></div>
+      <button class="btn btn-primary" id="continueBtn">Continue →</button>
+    </div>
+  </section>
+  <section class="py-8" id="masterySection">
+    <div id="mastery" class="card spot p-5 sm:p-7 reveal">
+      <div class="flex flex-wrap items-end gap-x-8 gap-y-4">
+        <div>
+          <div class="mono text-xs font-bold tracking-widest" style="color:var(--faint)">TOTAL XP</div>
+          <div class="text-4xl font-extrabold tabular-nums"><span id="xpNum">0</span><span class="text-lg font-semibold" style="color:var(--faint)"> / 3,500</span></div>
+        </div>
+        <div>
+          <div class="mono text-xs font-bold tracking-widest" style="color:var(--faint)">CURRENT RANK</div>
+          <div id="rankName" class="text-xl font-bold" style="color:var(--cyber)">Beginner</div>
+          <div class="text-sm" id="stageName" style="color:var(--muted)">Stage 1 of 3 · Month 1</div>
+        </div>
+        <div class="ml-auto text-sm" style="color:var(--muted)"><span id="doneCount">0</span> of 35 skills checked this session</div>
+      </div>
+      <div id="pillars" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-x-6 gap-y-4 mt-6"></div>
+    </div>
+  </section>
+
+  <!-- CHAPTER MAP -->
+  <section id="chapters" class="py-8">
+    <div class="kicker">The milestone path · follow the nodes</div>
+    <h2 class="font-extrabold tracking-tight">Beginner → Deep → Maestro</h2>
+    <p class="lede">Seven chapter nodes and three milestone checkpoints, in order. The pulsing node is where you are. Tap any node to open its lesson — mental model, playable lab, free videos and docs, AI code-auditor checklist, and skills to tick off for XP. Upcoming nodes can be previewed, but earn them in order.</p>
+    <div class="hud" aria-label="Path progress">
+      <div><span>Stage</span><b id="hudStage">1 · Beginner</b></div>
+      <div><span>Total XP</span><b id="hudXp">0 / 3,500</b></div>
+      <div><span>Next milestone</span><b id="hudNext">Week 4 checkpoint</b></div>
+    </div>
+    <div class="rail-btns mt-5">
+      <button class="btn" id="railPrev" data-cursor="Drag" aria-label="Previous chapter">← Prev</button>
+      <button class="btn" id="railNext" data-cursor="Drag" aria-label="Next chapter">Next →</button>
+      <span class="mono text-xs font-bold" style="color:var(--faint)">↔ DRAG / SWIPE THE RAIL · CLICK A CARD TO OPEN</span>
+      <span class="mono text-sm font-bold ml-auto" id="railPos">1 / 7</span>
+    </div>
+    <div class="meter mt-4" style="height:12px;border:2px solid var(--border)"><i id="beamFill" style="background:linear-gradient(90deg,var(--ios),var(--sys),var(--devops),var(--ml),var(--cyber))"></i></div>
+    <div class="rail-wrap mt-2">
+      <div id="chapterMap" aria-label="Milestone path: Beginner, Deep and Maestro stages"></div>
+    </div>
+  </section>
+
+
+
+  <section id="plan" class="py-12">
+    <div class="kicker" style="color:var(--cyber)">The schedule · 3 months, thoroughly</div>
+    <h2 class="font-extrabold tracking-tight">The 90-day plan, week by week</h2>
+    <p class="lede">Everything on this site has a week: all 7 chapters, all 7 labs, the full system-design section, the free certifications and the capstone ship. Twelve focused weeks (Days 1–84), then a 6-day launch sprint (Days 85–90). Tap any week to see its daily missions and the proof you finish it with.</p>
+    <div class="card p-5 sm:p-7 mt-7">
+      <h3 class="text-xl font-extrabold">Pick your pace</h3>
+      <p class="text-sm mt-1" style="color:var(--muted)">The full path is about 90 focused hours. At 60 minutes a day you finish in 90 days; faster or slower just stretches the same weeks.</p>
+      <div class="pace-btns" role="group" aria-label="Choose minutes per day">
+        <button class="pace-btn" data-pace="30" aria-pressed="false">30 min / day</button>
+        <button class="pace-btn" data-pace="45" aria-pressed="false">45 min / day</button>
+        <button class="pace-btn" data-pace="60" aria-pressed="true">60 min / day · 90 days</button>
+        <button class="pace-btn" data-pace="90" aria-pressed="false">90 min / day</button>
+      </div>
+      <p class="mt-4 font-semibold" id="paceOut" aria-live="polite"></p>
+      <div class="day-slider">
+        <label class="text-sm font-semibold" for="dayRange">Where am I on day <span id="dayLbl">1</span>?</label>
+        <input type="range" id="dayRange" min="1" max="90" step="1" value="1">
+        <p class="text-sm" id="dayOut" style="color:var(--muted)" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="week-grid" id="weekGrid" role="group" aria-label="Choose a week"></div>
+    <div class="card p-5 sm:p-7 week-detail" id="weekDetail" aria-live="polite"></div>
+    <p class="lede" style="font-size:.95rem;margin-top:1.2rem">Honest scope: 90 days of this gets you a thorough pass over all five pillars plus shipped, verifiable proof — not a guaranteed principal title. The Maestro stage is where you start defending trade-offs like one; the reps after Day 90 are what compound.</p>
+  </section>
+
+  <section id="system-design" class="py-12">
+    <div class="kicker" style="color:var(--sys)">System design · Weeks 5–6, revisited Weeks 11–12</div>
+    <h2 class="font-extrabold tracking-tight">System design, from one phone to millions</h2>
+    <p class="lede"><strong style="color:var(--text)">In one sentence:</strong> system design is deciding how the pieces of an app — phone, servers, database, cache, queues — fit together so it stays fast, correct and affordable as users grow. You don't add complexity for fun; you add one piece at a time, only when something actually breaks.</p>
+
+    <div class="card p-5 sm:p-7 mt-7">
+      <h3 class="text-xl font-extrabold">Try it: what breaks as you grow?</h3>
+      <p class="text-sm mt-1" style="color:var(--muted)">Pick a scale. Watch which pieces switch on, what breaks first, and what each fix costs you.</p>
+      <div class="scale-btns" role="group" aria-label="Choose user scale">
+        <button class="scale-btn" data-scale="0" aria-pressed="true">10 users</button>
+        <button class="scale-btn" data-scale="1" aria-pressed="false">10,000 users</button>
+        <button class="scale-btn" data-scale="2" aria-pressed="false">1 million users</button>
+        <button class="scale-btn" data-scale="3" aria-pressed="false">100 million users</button>
+      </div>
+      <div class="diagram" id="sysDiagram" aria-label="Architecture diagram that changes with scale"></div>
+      <div class="scale-out">
+        <div><h4 style="color:#FF453A">What breaks</h4><p id="scaleBreak"></p></div>
+        <div><h4 style="color:var(--sys)">What you add</h4><p id="scaleAdd"></p></div>
+        <div><h4 style="color:var(--cyber)">The trade-off</h4><p id="scaleTrade"></p></div>
+      </div>
+    </div>
+
+    <h3 class="text-xl font-extrabold mt-10">The building blocks (tap to expand)</h3>
+    <p class="lede" style="font-size:.98rem">Nine pieces cover almost every design you'll meet. Each one answers: what it does, when you need it, and what it costs.</p>
+    <div id="sysBlocks"></div>
+
+    <h3 class="text-xl font-extrabold mt-10">How to answer any system-design question</h3>
+    <p class="lede" style="font-size:.98rem">Same six steps every time — in interviews and in real architecture reviews. Never start by drawing boxes.</p>
+    <div class="framework">
+      <div class="fw"><span class="n">1</span><div><strong>Clarify requirements</strong><p>What must it do? Who uses it? Read-heavy or write-heavy? What can be slow, and what must never be wrong?</p></div></div>
+      <div class="fw"><span class="n">2</span><div><strong>Estimate scale</strong><p>Users × actions per day = requests per second. Storage per user × users = data size. Rough numbers, stated out loud.</p></div></div>
+      <div class="fw"><span class="n">3</span><div><strong>Define the API</strong><p>The few endpoints the client calls — e.g. <code class="k">POST /messages</code>, <code class="k">GET /feed?cursor=…</code>. Paginate lists from day one.</p></div></div>
+      <div class="fw"><span class="n">4</span><div><strong>Model the data</strong><p>What are the entities and how do they relate? SQL when relationships and correctness matter; NoSQL when access patterns are simple and scale is huge.</p></div></div>
+      <div class="fw"><span class="n">5</span><div><strong>Draw the flow</strong><p>Phone → gateway → services → cache/database/queue. Trace one request end to end, then one write.</p></div></div>
+      <div class="fw"><span class="n">6</span><div><strong>Find the bottleneck</strong><p>What breaks at 10×? Add the one fix (cache, replica, queue, shard), name its trade-off, and say how you'd monitor it.</p></div></div>
+    </div>
+
+    <div class="card p-5 sm:p-7 mt-10">
+      <h3 class="text-xl font-extrabold">Worked example: design a chat app</h3>
+      <ul class="mt-3 flex flex-col gap-2 list-none p-0" style="color:var(--muted);line-height:1.65">
+        <li><strong style="color:var(--text)">Send:</strong> phone posts the message with a client-generated ID, so a retry after a dropped connection can't create a duplicate (idempotency).</li>
+        <li><strong style="color:var(--text)">Deliver:</strong> server stores it, then pushes over a persistent WebSocket; if the receiver is offline, a push notification wakes the app to sync.</li>
+        <li><strong style="color:var(--text)">Order:</strong> server assigns a per-conversation sequence number — phone clocks lie, sequence numbers don't.</li>
+        <li><strong style="color:var(--text)">Scale:</strong> stateless API servers behind a load balancer; messages sharded by conversation; recent chats served from cache.</li>
+        <li><strong style="color:var(--text)">Failure:</strong> if a server dies mid-send, the client retries with the same ID and the server deduplicates. Nothing lost, nothing doubled.</li>
+      </ul>
+      <div class="flex flex-wrap gap-3 mt-5">
+        <button class="btn btn-primary" data-open-chapter="3">Open Chapter 3: System Design →</button>
+        <a class="btn" href="https://github.com/donnemartin/system-design-primer" target="_blank" rel="noopener">Free System Design Primer ↗</a>
+        <a class="btn" href="https://www.youtube.com/@ByteByteGo" target="_blank" rel="noopener">ByteByteGo videos ↗</a>
+      </div>
+    </div>
+
+    <h3 class="text-xl font-extrabold mt-10">Words you'll hear, in plain English</h3>
+    <dl class="glossary">
+      <div><dt>Latency</dt><dd>How long one request takes. Lower is better; users feel anything over ~100&nbsp;ms.</dd></div>
+      <div><dt>Throughput</dt><dd>How many requests per second the system handles. Latency is speed; throughput is volume.</dd></div>
+      <div><dt>Cache hit</dt><dd>The answer was already in fast memory, so the slow database was never touched.</dd></div>
+      <div><dt>Replica</dt><dd>A copy of the database that serves reads, so the main one only handles writes.</dd></div>
+      <div><dt>Shard</dt><dd>Splitting data across many databases — e.g. users A–M on one, N–Z on another.</dd></div>
+      <div><dt>Idempotent</dt><dd>Safe to retry: doing it twice has the same effect as doing it once.</dd></div>
+      <div><dt>Eventual consistency</dt><dd>Copies may disagree briefly, then converge. Fine for likes; dangerous for bank balances.</dd></div>
+      <div><dt>Rate limiting</dt><dd>Capping requests per user so one abusive client can't take everyone else down.</dd></div>
+    </dl>
+  </section>
+
+  <section id="labs" class="py-12">
+    <div class="kicker">Hands-on</div>
+    <h2 class="font-extrabold tracking-tight">Playable concept labs</h2>
+    <p class="lede">Working simulations, not pictures — one per chapter, scheduled into its week. Tap one to open it inside its chapter: leak memory, race tasks, route AI requests, blow a RAM budget, harden an app.</p>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6" id="labGrid"></div>
+  </section>
+
+  <section id="links" class="py-12">
+    <div class="kicker">Keep learning · $0</div>
+    <h2 class="font-extrabold tracking-tight">Free resource hubs</h2>
+    <p class="lede">The official free sources behind this roadmap. Tap a row to open it in a new tab.</p>
+    <div class="grid lg:grid-cols-3 gap-4 mt-6">
+      <div class="flex flex-col gap-3 link-rows" id="linkRows"></div>
+      <div class="card p-5 reveal" id="linkPreview" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- CERT VAULT -->
+  <section id="certs" class="py-12">
+    <div class="kicker">Proof of skill</div>
+    <h2 class="font-extrabold tracking-tight">Free tests &amp; certifications</h2>
+    <p class="lede">Filter by track. These are scheduled into Weeks 8–12 and the launch sprint, so proof lands while the skills are fresh. Real credentials for $0 — and where a formerly-free program now charges, the card says so plainly.</p>
+    <div id="certFilters" class="flex flex-wrap gap-2 mt-6" role="group" aria-label="Filter certifications by track"></div>
+    <div id="certGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6"></div>
+  </section>
+
+  <footer class="py-10 text-sm" style="color:var(--faint);border-top:1px solid var(--border)">
+    Built as one self-contained <code class="k">index.html</code> — host it free on GitHub Pages. <button class="btn" id="footerGoLive" data-cursor="Open" style="margin-left:.5rem">Open the deploy guide →</button> <button class="btn" data-goto="#top" data-cursor="Top">↑ Back to top</button> Resource links point to the official free pages; programs change, so confirm details on the provider's page before you enrol.
+  </footer>
+  </div>
+</main>
+
+<!-- DRAWER -->
+<div id="scrim" class="scrim"></div>
+<aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <div id="drawerBody"></div>
+</aside>
+
+<!-- DEPLOY MODAL -->
+<div id="deployScrim" class="scrim" style="z-index:75"></div>
+<div id="deployModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="deployTitle" aria-hidden="true">
+  <div class="sheet p-6 sm:p-8">
+    <div class="flex items-start gap-4">
+      <div>
+        <h2 id="deployTitle" class="text-2xl font-extrabold tracking-tight">Go live on GitHub Pages — free</h2>
+        <p class="mt-1 text-sm" style="color:var(--muted)">Five steps, about two minutes. This page is a single file with zero build step.</p>
+      </div>
+      <button id="deployClose" class="btn ml-auto" style="padding:.65rem .9rem" aria-label="Close deploy guide" data-cursor="Close">✕ Close</button>
+    </div>
+    <ol class="mt-7 flex flex-col gap-6 list-none p-0 m-0">
+      <li class="flex gap-4"><span class="step-num">1</span><div class="flex-1">
+        <h3 class="font-bold">Get this file</h3>
+        <p class="text-sm mt-1" style="color:var(--muted)">Download the complete single-file site, or copy its full HTML to paste into GitHub.</p>
+        <div class="flex flex-wrap gap-2 mt-3">
+          <button id="dlBtn" class="btn btn-primary">Download index.html</button>
+          <button id="copyHtmlBtn" class="btn">Copy full HTML code</button>
+        </div></div></li>
+      <li class="flex gap-4"><span class="step-num">2</span><div class="flex-1">
+        <h3 class="font-bold">Create a free GitHub repository</h3>
+        <p class="text-sm mt-1" style="color:var(--muted)">Open <a href="https://github.com" target="_blank" rel="noopener" style="color:var(--ios)">github.com</a>, click <strong>New repository</strong>, name it e.g. <code class="k">apple-maestro-roadmap</code>, set it to <strong>Public</strong> (required for free GitHub Pages), then <strong>Create repository</strong>.</p>
+      </div></li>
+      <li class="flex gap-4"><span class="step-num">3</span><div class="flex-1">
+        <h3 class="font-bold">Upload <code class="k">index.html</code></h3>
+        <p class="text-sm mt-1" style="color:var(--muted)">In the repo, click <strong>Add file → Upload files</strong> and drop in <code class="k">index.html</code> — or <strong>Create new file</strong>, name it <code class="k">index.html</code> and paste the copied code. Then <strong>Commit changes</strong>.</p>
+      </div></li>
+      <li class="flex gap-4"><span class="step-num">4</span><div class="flex-1">
+        <h3 class="font-bold">Enable GitHub Pages</h3>
+        <p class="text-sm mt-1" style="color:var(--muted)">Go to <strong>Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: <code class="k">main</code> / <code class="k">(root)</code> → Save</strong>.</p>
+      </div></li>
+      <li class="flex gap-4"><span class="step-num">5</span><div class="flex-1">
+        <h3 class="font-bold">Preview your live URL</h3>
+        <div class="grid sm:grid-cols-2 gap-3 mt-3">
+          <label class="text-sm font-semibold">GitHub username<input id="ghUser" type="text" placeholder="your-username" autocomplete="off" class="mt-1"></label>
+          <label class="text-sm font-semibold">Repository name<input id="ghRepo" type="text" placeholder="apple-maestro-roadmap" autocomplete="off" class="mt-1"></label>
+        </div>
+        <div class="mono text-sm mt-3 break-all rounded-xl px-4 py-3" style="background:var(--surface2);border:1px solid var(--border)" id="liveUrl">https://&lt;username&gt;.github.io/&lt;repo-name&gt;/</div>
+        <div class="flex flex-wrap gap-2 mt-3">
+          <button id="copyUrlBtn" class="btn">Copy live URL</button>
+          <button id="copyReadmeBtn" class="btn">Copy portfolio README.md</button>
+        </div>
+        <p class="text-sm mt-3" style="color:var(--muted)">Your site goes online roughly 30 seconds after you save the Pages settings.</p>
+      </div></li>
+    </ol>
+  </div>
+</div>
+
+<div id="toast" class="fixed left-1/2 z-[90] px-5 py-3 rounded-full font-semibold text-sm shadow-2xl" style="bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:var(--text);color:var(--bg);transition:transform .45s var(--spring)" role="status"></div>
+
+<script>
+var PILLARS=[
+ {id:'ios',name:'iOS Architecture',color:'var(--ios)'},
+ {id:'ml',name:'Core ML',color:'var(--ml)'},
+ {id:'sys',name:'System Design',color:'var(--sys)'},
+ {id:'devops',name:'DevOps',color:'var(--devops)'},
+ {id:'cyber',name:'Cybersecurity',color:'var(--cyber)'}
+];
+var CHAPTERS=[
+{id:1,color:'var(--ios)',track:'iOS',title:'Core Foundations',sub:'How code, memory & apps actually work',
+ mission:'Before frameworks, the machine: values, state, and the frame-by-frame life of a screen.',
+ model:[
+  'A variable is a named box holding a value. <code class="k">let</code> locks the box; <code class="k">var</code> lets you swap what is inside. State is just the set of boxes your app cares about right now.',
+  'Value types (structs) are copied when passed around — each owner gets its own box. Reference types (classes) are shared — everyone points at the same box, so a change is visible to all.',
+  'ARC counts references to each class instance. When the count hits zero, memory is freed. A retain cycle — two objects pointing at each other — keeps the count above zero forever: that is a memory leak.',
+  'SwiftUI is a function of state: state changes, the framework re-runs your view code, diffs the result, and redraws only what changed — 60 to 120 times a second.'],
+ skills:[
+  ['Trace variables, loops and functions by hand','ios'],
+  ['Predict copy vs. shared behaviour: value vs. reference types','ios'],
+  ['Explain ARC and spot a retain cycle in a closure','ios'],
+  ['Describe how a state change becomes a redrawn frame','ios'],
+  ['Read an AI-written Swift file and narrate every line','ios']],
+ audit:['Every <code class="k">var</code> that never mutates should be a <code class="k">let</code>.',
+  'Closures capturing <code class="k">self</code> strongly inside a class — cycle risk; look for <code class="k">[weak self]</code>.',
+  'Force-unwraps (<code class="k">!</code>) with no proof the value exists.',
+  'State stored in two places that can disagree.'],
+ resources:[
+  ['Apple — Develop in Swift Tutorials','Official, free, project-based','https://developer.apple.com/tutorials/develop-in-swift/welcome-to-develop-in-swift-tutorials'],
+  ['A Swift Tour — swift.org','The whole language in one sitting','https://docs.swift.org/swift-book/GuidedTour/GuidedTour.html'],
+  ['Stanford CS193p — full playlist (YouTube)','Lectures 1–4 for this chapter','https://www.youtube.com/playlist?list=PLoROMvodv4rPHblRXKsJCQs8TLGpiCTrG'],
+  ['Swiftful Thinking — Swift Basics (YouTube)','Free beginner bootcamp','https://www.youtube.com/c/SwiftfulThinking']]},
+{id:2,color:'var(--ios)',track:'iOS',title:'SwiftUI Architecture & Concurrency',sub:'Building real clients',
+ mission:'One source of truth, data flowing one way, and work that never freezes the screen.',
+ model:[
+  'Unidirectional data flow: state lives in one place, views render it, user actions send intents back up. Bugs become traceable because data only travels in one direction.',
+  'MVVM splits the job: the View renders, the ViewModel owns state and logic, the Model is plain data. Each piece can be tested without the others.',
+  '<code class="k">async</code>/<code class="k">await</code> lets code pause without blocking a thread. Actors serialize access to shared mutable state, so two tasks can never corrupt it at the same instant — data races become compile-time errors.',
+  'SwiftData persists models on-device. Offline-first means the local store is the truth and the network is a sync detail, not a dependency.'],
+ skills:[
+  ['Design a screen with a single source of truth','ios'],
+  ['Split a feature into View / ViewModel / Model','ios'],
+  ['Write async/await code that never blocks the main actor','ios'],
+  ['Use an actor to protect shared mutable state','ios'],
+  ['Persist and query models offline with SwiftData','ios']],
+ audit:['Networking or heavy work running on the main actor — jank.',
+  'ViewModels importing SwiftUI views (logic welded to UI).',
+  'Tasks created with no cancellation path when a screen disappears.',
+  'Shared mutable state touched from multiple tasks without an actor.'],
+ resources:[
+  ['Stanford CS193p — course site & materials','Free lectures, readings, assignments','https://cs193p.stanford.edu/'],
+  ['WWDC — Data Essentials in SwiftUI','State, binding, source of truth','https://developer.apple.com/videos/play/wwdc2020/10040/'],
+  ['Swiftful Thinking — concurrency & architecture (YouTube)','Free deep-dives','https://www.youtube.com/c/SwiftfulThinking']]},
+{id:3,color:'var(--sys)',track:'System Design',title:'System Design',sub:'From one phone to millions of users',
+ mission:'Start with a single HTTP request. Then earn every layer you add.',
+ model:[
+  'One request: <code class="k">URLSession</code> sends bytes, JSON comes back, <code class="k">Codable</code> turns it into types. Everything at scale is this, repeated — plus everything that can go wrong in between.',
+  'Caching trades freshness for speed; rate limiting trades openness for survival; an API gateway is one front door where auth, limits and routing live instead of in every service.',
+  'Offline sync is a conflict problem, not a transport problem: two devices edit the same record, so you need a rule — last-writer-wins, merge, or version vectors — chosen before you ship.',
+  'Apple\'s Private Cloud Compute is the extreme end of the spectrum: stateless nodes, attested software, data that exists only for one request and is never retained.'],
+ skills:[
+  ['Build a typed API client with URLSession + Codable','sys'],
+  ['Choose a cache layer and state its staleness cost','sys'],
+  ['Design rate limits and an API gateway boundary','sys'],
+  ['Pick a sync conflict rule and defend the trade-off','sys'],
+  ['Explain PCC: stateless, attested, non-targetable','sys']],
+ audit:['No timeout, retry or offline path on network calls.',
+  'API keys or secrets shipped inside the app binary.',
+  'Cache with no invalidation story — stale forever.',
+  'Sync that silently overwrites another device\'s edits.'],
+ resources:[
+  ['ByteByteGo — system design (YouTube)','Animated large-scale patterns','https://www.youtube.com/@ByteByteGo'],
+  ['Gaurav Sen — system design (YouTube)','Fundamentals from first principles','https://youtube.com/@gkcs'],
+  ['The System Design Primer (GitHub)','Free open-source study guide','https://github.com/donnemartin/system-design-primer'],
+  ['Apple — Private Cloud Compute architecture','Stateless AI, explained by Apple','https://security.apple.com/blog/private-cloud-compute']]},
+{id:4,color:'var(--devops)',track:'DevOps',title:'DevOps & Release Engineering',sub:'CI/CD that ships while you sleep',
+ mission:'Every push builds, tests, signs and ships itself — or tells you exactly why not.',
+ model:[
+  'Git branches are cheap experiments; <code class="k">main</code> is the promise. Protect it: nothing lands without a green pipeline.',
+  'GitHub Actions runs your workflow on a clean macOS machine per push — build, test, archive. Xcode Cloud does the same inside Apple\'s walls, wired straight to TestFlight.',
+  'Code signing is identity: certificates prove who built the binary, provisioning profiles prove where it may run. fastlane automates the ceremony so humans stop breaking it.',
+  'Docker packages a backend with its environment, so the hybrid inference service that runs on your Mac runs identically anywhere.'],
+ skills:[
+  ['Run a branch → PR → protected main workflow','devops'],
+  ['Write a GitHub Actions workflow on a macOS runner','devops'],
+  ['Automate signing and TestFlight upload with fastlane','devops'],
+  ['Containerize a small inference backend with Docker','devops'],
+  ['Ship a build to TestFlight with zero manual steps','devops']],
+ audit:['Secrets pasted into workflow YAML instead of secret storage.',
+  'Pipelines that pass without running the test suite.',
+  'Signing certificates committed to the repository.',
+  'No rollback path when a release goes bad.'],
+ resources:[
+  ['TechWorld with Nana — Docker tutorial (YouTube)','Free, project-based','https://www.youtube.com/watch?v=3c-iBn73dDE'],
+  ['GitHub Skills — free hands-on courses','Actions exercises inside real repos','https://skills.github.com'],
+  ['GitHub Actions documentation','Official workflow reference','https://docs.github.com/en/actions'],
+  ['WWDC — Explore Xcode Cloud workflows','Apple CI/CD, end to end','https://developer.apple.com/videos/play/wwdc2021/10268/']]},
+{id:5,color:'var(--ml)',track:'Core ML',title:'Core ML, Neural Engine & Local RAG',sub:'Intelligence on silicon you already own',
+ mission:'Weights, tensors and a memory budget: run real models on the phone, offline.',
+ model:[
+  'A model is arithmetic over tensors — grids of numbers called weights. The Apple Neural Engine is silicon built for exactly that arithmetic, at a fraction of the CPU\'s energy.',
+  'coremltools converts PyTorch or ONNX models into <code class="k">.mlpackage</code> files Core ML can schedule across ANE, GPU and CPU automatically.',
+  'Quantization shrinks each weight: FP16 uses 16 bits, 4-bit uses 4. A 3B-parameter model drops from ~6 GB to ~1.5 GB — the difference between impossible and shippable. Quality dips; measure it, don\'t guess.',
+  'Local RAG: chunk documents, embed each chunk into a vector, search by similarity on-device, and feed the best chunks to the model. Streaming tokens via <code class="k">AsyncSequence</code> makes it feel instant.'],
+ skills:[
+  ['Explain tensors, weights and what the ANE accelerates','ml'],
+  ['Convert a PyTorch/ONNX model with coremltools','ml'],
+  ['Budget RAM across FP16 vs. 8-bit vs. 4-bit weights','ml'],
+  ['Stream Foundation Models output with AsyncSequence','ml'],
+  ['Build local chunking + vector search for RAG','ml']],
+ audit:['Model loaded on the main thread — frozen first frame.',
+  'No availability check before calling Foundation Models.',
+  'Quantized with no quality eval against the original.',
+  'User documents sent to a server the feature never needed.'],
+ resources:[
+  ['WWDC — Meet the Foundation Models framework','On-device LLM, guided generation, streaming','https://developer.apple.com/videos/play/wwdc2025/286/'],
+  ['Hugging Face — LLM Course','Free, with notebooks','https://huggingface.co/learn/llm-course'],
+  ['Hugging Face — AI Agents Course','Free certificate track','https://huggingface.co/learn/agents-course'],
+  ['Apple — Develop in Swift: AI & ML tutorials','On-device intelligence, hands-on','https://developer.apple.com/tutorials/develop-in-swift/welcome-to-develop-in-swift-tutorials']]},
+{id:6,color:'var(--cyber)',track:'Cybersecurity',title:'Cybersecurity & DevSecOps',sub:'Offensive thinking, defensive shipping',
+ mission:'Think like the attacker with your binary in hand. Then close every door they would try.',
+ model:[
+  'Threat modeling from zero: what do you protect, from whom, and what happens if they win? Every control after that is an answer to a named threat.',
+  'CryptoKit gives vetted primitives — never roll your own crypto. Keys belong in the Keychain, ideally sealed by the Secure Enclave so they never leave the hardware.',
+  'ATS forces HTTPS; certificate pinning goes further, trusting only your server\'s certificate so a man-in-the-middle with a valid cert still fails.',
+  'DevSecOps moves the check left: secret-scanning in CI catches a leaked API key in the pull request, not in the breach report.'],
+ skills:[
+  ['Write a threat model for one real feature','cyber'],
+  ['Encrypt data with CryptoKit; keys in Keychain/Enclave','cyber'],
+  ['Enforce ATS and pin your API certificate','cyber'],
+  ['Add secret-scanning to the CI pipeline','cyber'],
+  ['Audit AI-written code against the OWASP Mobile Top 10','cyber']],
+ audit:['Tokens or passwords in UserDefaults instead of Keychain.',
+  'Hardcoded API keys, or ATS exceptions with no justification.',
+  'Custom cryptography, ECB mode, or home-grown hashing.',
+  'Sensitive data written to logs.'],
+ resources:[
+  ['OWASP MASTG — mobile testing guide','Free iOS security test cases','https://mas.owasp.org/MASTG/0x03-Overview/'],
+  ['OWASP Mobile Top 10','The ten risks to design against','https://owasp.org/www-project-mobile-top-10/'],
+  ['Apple Platform Security Guide','Secure Enclave to services security','https://support.apple.com/en-gb/guide/security/welcome/web'],
+  ['Professor Messer — Security+ course','Free full video course','https://www.professormesser.com']]},
+{id:7,color:'var(--ml)',track:'Capstone',title:'Apple Maestro Capstone',sub:'Shipped proof & systems interviews',
+ mission:'One app that proves all five pillars at once — then talk about it like an architect.',
+ model:[
+  'The capstone: an encrypted, CI/CD-automated Core ML + RAG iOS app, shipped to TestFlight or GitHub, that a stranger can install and verify.',
+  'Profile before you optimize: Xcode Instruments shows whether ANE, GPU or CPU is your bottleneck and what each token of latency actually costs.',
+  'Open-source contributions are public proof of engineering judgment — small, merged, and reviewed beats large and abandoned.',
+  'Interviews test the same skill as the capstone: state the trade-off, name the failure mode, defend the choice.'],
+ skills:[
+  ['Ship the encrypted Core ML + RAG app end to end','ml'],
+  ['Profile ANE/GPU latency in Xcode Instruments','ios'],
+  ['Automate the full release with CI/CD + secret-scanning','devops'],
+  ['Defend the architecture: sync, security, scale','sys'],
+  ['Pass a mock system-design + algorithms round','cyber']],
+ audit:['Demo data presented as real results — never.',
+  'No README: architecture, setup and trade-offs undocumented.',
+  'Performance claims with no Instruments trace behind them.',
+  'Secrets anywhere in git history, even deleted ones.'],
+ resources:[
+  ['Apple Swift Student Challenge','Annual February window, $0 entry','https://developer.apple.com/swift-student-challenge/'],
+  ['Stanford CS193p — final projects & materials','Benchmark your capstone','https://cs193p.stanford.edu/'],
+  ['The System Design Primer (GitHub)','Interview case studies','https://github.com/donnemartin/system-design-primer'],
+  ['OWASP MASTG — iOS testing guide','Pentest your own capstone','https://mas.owasp.org/MASTG/0x03-Overview/']]}
+];
+var CERTS=[
+ {name:'Apple Swift Student Challenge',track:'iOS',cost:'$0 entry',format:'App submission · annual February window',desc:'Showcase on-device Core ML and system architecture in a Swift Playground or app. Winners get a year of Apple Developer Program membership.',url:'https://developer.apple.com/swift-student-challenge/'},
+ {name:'Hugging Face AI Agents Course',track:'Core ML',cost:'$0',format:'Self-paced units + benchmark assessment',desc:'Build agents with smolagents, LlamaIndex and LangGraph. Free verified certificate on completion.',url:'https://huggingface.co/learn/agents-course'},
+ {name:'Hugging Face LLM Course',track:'Core ML',cost:'$0',format:'12 chapters · quizzes + notebooks',desc:'Transformers, fine-tuning and reasoning models, completely free. Note: certificate coverage is limited — check the course FAQ.',url:'https://huggingface.co/learn/llm-course'},
+ {name:'GitHub Skills — Actions & Git paths',track:'DevOps',cost:'$0',format:'Hands-on exercises in real repos',desc:'Official free learning paths for Git workflows and GitHub Actions. The separate GitHub Foundations exam is paid — the learning is not.',url:'https://skills.github.com'},
+ {name:'Linux Foundation LFS162 — Intro to DevOps & SRE',track:'DevOps',cost:'$0',format:'Self-paced · ~10–12 hours',desc:'DevOps principles, containers, CI/CD and observability from the Linux Foundation. Free course; optional verified certificate is paid.',url:'https://training.linuxfoundation.org/training/introduction-to-devops-and-site-reliability-engineering-lfs162/'},
+ {name:'ISC2 Certified in Cybersecurity (CC)',track:'Cybersecurity',cost:'Free program closed',format:'Proctored exam · 100–125 questions',desc:'Honest flag: ISC2 ended free CC training/exam enrolment in May 2026, so new candidates pay the standard exam fee. Prep free first — Professor Messer\'s full Security+ course covers the same foundations.',url:'https://www.professormesser.com',linkLabel:'Free prep course ↗'},
+ {name:'Cisco Networking Academy — Ethical Hacker',track:'Cybersecurity',cost:'$0',format:'70 hours · 34 labs · final exam',desc:'Free interactive labs and a digital badge. Pair with the Junior Cybersecurity Analyst career path (120 hours, also free).',url:'https://www.netacad.com/courses/ethical-hacker/?courseLang=en-US'},
+ {name:'OWASP MASTG + Mobile Top 10',track:'Cybersecurity',cost:'$0',format:'Hands-on iOS pentest test cases',desc:'The industry testing guide as your benchmark: run its iOS test cases against your own app and document the results.',url:'https://mas.owasp.org/MASTG/0x03-Overview/'},
+ {name:'System Design Primer + Stanford CS193p',track:'System Design',cost:'$0',format:'Case studies + capstone app benchmark',desc:'Architecture case studies with sample solutions, plus a full Stanford course to benchmark your capstone against.',url:'https://github.com/donnemartin/system-design-primer'}
+];
+</script>
+
+<script>
+/* ---------- interactive mini-labs ---------- */
+function labHTML(id){
+ if(id===1)return '<div class="card p-5" style="background:var(--surface2)">'
+  +'<div class="mono text-xs font-bold tracking-widest" style="color:var(--ios)">MINI-LAB · MEMORY &amp; STATE FLOW SIMULATOR</div>'
+  +'<p class="text-sm mt-2" style="color:var(--muted)">Mutate <code class="k">@Observable</code> state and watch SwiftUI redraw only the views that read it. Then create a retain cycle and watch ARC fail to free memory.</p>'
+  +'<div class="grid grid-cols-3 gap-3 mt-4 text-center">'
+  +'<div class="card p-3"><div class="text-2xl font-extrabold" id="labCount">0</div><div class="text-xs" style="color:var(--faint)">state.count</div></div>'
+  +'<div class="card p-3"><div class="text-2xl font-extrabold" id="labRedraws">0</div><div class="text-xs" style="color:var(--faint)">view redraws</div></div>'
+  +'<div class="card p-3"><div class="text-2xl font-extrabold" id="labRefs">1</div><div class="text-xs" style="color:var(--faint)">ARC refcount</div></div></div>'
+  +'<div class="meter mt-4"><i id="labMem" style="background:var(--ios);width:12%"></i></div>'
+  +'<p class="text-sm mt-2" id="labMsg" style="color:var(--muted)">Healthy: one owner, memory freed when the screen closes.</p>'
+  +'<div class="flex flex-wrap gap-2 mt-4"><button class="btn btn-primary" id="labInc">count += 1</button>'
+  +'<button class="btn" id="labCycle">Create retain cycle</button><button class="btn" id="labFix">Fix with [weak self]</button></div></div>';
+ if(id===2)return '<div class="card p-5" style="background:var(--surface2)">'
+  +'<div class="mono text-xs font-bold tracking-widest" style="color:var(--ios)">MINI-LAB · ACTOR VS. DATA RACE</div>'
+  +'<p class="text-sm mt-2" style="color:var(--muted)">Ten tasks increment one counter. Run them unprotected and watch updates get lost; run them through an actor and every increment lands.</p>'
+  +'<div class="flex items-end gap-6 mt-4"><div><div class="text-4xl font-extrabold tabular-nums" id="raceVal">0</div><div class="text-xs" style="color:var(--faint)">counter / 10 expected</div></div>'
+  +'<p class="text-sm" id="raceMsg" style="color:var(--muted)">Pick a mode and run it.</p></div>'
+  +'<div class="flex flex-wrap gap-2 mt-4"><button class="btn" id="raceBad">Run unprotected</button>'
+  +'<button class="btn btn-primary" id="raceGood">Run through actor</button></div></div>';
+ if(id===3)return '<div class="card p-5" style="background:var(--surface2)">'
+  +'<div class="mono text-xs font-bold tracking-widest" style="color:var(--sys)">MINI-LAB · ON-DEVICE VS. CLOUD ROUTING</div>'
+  +'<p class="text-sm mt-2" style="color:var(--muted)">Route the same AI request two ways. Bars are relative scores (higher is better for you).</p>'
+  +'<div class="flex gap-2 mt-4"><button class="chip" id="routeLocal" aria-pressed="true">On-device (ANE)</button>'
+  +'<button class="chip" id="routeCloud" aria-pressed="false">Cloud / PCC</button></div>'
+  +'<div id="routeBars" class="flex flex-col gap-3 mt-5"></div>'
+  +'<p class="text-sm mt-4" id="routeMsg" style="color:var(--muted)"></p></div>';
+ if(id===4)return '<div class="card p-5" style="background:var(--surface2)">'
+  +'<div class="mono text-xs font-bold tracking-widest" style="color:var(--devops)">MINI-LAB · RUN THE PIPELINE</div>'
+  +'<p class="text-sm mt-2" style="color:var(--muted)">One push to <code class="k">main</code>. Every stage must go green before a build reaches TestFlight.</p>'
+  +'<div id="pipeSteps" class="flex flex-col gap-2 mt-4"></div>'
+  +'<button class="btn btn-primary mt-4" id="pipeRun">git push origin main</button></div>';
+ if(id===5)return '<div class="card p-5" style="background:var(--surface2)">'
+  +'<div class="mono text-xs font-bold tracking-widest" style="color:var(--ml)">MINI-LAB · QUANTIZATION &amp; RAM BUDGET CALCULATOR</div>'
+  +'<label class="text-sm font-semibold block mt-4">Model size: <span id="qParamsLbl">3.0</span>B parameters'
+  +'<input type="range" id="qParams" min="0.5" max="13" step="0.5" value="3"></label>'
+  +'<div class="grid grid-cols-2 gap-3 mt-2">'
+  +'<label class="text-sm font-semibold">Precision<select id="qBits" class="mt-1"><option value="16">FP16 · 16-bit</option><option value="8">INT8 · 8-bit</option><option value="4" selected>4-bit quantized</option><option value="2">2-bit quantized</option></select></label>'
+  +'<label class="text-sm font-semibold">iPhone RAM<select id="qRam" class="mt-1"><option value="6">6 GB</option><option value="8" selected>8 GB</option><option value="12">12 GB</option></select></label></div>'
+  +'<div class="meter mt-5" style="height:14px"><i id="qBar" style="background:var(--ml)"></i></div>'
+  +'<p class="text-sm mt-3" id="qMsg"></p></div>';
+ if(id===6)return '<div class="card p-5" style="background:var(--surface2)">'
+  +'<div class="mono text-xs font-bold tracking-widest" style="color:var(--cyber)">MINI-LAB · HARDEN THE APP</div>'
+  +'<p class="text-sm mt-2" style="color:var(--muted)">Toggle each defence and watch the residual risk score fall. No single control is enough — that is the point.</p>'
+  +'<div id="hardenList" class="flex flex-col gap-2 mt-4"></div>'
+  +'<div class="meter mt-5" style="height:14px"><i id="riskBar" style="background:#FF453A"></i></div>'
+  +'<p class="text-sm mt-3" id="riskMsg"></p></div>';
+ return '<div class="card p-5" style="background:var(--surface2)">'
+  +'<div class="mono text-xs font-bold tracking-widest" style="color:var(--ml)">MINI-LAB · PROFILE THE CAPSTONE</div>'
+  +'<p class="text-sm mt-2" style="color:var(--muted)">Run an Instruments-style trace: where does each token of latency actually go?</p>'
+  +'<div id="profBars" class="flex flex-col gap-3 mt-5"></div>'
+  +'<button class="btn btn-primary mt-4" id="profRun">Run trace</button>'
+  +'<p class="text-sm mt-3" id="profMsg" style="color:var(--muted)"></p></div>';
+}
+function bars(el,rows){
+ el.innerHTML=rows.map(function(r){
+  return '<div class="bar-row"><span style="color:var(--muted)">'+r[0]+'</span>'
+   +'<span class="meter"><i data-w="'+r[1]+'" style="background:'+r[3]+'"></i></span>'
+   +'<span class="mono text-right">'+r[2]+'</span></div>';}).join('');
+ requestAnimationFrame(function(){requestAnimationFrame(function(){
+  el.querySelectorAll('i[data-w]').forEach(function(i){i.style.width=i.getAttribute('data-w')+'%';});});});
+}
+function initLab(id){
+ var q=function(s){return document.querySelector(s);};
+ if(id===1){var c=0,r=0,cycle=false;
+  q('#labInc').onclick=function(){c++;r++;q('#labCount').textContent=c;q('#labRedraws').textContent=r;
+   q('#labMsg').textContent='State mutated → SwiftUI re-ran the views reading count and diffed the frame. Nothing else redrew.';};
+  q('#labCycle').onclick=function(){cycle=true;q('#labRefs').textContent='2';q('#labMem').style.width='88%';
+   q('#labMem').style.background='#FF453A';
+   q('#labMsg').innerHTML='<strong style="color:#FF453A">Leak:</strong> the closure captures self, self owns the closure — refcount never reaches zero, even after the screen closes.';};
+  q('#labFix').onclick=function(){if(!cycle){q('#labMsg').textContent='No cycle to fix yet — create one first.';return;}
+   cycle=false;q('#labRefs').textContent='1';q('#labMem').style.width='12%';q('#labMem').style.background='var(--ios)';
+   q('#labMsg').textContent='[weak self] breaks the cycle: ARC can now free the object when its real owner lets go.';};}
+ if(id===2){var run=function(safe){var v=0,step=0;q('#raceVal').textContent='0';
+   q('#raceMsg').textContent=safe?'Actor serializes each increment — no interleaving.':'Tasks read-modify-write concurrently — updates collide.';
+   var t=setInterval(function(){step++;
+     if(safe){v=step;}else{v=Math.min(step,Math.round(step*0.62)+ (step>7?1:0));}
+     q('#raceVal').textContent=v;
+     if(step>=10){clearInterval(t);
+       q('#raceMsg').innerHTML=safe?'<strong style="color:var(--cyber)">10 / 10.</strong> Every increment landed. This is why actors exist.'
+        :'<strong style="color:#FF453A">'+v+' / 10.</strong> '+(10-v)+' updates silently lost — a data race, the worst kind of bug: intermittent and invisible.';}
+    },140);};
+  q('#raceBad').onclick=function(){run(false);};q('#raceGood').onclick=function(){run(true);};}
+ if(id===3){var show=function(local){
+   q('#routeLocal').setAttribute('aria-pressed',local);q('#routeCloud').setAttribute('aria-pressed',!local);
+   bars(q('#routeBars'),local
+    ?[['Latency',92,'~40 ms','var(--sys)'],['Privacy',100,'never leaves','var(--cyber)'],['Battery',70,'ANE-efficient','var(--sys)'],['Offline',100,'full','var(--cyber)'],['Model power',45,'~3B params','var(--ml)']]
+    :[['Latency',38,'~600 ms','var(--sys)'],['Privacy',72,'stateless PCC','var(--cyber)'],['Battery',88,'radio only','var(--sys)'],['Offline',0,'none','#FF453A'],['Model power',100,'frontier','var(--ml)']]);
+   q('#routeMsg').textContent=local
+    ?'On-device wins on privacy, latency and offline reliability — and costs you model size. Route small, personal, frequent tasks here.'
+    :'Cloud wins on raw capability. PCC keeps it stateless and attested, but it still needs a network and a round trip.';};
+  q('#routeLocal').onclick=function(){show(true);};q('#routeCloud').onclick=function(){show(false);};show(true);}
+ if(id===4){var steps=['Checkout + secret scan','Build (macOS runner)','Unit + UI tests','Code sign (fastlane)','Archive + upload to TestFlight','Notify testers'];
+  var render=function(done,active){q('#pipeSteps').innerHTML=steps.map(function(s,i){
+   var st=i<done?'<span style="color:var(--cyber)">✓</span>':(i===active?'<span style="color:var(--devops)">●</span>':'<span style="color:var(--faint)">○</span>');
+   return '<div class="flex items-center gap-3 rounded-xl px-4 py-3" style="background:var(--surface);border:1px solid var(--border)"><span class="w-5 text-center font-bold">'+st+'</span><span class="text-sm font-medium">'+s+'</span>'+(i<done?'<span class="mono text-xs ml-auto" style="color:var(--cyber)">passed</span>':'')+'</div>';}).join('');};
+  render(0,-1);
+  q('#pipeRun').onclick=function(){var i=0;this.disabled=true;var btn=this;render(0,0);
+   var t=setInterval(function(){i++;render(i,i<steps.length?i:-1);
+    if(i>=steps.length){clearInterval(t);btn.disabled=false;btn.textContent='Pipeline green — shipped. Push again?';toast('Pipeline green — build is on TestFlight');}},650);};}
+ if(id===5){var calc=function(){var p=parseFloat(q('#qParams').value),bits=parseInt(q('#qBits').value,10),ram=parseFloat(q('#qRam').value);
+   q('#qParamsLbl').textContent=p.toFixed(1);
+   var gb=p*bits/8*1.15, pct=Math.min(100,gb/ram*100);
+   q('#qBar').style.width=pct+'%';
+   q('#qBar').style.background=gb>ram*0.75?'#FF453A':(gb>ram*0.45?'var(--sys)':'var(--ml)');
+   q('#qMsg').innerHTML='Weights + ~15% runtime overhead ≈ <strong>'+gb.toFixed(2)+' GB</strong> of '+ram+' GB RAM ('+Math.round(gb/ram*100)+'%). '
+    +(gb>ram*0.75?'<strong style="color:#FF453A">Too big</strong> — iOS will jetsam-kill your app. Quantize further or shrink the model.'
+      :gb>ram*0.45?'Fits, but leaves little headroom for the rest of your app. Test on the smallest device you support.'
+      :'<strong style="color:var(--cyber)">Comfortable fit.</strong> This is the budget that makes on-device intelligence shippable.');};
+  ['#qParams','#qBits','#qRam'].forEach(function(s){q(s).addEventListener('input',calc);});calc();}
+ if(id===6){var defs=[['ATS enforced (HTTPS only)',18],['Certificate pinning',16],['Keys in Keychain / Secure Enclave',22],['CryptoKit, no custom crypto',16],['Secret-scanning in CI',14],['No sensitive data in logs',14]];
+  var on=defs.map(function(){return false;});
+  var render=function(){q('#hardenList').innerHTML=defs.map(function(d,i){
+    return '<button class="skill" role="checkbox" aria-checked="'+on[i]+'" data-i="'+i+'"><span class="box">✓</span><span class="lbl text-sm font-medium">'+d[0]+'</span><span class="mono text-xs ml-auto" style="color:var(--cyber)">−'+d[1]+' risk</span></button>';}).join('');
+   q('#hardenList').querySelectorAll('.skill').forEach(function(b){b.onclick=function(){var i=+b.getAttribute('data-i');on[i]=!on[i];render();};});
+   var risk=100-defs.reduce(function(a,d,i){return a+(on[i]?d[1]:0);},0);
+   q('#riskBar').style.width=risk+'%';
+   q('#riskBar').style.background=risk>55?'#FF453A':(risk>20?'var(--sys)':'var(--cyber)');
+   q('#riskMsg').innerHTML='Residual risk: <strong>'+risk+' / 100</strong>. '
+    +(risk===0?'Defence in depth — every named threat has a control. That is the DevSecOps mindset.'
+      :risk>55?'An attacker with your binary has plenty to work with. Keep hardening.'
+      :'Getting there — each remaining gap is a named threat without a control.');};
+  render();}
+ if(id===7){q('#profRun').onclick=function(){
+   bars(q('#profBars'),[['Neural Engine',78,'78%','var(--ml)'],['GPU',14,'14%','var(--ios)'],['CPU',8,'8%','var(--sys)']]);
+   q('#profMsg').textContent='ANE-bound: inference dominates, CPU is nearly idle. Optimize quantization and chunk size — not your SwiftUI. Measure first, always.';};}
+}
+</script>
+
+<script>
+var done=new Set(); /* session progress */
+var $=function(s){return document.querySelector(s);};
+function esc(s){return s;}
+function toast(msg){var t=$('#toast');t.textContent=msg;t.style.transform='translate(-50%,0)';
+ clearTimeout(t._h);t._h=setTimeout(function(){t.style.transform='translate(-50%,80px)';},2600);}
+function chapterDone(ch){return ch.skills.every(function(_,i){return done.has(ch.id+':'+i);});}
+function chapterCount(ch){return ch.skills.filter(function(_,i){return done.has(ch.id+':'+i);}).length;}
+
+
+/* ===== 90-day milestone path data ===== */
+var STAGES=[
+ {name:'Beginner',when:'Stage 1 · Month 1 · Weeks 1–4 · Days 1–30',color:'#178A43',chapters:[1,2],
+  title:'Build real iOS apps',desc:'How code, memory and screens actually work, then SwiftUI architecture and concurrency. You finish the month able to build — and explain — a real offline-first client.'},
+ {name:'Deep',when:'Stage 2 · Month 2 · Weeks 5–8 · Days 31–60',color:'#0B6FD6',chapters:[3,4,5],
+  title:'Scale it, ship it, make it intelligent',desc:'System design from one phone to millions, CI/CD that ships itself, and Core ML models running on the Neural Engine inside a real RAM budget.'},
+ {name:'Maestro',when:'Stage 3 · Month 3 · Weeks 9–12 + launch · Days 61–90',color:'#8E44D6',chapters:[6,7],
+  title:'Harden it, prove it, defend it',desc:'Local RAG polish, cybersecurity and DevSecOps, then the capstone: an encrypted Core ML app shipped through your own pipeline, profiled, audited and defended like an architect.'}];
+var META={
+ 1:{stage:0,weeks:'Weeks 1–2',days:'Days 1–14',hours:'~10 hours',ink:'#fff',
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 3 12l5 7M16 5l5 7-5 7"/></svg>'},
+ 2:{stage:0,weeks:'Weeks 3–4',days:'Days 15–30',hours:'~12 hours',ink:'#fff',
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>'},
+ 3:{stage:1,weeks:'Weeks 5–6',days:'Days 31–45',hours:'~12 hours',ink:'#231600',
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="5" r="2.6"/><circle cx="5" cy="19" r="2.6"/><circle cx="19" cy="19" r="2.6"/><path d="M12 7.6 6.2 16.6M12 7.6l5.8 9M7.6 19h8.8"/></svg>'},
+ 4:{stage:1,weeks:'Week 7',days:'Days 46–52',hours:'~7 hours',ink:'#06202e',
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-9.4 5.6"/></svg>'},
+ 5:{stage:1,weeks:'Week 8 (+ Week 9 RAG)',days:'Days 53–60',hours:'~10 hours',ink:'#fff',
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 7V3.5M14 7V3.5M10 20.5V17M14 20.5V17M7 10H3.5M7 14H3.5M20.5 10H17M20.5 14H17"/></svg>'},
+ 6:{stage:2,weeks:'Week 10',days:'Days 68–74',hours:'~8 hours',ink:'#052b12',
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 5.5v5c0 4.6 3 8.4 7 10.5 4-2.1 7-5.9 7-10.5v-5Z"/><path d="m9 11.5 2.2 2.2L15.5 9.4"/></svg>'},
+ 7:{stage:2,weeks:'Weeks 11–12 + launch',days:'Days 75–90',hours:'~16 hours',ink:'#fff',
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M7 5H4.5a2.5 2.5 0 0 0 2.6 4.6M17 5h2.5a2.5 2.5 0 0 1-2.6 4.6M12 14v3M8.5 20.5h7M10 17h4l.7 3.5H9.3Z"/></svg>'}};
+var CHECK_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>';
+var FLAG_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4.5c4-2.2 7 2 12 0v8c-5 2-8-2.2-12 0"/></svg>';
+var MILESTONES=[
+ {id:'m1',after:2,stage:0,weeks:'Week 4 · Day 28 checkpoint',title:'Beginner checkpoint',
+  sub:'Build & explain a real client',chapters:[1,2],color:'#178A43',ink:'#fff',
+  criteria:['All 10 Beginner skills checked (Chapters 1–2)','A small SwiftUI app rebuilt from scratch — single source of truth, MVVM split, SwiftData offline storage','Memory lab and actor lab re-run without notes: you can predict the leak and the lost updates before they happen','One AI-written Swift file narrated line by line, with every force-unwrap and retain-cycle risk called out'],
+  proof:'Proof you keep: the app in a GitHub repo with a README explaining its state flow and concurrency choices.'},
+ {id:'m2',after:5,stage:1,weeks:'Week 8 · Day 56 checkpoint',title:'Deep checkpoint',
+  sub:'Scale it, ship it, make it intelligent',chapters:[3,4,5],color:'#0B6FD6',ink:'#fff',
+  criteria:['All 15 Deep skills checked (Chapters 3–5)','A chat-app system design defended out loud: send, deliver, order, scale, failure — using the six-step framework','One push to main that builds, tests, signs and lands on TestFlight with zero manual steps','A quantized model fitted to a real iPhone RAM budget, with the local-vs-cloud routing decision written down'],
+  proof:'Proof you keep: the design doc, a green pipeline run, and your quantization numbers (model size, precision, RAM, quality check).'},
+ {id:'m3',after:7,stage:2,weeks:'Days 85–90 · launch sprint',title:'Maestro milestone',
+  sub:'Ship proof a stranger can verify',chapters:[1,2,3,4,5,6,7],color:'#8E44D6',ink:'#fff',
+  criteria:['All 35 skills checked across the five pillars','Capstone live: encrypted Core ML + RAG app on TestFlight or GitHub, released by your own CI/CD with secret-scanning','An Instruments trace showing where latency goes, and one optimization made from that evidence','OWASP Mobile Top 10 audit of your own app, documented — plus one free certification earned or submitted'],
+  proof:'Proof you keep: live links, the trace, the audit notes, and this roadmap published on GitHub Pages with your name on it.'}];
+var DEPTH={
+ 1:['Use variables, loops and functions without guessing.','Predict value-vs-reference copying and find retain cycles.','Narrate any AI-written Swift file and name its memory risks.'],
+ 2:['Build screens with @State and bindings that just work.','Split MVVM cleanly; async/await and actors without data races.','Design offline-first sync and defend the source of truth.'],
+ 3:['Call an API with URLSession + Codable and handle failure.','Add cache, gateway, queue and replicas only when scale earns them.','Defend a full design: bottlenecks, trade-offs, failure modes, PCC.'],
+ 4:['Branch, PR and merge without breaking main.','GitHub Actions on macOS: build, test, sign, TestFlight.','Release engineering with rollback, secret hygiene and Docker backends.'],
+ 5:['Explain tensors, weights and what the ANE accelerates.','Convert and quantize a model to fit a phone RAM budget.','Local RAG with streaming, measured quality and latency.'],
+ 6:['HTTPS everywhere, no secrets in the binary or UserDefaults.','CryptoKit + Keychain/Enclave, ATS and certificate pinning.','Threat-model first; DevSecOps checks inside CI; OWASP audit.'],
+ 7:['Ship one complete app end to end.','Profile with Instruments and optimize from evidence.','Defend the whole architecture in a systems interview.']};
+function currentChapter(){for(var i=0;i<CHAPTERS.length;i++){if(chapterCount(CHAPTERS[i])<CHAPTERS[i].skills.length)return CHAPTERS[i];}return null;}
+function stageProgress(si){var total=0,got=0;STAGES[si].chapters.forEach(function(id){
+ var ch=CHAPTERS[id-1];total+=ch.skills.length;got+=chapterCount(ch);});return[got,total];}
+function milestoneDone(m){return m.chapters.every(function(id){return chapterDone(CHAPTERS[id-1]);});}
+
+function renderPillars(){
+ $('#pillars').innerHTML=PILLARS.map(function(p){
+  var total=0,got=0;
+  CHAPTERS.forEach(function(ch){ch.skills.forEach(function(s,i){if(s[1]===p.id){total++;if(done.has(ch.id+':'+i))got++;}});});
+  var pct=total?Math.round(got/total*100):0;
+  return '<div><div class="flex items-baseline justify-between gap-2"><span class="text-sm font-semibold">'+p.name+'</span>'
+   +'<span class="mono text-sm font-bold" style="color:'+p.color+'">'+pct+'%</span></div>'
+   +'<div class="meter mt-2"><i style="background:'+p.color+';width:'+pct+'%"></i></div>'
+   +'<div class="text-xs mt-1" style="color:var(--faint)">'+got+' / '+total+' skills</div></div>';}).join('');
+}
+var RANKS=[[0,'Beginner'],[15,'Beginner · Client Builder'],[29,'Deep'],[50,'Deep · Systems & Intelligence'],[72,'Maestro'],[90,'Maestro · Capstone'],[100,'Principal Apple Maestro']];
+function renderProgress(animate){
+ var xp=done.size*100,total=35,pct=Math.round(done.size/total*100);
+ var el=$('#xpNum'),from=parseInt(el.textContent.replace(/[^0-9]/g,''),10)||0;
+ if(animate&&window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  var o={v:from};gsap.to(o,{v:xp,duration:.7,ease:'power2.out',onUpdate:function(){el.textContent=Math.round(o.v).toLocaleString();}});
+ }else el.textContent=xp.toLocaleString();
+ $('#doneCount').textContent=done.size;
+ var rank=RANKS[0][1];RANKS.forEach(function(r){if(pct>=r[0])rank=r[1];});
+ $('#rankName').textContent=rank;
+ var cur=currentChapter();
+ var si=cur?META[cur.id].stage:2;
+ $('#stageName').textContent='Stage '+(si+1)+' of 3 · '+STAGES[si].when.split('·')[1].trim()+' · '+pct+'% of the path';
+ $('#hudStage').textContent=(si+1)+' · '+STAGES[si].name;
+ $('#hudXp').textContent=xp.toLocaleString()+' / 3,500';
+ var nextM=null;MILESTONES.forEach(function(m){if(!nextM&&!milestoneDone(m))nextM=m;});
+ $('#hudNext').textContent=nextM?nextM.title.replace(' checkpoint','').replace(' milestone','')+' · '+nextM.weeks.split('·')[0].trim():'All milestones earned';
+ $('#beamFill').style.width=pct+'%';
+ renderPillars();renderMap();if(window.updateContinue)window.updateContinue();
+}
+function renderMap(){
+ var cur=currentChapter(),curId=cur?cur.id:-1;
+ var offsets=[0,74,112,74,0,-74,-112,-74];
+ var seq=0,html='<div class="path-wrap"><div class="path-line" aria-hidden="true"></div>';
+ STAGES.forEach(function(stage,si){
+  var sp=stageProgress(si),spct=sp[1]?Math.round(sp[0]/sp[1]*100):0;
+  html+='<div class="unit-banner" style="background:'+stage.color+'">'
+   +'<div class="u-top"><h3>'+stage.name+'</h3><span class="u-when">'+stage.when+'</span></div>'
+   +'<p><strong>'+stage.title+'.</strong> '+stage.desc+'</p>'
+   +'<div class="u-bar"><i style="width:'+spct+'%"></i></div>'
+   +'<div class="u-meta"><span>'+sp[0]+' / '+sp[1]+' SKILLS</span><span>'+spct+'%</span></div></div>';
+  stage.chapters.forEach(function(id){
+   var ch=CHAPTERS[id-1],meta=META[id],n=chapterCount(ch),isDone=n===ch.skills.length;
+   var state=isDone?'done':(id===curId?'current':'upcoming');
+   var cta=isDone?'Review lesson':(state==='current'?(n>0?'Continue lesson':'Start lesson'):'Preview lesson');
+   var off=offsets[seq%offsets.length];seq++;
+   html+='<button class="path-item" data-ch="'+id+'" aria-label="'+cta+': Chapter '+id+', '+ch.title+', '+meta.weeks+'">'
+    +'<span class="path-inner" style="--off:'+off+'px">'
+    +'<span class="path-node '+state+'" style="background:'+ch.color+';color:'+meta.ink+'">'
+    +(state==='current'?'<span class="start-bubble">START</span>':'')
+    +(isDone?CHECK_ICON:meta.icon)+'</span>'
+    +'<span class="path-label"><span class="pl-tag" style="color:'+ch.color+'">Chapter '+id+' · '+ch.track+' · '+meta.weeks+'</span>'
+    +'<span class="pl-title">'+ch.title+'</span>'
+    +'<span class="pl-sub">'+ch.sub+'</span>'
+    +'<span class="pl-meta"><span>'+n+' / '+ch.skills.length+' SKILLS</span><span>'+(n*100)+' XP</span><span>'+meta.hours.toUpperCase()+'</span></span>'
+    +'<span class="pl-cta" style="color:'+ch.color+'">'+cta+' →</span></span>'
+    +'</span></button>';
+   MILESTONES.filter(function(m){return m.after===id;}).forEach(function(m){
+    var md=milestoneDone(m);
+    var mState=md?'done':((curId===-1||curId>m.after)?'current':'upcoming');
+    var moff=offsets[seq%offsets.length];seq++;
+    html+='<button class="path-item" data-milestone="'+m.id+'" aria-label="Open '+m.title+': '+m.sub+'">'
+     +'<span class="path-inner" style="--off:'+moff+'px">'
+     +'<span class="path-node milestone '+mState+'" style="background:'+m.color+';color:'+m.ink+'">'
+     +(mState==='current'?'<span class="start-bubble">CHECKPOINT</span>':'')
+     +(md?CHECK_ICON:FLAG_ICON)+'</span>'
+     +'<span class="path-label"><span class="pl-tag" style="color:'+m.color+'">Milestone · '+m.weeks+'</span>'
+     +'<span class="pl-title">'+m.title+'</span>'
+     +'<span class="pl-sub">'+m.sub+'</span>'
+     +'<span class="pl-cta" style="color:'+m.color+'">'+(md?'Milestone earned — review':'See what it takes')+' →</span></span>'
+     +'</span></button>';
+   });
+  });
+ });
+ html+='</div>';
+ $('#chapterMap').innerHTML=html;
+ document.querySelectorAll('[data-ch]').forEach(function(b){
+  b.onclick=function(){openChapter(+b.getAttribute('data-ch'));};});
+ document.querySelectorAll('[data-milestone]').forEach(function(b){
+  b.onclick=function(){openMilestone(b.getAttribute('data-milestone'));};});
+}
+function bindSpot(){
+ document.querySelectorAll('.spot').forEach(function(c){
+  if(c._spot)return;c._spot=true;
+  c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();
+   c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+   c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');});});
+}
+
+/* ---------- drawer ---------- */
+var openId=null;
+function openChapter(id){
+ openId=id;var ch=CHAPTERS.filter(function(c){return c.id===id;})[0];
+ var n=chapterCount(ch),meta=META[id],stage=STAGES[meta.stage];
+ $('#drawerBody').innerHTML=
+  '<div class="p-6 sm:p-8">'
+  +'<div class="flex items-start gap-3"><span class="tag mono" style="background:var(--surface2);color:'+ch.color+'">CHAPTER '+ch.id+' · '+ch.track.toUpperCase()+'</span>'
+  +'<button id="drawerClose" class="btn ml-auto" style="padding:.65rem .9rem" aria-label="Close chapter" data-cursor="Close">✕ Close</button></div>'
+  +'<h2 id="drawerTitle" class="text-3xl font-extrabold tracking-tight mt-4">'+ch.title+'</h2>'
+  +'<p class="font-semibold mt-1" style="color:'+ch.color+'">'+ch.sub+'</p>'
+  +'<p class="mt-3 leading-relaxed" style="color:var(--muted)">'+ch.mission+'</p>'
+  +'<div class="meta-pills"><span style="color:'+stage.color+'">STAGE '+(meta.stage+1)+' · '+stage.name.toUpperCase()+'</span>'
+  +'<span>'+meta.weeks.toUpperCase()+'</span><span>'+meta.days.toUpperCase()+'</span><span>'+meta.hours.toUpperCase()+' TOTAL</span></div>'
+  +'<div class="lesson-flow" aria-label="Lesson flow">'
+  +'<div><b>15m</b><span>Learn the model</span></div><div><b>Lab</b><span>Play the simulation</span></div>'
+  +'<div><b>Build</b><span>Write the real thing</span></div><div><b>Audit</b><span>Check AI-written code</span></div>'
+  +'<div><b>+XP</b><span>Tick skills you can teach</span></div></div>'
+  +'<h3 class="text-lg font-extrabold mt-9">Beginner → Deep → Maestro, for this chapter</h3>'
+  +'<div class="depth-grid">'
+  +'<div style="--dc:#30D158"><h4>Beginner</h4><p>'+DEPTH[id][0]+'</p></div>'
+  +'<div style="--dc:#64D2FF"><h4>Deep</h4><p>'+DEPTH[id][1]+'</p></div>'
+  +'<div style="--dc:#BF5AF2"><h4>Maestro</h4><p>'+DEPTH[id][2]+'</p></div></div>'
+  +'<div class="flex items-center gap-3 mt-5"><div class="meter flex-1"><i style="background:'+ch.color+';width:'+(n/ch.skills.length*100)+'%"></i></div>'
+  +'<span class="mono text-sm font-bold">'+n+' / '+ch.skills.length+'</span></div>'
+
+  +'<h3 class="text-lg font-extrabold mt-9">Core mental model</h3>'
+  +ch.model.map(function(m){return '<p class="mt-3 leading-relaxed text-[15px]" style="color:var(--muted)">'+m+'</p>';}).join('')
+
+  +'<h3 class="text-lg font-extrabold mt-9">Interactive concept lab</h3><div class="mt-3">'+labHTML(ch.id)+'</div>'
+
+  +'<h3 class="text-lg font-extrabold mt-9">Free videos &amp; docs</h3><div class="flex flex-col gap-2 mt-3">'
+  +ch.resources.map(function(r){
+    var watch=/youtube/i.test(r[2]);
+    return '<a class="reslink" data-cursor="'+(watch?'Watch':'Open')+'" href="'+r[2]+'" target="_blank" rel="noopener"><span class="flex-1"><span class="block font-semibold text-[15px]">'+r[0]+'</span>'
+     +'<span class="block text-sm" style="color:var(--muted)">'+r[1]+'</span>'
+     +'<span class="cta" style="color:var(--ios)">'+(watch?'▶ Click to watch':'Click to open')+' ↗</span></span>'
+     +'<span class="tag mono shimmer" style="background:rgba(48,209,88,.15);color:var(--cyber)">$0 FREE</span></a>';}).join('')
+  +'</div>'
+
+  +'<h3 class="text-lg font-extrabold mt-9">AI code-auditor checklist</h3>'
+  +'<p class="text-sm mt-1" style="color:var(--muted)">When an AI writes this chapter\'s code for you, verify:</p>'
+  +'<ul class="mt-3 flex flex-col gap-2 list-none p-0">'
+  +ch.audit.map(function(a){return '<li class="flex gap-3 text-[15px] leading-relaxed" style="color:var(--muted)"><span style="color:'+ch.color+'">▸</span><span>'+a+'</span></li>';}).join('')
+  +'</ul>'
+
+  +'<h3 class="text-lg font-extrabold mt-9">Skills — check off to earn XP</h3>'
+  +'<div class="flex flex-col gap-2 mt-3">'
+  +ch.skills.map(function(s,i){
+    var on=done.has(ch.id+':'+i);
+    return '<button class="skill" data-cursor="Check" role="checkbox" aria-checked="'+on+'" data-skill="'+i+'"><span class="box">✓</span>'
+     +'<span class="lbl text-[15px] font-medium flex-1">'+s[0]+'<span class="block text-xs font-bold mt-1" style="color:var(--cyber)">Tap to '+(on?'uncheck':'check')+' · +100 XP</span></span></button>';}).join('')
+  +'</div>'
+  +(id<7?'<button id="nextCh" class="btn btn-primary w-full mt-8" data-cursor="Open">Open next chapter: '+CHAPTERS[id].title+' →</button>'
+        :'<div class="card p-5 mt-8 text-center" style="background:var(--surface2)"><div class="font-extrabold">The summit.</div><p class="text-sm mt-1" style="color:var(--muted)">Ship the capstone, then put this roadmap itself on GitHub Pages.</p><button id="drawerGoLive" class="btn btn-primary mt-4">Go Live on GitHub (Free)</button></div>')
+  +'</div>';
+ $('#drawer').classList.add('open');$('#drawer').setAttribute('aria-hidden','false');
+ $('#scrim').classList.add('open');document.body.style.overflow='hidden';
+ $('#drawer').scrollTop=0;
+ initLab(ch.id);
+ $('#drawerClose').onclick=closeDrawer;
+ var nx=$('#nextCh');if(nx)nx.onclick=function(){openChapter(id+1);};
+ var gl=$('#drawerGoLive');if(gl)gl.onclick=function(){closeDrawer();openDeploy();};
+ document.querySelectorAll('[data-skill]').forEach(function(b){
+  b.onclick=function(){
+   var key=ch.id+':'+b.getAttribute('data-skill');
+   var wasDone=chapterDone(ch);
+   if(done.has(key))done.delete(key);else done.add(key);
+   b.setAttribute('aria-checked',done.has(key));
+   renderProgress(true);
+   var nowDone=chapterDone(ch);
+   /* refresh drawer header meter */
+   var meter=$('#drawerBody .meter i');if(meter)meter.style.width=(chapterCount(ch)/ch.skills.length*100)+'%';
+   if(nowDone&&!wasDone){celebrate(ch);toast('Chapter '+ch.id+' complete — +500 XP banked');}
+   else if(done.has(key))toast('+100 XP');
+  };});
+}
+
+function openMilestone(mid){
+ var m=MILESTONES.filter(function(x){return x.id===mid;})[0];if(!m)return;
+ var md=milestoneDone(m);
+ var total=0,got=0;m.chapters.forEach(function(id){total+=CHAPTERS[id-1].skills.length;got+=chapterCount(CHAPTERS[id-1]);});
+ $('#drawerBody').innerHTML=
+  '<div class="p-6 sm:p-8">'
+  +'<div class="flex items-start gap-3"><span class="tag mono" style="background:var(--surface2);color:'+m.color+'">MILESTONE · '+m.weeks.toUpperCase()+'</span>'
+  +'<button id="drawerClose" class="btn ml-auto" style="padding:.65rem .9rem" aria-label="Close milestone">✕ Close</button></div>'
+  +'<h2 id="drawerTitle" class="text-3xl font-extrabold tracking-tight mt-4">'+m.title+'</h2>'
+  +'<p class="font-semibold mt-1" style="color:'+m.color+'">'+m.sub+'</p>'
+  +'<div class="flex items-center gap-3 mt-5"><div class="meter flex-1"><i style="background:'+m.color+';width:'+(total?got/total*100:0)+'%"></i></div>'
+  +'<span class="mono text-sm font-bold">'+got+' / '+total+' skills</span></div>'
+  +'<p class="mt-4 leading-relaxed" style="color:var(--muted)">'+(md
+    ?'Earned. Every linked skill is checked — keep the proof below somewhere a stranger can verify it.'
+    :'This checkpoint is earned, not watched. It completes when every linked skill below is checked and the proof exists.')+'</p>'
+  +'<h3 class="text-lg font-extrabold mt-8">What it takes</h3>'
+  +'<ul class="mt-3 flex flex-col gap-2 list-none p-0">'
+  +m.criteria.map(function(c){return '<li class="flex gap-3 text-[15px] leading-relaxed" style="color:var(--muted)"><span style="color:'+m.color+'">▸</span><span>'+c+'</span></li>';}).join('')
+  +'</ul>'
+  +'<div class="proof">'+m.proof+'</div>'
+  +'<h3 class="text-lg font-extrabold mt-8">Linked lessons</h3><div class="flex flex-col gap-2 mt-3">'
+  +m.chapters.map(function(id){var ch=CHAPTERS[id-1];
+    return '<button class="skill" data-open-chapter="'+id+'"><span class="box" style="'+(chapterDone(ch)?'background:var(--cyber);border-color:transparent;color:#fff':'')+'">✓</span>'
+     +'<span class="lbl text-[15px] font-medium flex-1">Chapter '+id+' — '+ch.title
+     +'<span class="block text-xs font-bold mt-1" style="color:var(--faint)">'+META[id].weeks+' · '+chapterCount(ch)+' / '+ch.skills.length+' skills · tap to open</span></span></button>';}).join('')
+  +'</div></div>';
+ $('#drawer').classList.add('open');$('#drawer').setAttribute('aria-hidden','false');
+ $('#scrim').classList.add('open');document.body.style.overflow='hidden';
+ $('#drawer').scrollTop=0;
+ $('#drawerClose').onclick=closeDrawer;
+}
+function closeDrawer(){
+ $('#drawer').classList.remove('open');$('#drawer').setAttribute('aria-hidden','true');
+ $('#scrim').classList.remove('open');document.body.style.overflow='';openId=null;
+}
+$('#scrim').onclick=closeDrawer;
+function celebrate(ch){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var colors=['#0A84FF','#BF5AF2','#FF9F0A','#64D2FF','#30D158'];
+ for(var i=0;i<42;i++){
+  var p=document.createElement('div');p.className='particle';
+  p.style.background=colors[i%colors.length];
+  p.style.left=(innerWidth/2)+'px';p.style.top=(innerHeight*0.35)+'px';
+  document.body.appendChild(p);
+  var ang=Math.random()*Math.PI*2,dist=120+Math.random()*260;
+  p.animate([
+   {transform:'translate(0,0) rotate(0deg)',opacity:1},
+   {transform:'translate('+(Math.cos(ang)*dist)+'px,'+(Math.sin(ang)*dist+220)+'px) rotate('+(Math.random()*540-270)+'deg)',opacity:0}
+  ],{duration:1100+Math.random()*700,easing:'cubic-bezier(.22,1,.36,1)'}).onfinish=(function(el){return function(){el.remove();};})(p);
+ }
+}
+
+/* ---------- cert vault ---------- */
+var TRACKS=['All','Core ML','iOS','System Design','DevOps','Cybersecurity'];
+var trackColor={'Core ML':'var(--ml)','iOS':'var(--ios)','System Design':'var(--sys)','DevOps':'var(--devops)','Cybersecurity':'var(--cyber)'};
+var activeTrack='All';
+function renderCerts(){
+ $('#certFilters').innerHTML=TRACKS.map(function(t){
+  return '<button class="chip" data-cursor="Filter" data-track="'+t+'" aria-pressed="'+(t===activeTrack)+'">'+t+'</button>';}).join('');
+ document.querySelectorAll('[data-track]').forEach(function(b){
+  b.onclick=function(){activeTrack=b.getAttribute('data-track');renderCerts();};});
+ var list=CERTS.filter(function(c){return activeTrack==='All'||c.track===activeTrack;});
+ $('#certGrid').innerHTML=list.map(function(c){
+  var free=c.cost.indexOf('$0')===0;
+  return '<article class="card spot cert-card p-5 flex flex-col reveal in">'
+   +'<div class="flex items-center gap-2 flex-wrap"><span class="tag mono" style="background:var(--surface2);color:'+trackColor[c.track]+'">'+c.track.toUpperCase()+'</span>'
+   +'<span class="tag mono '+(free?'shimmer':'')+'" style="background:'+(free?'rgba(48,209,88,.15)':'rgba(255,159,10,.15)')+';color:'+(free?'var(--cyber)':'var(--sys)')+'">'+c.cost.toUpperCase()+'</span></div>'
+   +'<h3 class="font-extrabold text-lg tracking-tight mt-3">'+c.name+'</h3>'
+   +'<div class="mono text-xs mt-1" style="color:var(--faint)">'+c.format+'</div>'
+   +'<p class="text-sm leading-relaxed mt-2 flex-1" style="color:var(--muted)">'+c.desc+'</p>'
+   +'<a class="btn mt-4" data-cursor="Open" href="'+c.url+'" target="_blank" rel="noopener">'+(c.linkLabel||'Click to open official page ↗')+'</a></article>';}).join('')
+  ||'<p style="color:var(--muted)">No entries in this track yet.</p>';
+ bindSpot();
+}
+
+/* ---------- deploy modal ---------- */
+function openDeploy(){$('#deployModal').classList.add('open');$('#deployModal').setAttribute('aria-hidden','false');
+ $('#deployScrim').classList.add('open');document.body.style.overflow='hidden';updateUrl();}
+function closeDeploy(){$('#deployModal').classList.remove('open');$('#deployModal').setAttribute('aria-hidden','true');
+ $('#deployScrim').classList.remove('open');document.body.style.overflow='';}
+$('#goLiveBtn').onclick=openDeploy;
+$('#deployClose').onclick=closeDeploy;
+$('#deployScrim').onclick=closeDeploy;
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeDeploy();closeDrawer();}});
+function fullHTML(){return '<!DOCTYPE html>\n'+document.documentElement.outerHTML;}
+function copyText(txt,msg){
+ function fallback(){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');toast(msg);}catch(e){toast('Copy failed — use Download instead');}
+  ta.remove();}
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(txt).then(function(){toast(msg);},fallback);
+ }else fallback();
+}
+$('#dlBtn').onclick=function(){
+ var blob=new Blob([fullHTML()],{type:'text/html'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='index.html';
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+ toast('index.html downloaded — now create your repo');};
+$('#copyHtmlBtn').onclick=function(){copyText(fullHTML(),'Full HTML copied — paste it into a new index.html on GitHub');};
+function liveUrl(){
+ var u=($('#ghUser').value||'').trim().replace(/\s+/g,''),r=($('#ghRepo').value||'').trim().replace(/\s+/g,'-');
+ return 'https://'+(u||'<username>')+'.github.io/'+(r||'<repo-name>')+'/';}
+function updateUrl(){$('#liveUrl').textContent=liveUrl();}
+$('#ghUser').addEventListener('input',updateUrl);
+$('#ghRepo').addEventListener('input',updateUrl);
+$('#copyUrlBtn').onclick=function(){
+ if(!$('#ghUser').value.trim()||!$('#ghRepo').value.trim()){toast('Type your username and repo name first');return;}
+ copyText(liveUrl(),'Live URL copied');};
+$('#copyReadmeBtn').onclick=function(){
+ var url=liveUrl();
+ var md='# Zero to Apple Maestro\n\n'
+  +'A free, chapter-by-chapter roadmap from core foundations to Principal Apple Maestro across **Core ML**, **iOS architecture**, **system design**, **DevOps** and **cybersecurity**.\n\n'
+  +'**Live site:** '+url+'\n\n'
+  +'## What is inside\n\n'
+  +'- A 90-day milestone path: Beginner → Deep → Maestro, 7 chapters, 3 checkpoints\n'
+  +'- Week-by-week plan (about 60 minutes a day) covering every lab, system design and free cert\n'
+  +'- Memory & state simulator, on-device vs. cloud routing toggle, quantization RAM calculator\n'
+  +'- XP, ranks and five-pillar mastery meters\n'
+  +'- A vault of free tests and certifications ($0 routes, honestly flagged)\n'
+  +'- AI code-auditor checklists for every chapter\n\n'
+  +'## Run it\n\n'
+  +'One self-contained `index.html` — no build step. Open it in a browser, or host it free with GitHub Pages:\n'
+  +'**Settings → Pages → Deploy from a branch → `main` / `(root)` → Save.**\n\n'
+  +'Every learning resource linked from the site is free.\n';
+ copyText(md,'Portfolio README.md copied — paste it into your repo');};
+
+/* ---------- theme ---------- */
+$('#themeBtn').onclick=function(){
+ var h=document.documentElement;
+ h.setAttribute('data-theme',h.getAttribute('data-theme')==='dark'?'light':'dark');};
+
+/* ---------- init ---------- */
+renderProgress(false);
+renderCerts();
+bindSpot();
+/* reveals handled by Phase 4 layer below — transform only, text never washed out */
+</script>
+
+<script>
+/* ===== PHASE 4: Rule Zero interaction layer ===== */
+(function(){
+"use strict";
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $=function(q){return document.querySelector(q);};
+var $$=function(q){return Array.prototype.slice.call(document.querySelectorAll(q));};
+
+/* --- playable lab launcher --- */
+var LABS=[
+ [1,'Memory & State Simulator','Mutate @Observable state, create a retain cycle, fix it with [weak self].','var(--ios)'],
+ [2,'Actor vs. Data Race','Ten tasks, one counter. Watch updates vanish — then serialize them.','var(--ios)'],
+ [3,'On-Device vs. Cloud Routing','Flip the route and compare latency, privacy, battery, offline.','var(--sys)'],
+ [4,'Run the Pipeline','Push to main and watch build → test → sign → TestFlight go green.','var(--devops)'],
+ [5,'Quantization RAM Calculator','Slide model size and precision against a real iPhone RAM budget.','var(--ml)'],
+ [6,'Harden the App','Toggle six defences and drive residual risk to zero.','var(--cyber)'],
+ [7,'Profile the Capstone','Run a trace: ANE vs GPU vs CPU, where latency really goes.','var(--ml)']];
+$('#labGrid').innerHTML=LABS.map(function(l){
+ return '<button class="card spot lab-card p-5 reveal" data-open-chapter="'+l[0]+'" data-cursor="Play">'
+  +'<span class="tag mono" style="background:var(--surface2);color:'+l[3]+'">CHAPTER '+l[0]+' LAB</span>'
+  +'<span class="block text-lg font-extrabold tracking-tight mt-3">'+l[1]+'</span>'
+  +'<span class="block text-sm leading-relaxed mt-2" style="color:var(--muted)">'+l[2]+'</span>'
+  +'<span class="cta" style="color:'+l[3]+'">Play this lab →</span></button>';}).join('');
+
+/* --- resource hub link rows + live preview --- */
+var LINKS=[
+ ['Apple Developer — Develop in Swift','iOS','Official free tutorials: Swift, SwiftUI, AI & ML, project by project.','https://developer.apple.com/tutorials/develop-in-swift/welcome-to-develop-in-swift-tutorials','var(--ios)'],
+ ['Stanford CS193p','iOS','The full Stanford SwiftUI course — lectures, readings, assignments, free.','https://cs193p.stanford.edu/','var(--ios)'],
+ ['Hugging Face — LLM & Agents Courses','Core ML','Free courses with notebooks and verified certificates on the Agents track.','https://huggingface.co/learn/agents-course','#7C3AED'],
+ ['The System Design Primer','System Design','Open-source architecture case studies with sample solutions.','https://github.com/donnemartin/system-design-primer','#B45309'],
+ ['GitHub Skills','DevOps','Hands-on Git and GitHub Actions exercises inside real repositories.','https://skills.github.com','#0369A1'],
+ ['OWASP MASTG','Cybersecurity','The mobile security testing guide — run its iOS cases on your own app.','https://mas.owasp.org/MASTG/0x03-Overview/','#15803D']];
+function preview(i){var l=LINKS[i];
+ $('#linkPreview').innerHTML='<span class="tag mono" style="background:var(--surface2);color:'+l[4]+'">'+l[1].toUpperCase()+' · $0 FREE</span>'
+  +'<div class="text-xl font-extrabold tracking-tight mt-3">'+l[0]+'</div>'
+  +'<p class="text-sm leading-relaxed mt-2" style="color:var(--muted)">'+l[2]+'</p>'
+  +'<p class="mono text-xs mt-3 break-all" style="color:var(--faint)">'+l[3]+'</p>'
+  +'<span class="cta" style="color:'+l[4]+'">Click the row to open ↗</span>';}
+$('#linkRows').innerHTML=LINKS.map(function(l,i){
+ return '<a class="link-row reveal" style="--flood:'+l[4]+'" data-link="'+i+'" data-cursor="Open" href="'+l[3]+'" target="_blank" rel="noopener">'
+  +'<span><span class="block font-extrabold">'+l[0]+'</span><span class="block text-sm" style="opacity:.85">'+l[1]+' · $0 free · Click to open</span></span>'
+  +'<span class="arr" aria-hidden="true">→</span></a>';}).join('');
+$$('[data-link]').forEach(function(r){var i=+r.getAttribute('data-link');
+ r.addEventListener('pointerenter',function(){preview(i);});
+ r.addEventListener('focus',function(){preview(i);});});
+preview(0);
+
+/* --- page wipe transitions --- */
+var wiping=false;
+function wipeThen(cb){cb();} /* instant: no transition delay between tap and result */
+function goTo(sel){var t=$(sel);if(!t)return;
+ wipeThen(function(){t.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});});}
+document.addEventListener('click',function(e){
+ var g=e.target.closest('[data-goto]');
+ if(g){goTo(g.getAttribute('data-goto'));return;}
+ var oc=e.target.closest('[data-open-chapter]');
+ if(oc){var id=+oc.getAttribute('data-open-chapter');
+   wipeThen(function(){openChapter(id);});return;}
+ var a=e.target.closest('a[href^="#"]');
+ if(a&&a.getAttribute('href').length>1){e.preventDefault();goTo(a.getAttribute('href'));}
+});
+var fg=$('#footerGoLive');if(fg)fg.addEventListener('click',function(){wipeThen(openDeploy);});
+$('#scrollPrompt').addEventListener('click',function(){goTo('#chapters');});
+
+/* --- chapter rail: drag / swipe / arrows / keys --- */
+var rail=$('#chapterMap'),dragging=false,dragMoved=0,startX=0,startScroll=0;
+rail.addEventListener('pointerdown',function(e){dragging=true;dragMoved=0;startX=e.clientX;startScroll=rail.scrollLeft;});
+rail.addEventListener('pointermove',function(e){if(!dragging)return;
+ var dx=e.clientX-startX;dragMoved=Math.max(dragMoved,Math.abs(dx));
+ if(dragMoved>6)rail.scrollLeft=startScroll-dx;});
+['pointerup','pointercancel','pointerleave'].forEach(function(ev){
+ rail.addEventListener(ev,function(){dragging=false;});});
+/* chapter grid: clicks always open the chapter */
+function railStep(dir){var card=rail.querySelector('.node');
+ rail.scrollBy({left:dir*((card?card.offsetWidth:360)+18),behavior:reduced?'auto':'smooth'});}
+$('#railPrev').addEventListener('click',function(){railStep(-1);});
+$('#railNext').addEventListener('click',function(){railStep(1);});
+rail.addEventListener('keydown',function(e){
+ if(e.key==='ArrowRight'){e.preventDefault();railStep(1);}
+ if(e.key==='ArrowLeft'){e.preventDefault();railStep(-1);}});
+rail.addEventListener('scroll',function(){
+ var card=rail.querySelector('.node');if(!card)return;
+ var i=Math.min(7,Math.max(1,Math.round(rail.scrollLeft/(card.offsetWidth+18))+1));
+ $('#railPos').textContent=i+' / 7';},{passive:true});
+
+/* --- mastery pillars are clickable too --- */
+var pillarChapter={ios:2,ml:5,sys:3,devops:4,cyber:6};
+$('#pillars').addEventListener('click',function(e){
+ var row=e.target.closest('#pillars > div');if(!row)return;
+ var idx=Array.prototype.indexOf.call(row.parentNode.children,row);
+ var ids=['ios','ml','sys','devops','cyber'];
+ wipeThen(function(){openChapter(pillarChapter[ids[idx]]);});});
+$('#pillars').setAttribute('data-cursor','Open');
+
+/* --- scroll reveals (transform only) --- */
+var io=new IntersectionObserver(function(es){es.forEach(function(en){
+ if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12});
+$$('.reveal, section > h2, section > p').forEach(function(el){el.classList.add('reveal');io.observe(el);});
+
+/* --- headings react to cursor --- */
+/* headings are headings — only real controls are clickable */
+
+/* --- hero title letters --- */
+var title=$('#heroTitle'),raw=title.textContent;title.textContent='';
+var letters=[];
+raw.split(' ').forEach(function(word,wi,arr){
+ var w=document.createElement('span');w.className='word';title.appendChild(w);
+ word.split('').forEach(function(ch){
+  var sp=document.createElement('span');sp.className='ltr'+(word==='Maestro'?' accent':'');
+  sp.textContent=ch;w.appendChild(sp);letters.push({el:sp,x:0,y:0,s:1});});
+ if(wi<arr.length-1)title.appendChild(document.createTextNode(' '));});
+
+/* --- 3D neural core on canvas --- */
+var cv=$('#heroCanvas'),ctx=cv.getContext('2d'),wrap=$('#heroCanvasWrap');
+var pts=[],pairs=[],N=130;
+for(var i=0;i<N;i++){var y=1-(i/(N-1))*2,r=Math.sqrt(Math.max(0,1-y*y)),th=i*2.399963;
+ pts.push([Math.cos(th)*r,y,Math.sin(th)*r]);}
+for(var a=0;a<N;a++)for(var b=a+1;b<N;b++){
+ var dx=pts[a][0]-pts[b][0],dy=pts[a][1]-pts[b][1],dz=pts[a][2]-pts[b][2];
+ if(dx*dx+dy*dy+dz*dz<0.16)pairs.push([a,b]);}
+var COLORS=['#0A84FF','#BF5AF2','#FF9F0A','#64D2FF','#30D158'];
+var rotY=.6,rotX=.35,velY=reduced?0:.006,velX=0,heroVisible=true,spinDrag=null;
+function sizeCanvas(){var dpr=Math.min(window.devicePixelRatio||1,1.5);
+ var w=wrap.clientWidth,h=cv.clientHeight||420;
+ cv.width=w*dpr;cv.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);return[w,h];}
+var dims=sizeCanvas();
+addEventListener('resize',function(){dims=sizeCanvas();if(reduced)drawCore();});
+function drawCore(){
+ var w=dims[0],h=dims[1];ctx.clearRect(0,0,w,h);
+ var cx=w/2,cy=h/2,R=Math.min(w,h)*0.34;
+ var cyY=Math.cos(rotY),syY=Math.sin(rotY),cxX=Math.cos(rotX),sxX=Math.sin(rotX);
+ var proj=pts.map(function(p){
+  var x=p[0]*cyY+p[2]*syY,z=-p[0]*syY+p[2]*cyY;
+  var y2=p[1]*cxX-z*sxX,z2=p[1]*sxX+z*cxX;
+  var sc=2.6/(2.6+z2);return[cx+x*R*sc,cy+y2*R*sc,z2,sc];});
+ /* orbit rings */
+ for(var k=0;k<3;k++){ctx.beginPath();
+  ctx.ellipse(cx,cy,R*1.28,R*0.42,rotY*0.35+k*1.05,0,Math.PI*2);
+  ctx.strokeStyle=COLORS[k]+'55';ctx.lineWidth=1.6;ctx.stroke();}
+ ctx.lineWidth=1;
+ pairs.forEach(function(pr){var A=proj[pr[0]],B=proj[pr[1]];
+  if(A[2]>0.55&&B[2]>0.55)return;
+  ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);
+  ctx.strokeStyle='rgba(140,150,180,'+(0.28-Math.max(A[2],B[2])*0.14)+')';ctx.stroke();});
+ proj.forEach(function(p,i){ctx.beginPath();
+  ctx.arc(p[0],p[1],Math.max(1.4,3.4*p[3]),0,Math.PI*2);
+  ctx.fillStyle=COLORS[i%5];ctx.globalAlpha=p[2]>0.6?0.35:1;ctx.fill();ctx.globalAlpha=1;});
+ /* core chip */
+ ctx.beginPath();ctx.arc(cx,cy,R*0.30,0,Math.PI*2);
+ ctx.fillStyle='rgba(191,90,242,.20)';ctx.fill();
+ ctx.strokeStyle='#BF5AF2';ctx.lineWidth=2.5;ctx.stroke();
+ ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--text')||'#fff';
+ ctx.font='800 13px "JetBrains Mono",monospace';ctx.textAlign='center';
+ ctx.fillText('ANE',cx,cy-2);ctx.font='700 9px "JetBrains Mono",monospace';
+ ctx.fillText('NEURAL CORE',cx,cy+13);
+}
+new IntersectionObserver(function(es){heroVisible=es[0].isIntersecting;}).observe(wrap);
+wrap.addEventListener('pointerdown',function(e){spinDrag={x:e.clientX,y:e.clientY};});
+addEventListener('pointermove',function(e){if(!spinDrag)return;
+ velY=(e.clientX-spinDrag.x)*0.00045;velX=(e.clientY-spinDrag.y)*0.0003;
+ rotY+=(e.clientX-spinDrag.x)*0.008;rotX+=(e.clientY-spinDrag.y)*0.005;
+ rotX=Math.max(-1.1,Math.min(1.1,rotX));spinDrag={x:e.clientX,y:e.clientY};
+ if(reduced)drawCore();});
+addEventListener('pointerup',function(){spinDrag=null;});
+cv.addEventListener('keydown',function(e){
+ if(e.key==='ArrowRight'){e.preventDefault();velY=.03;rotY+=.25;if(reduced)drawCore();}
+ if(e.key==='ArrowLeft'){e.preventDefault();velY=-.03;rotY-=.25;if(reduced)drawCore();}
+ if(e.key==='ArrowUp'){e.preventDefault();rotX=Math.max(-1.1,rotX-.15);if(reduced)drawCore();}
+ if(e.key==='ArrowDown'){e.preventDefault();rotX=Math.min(1.1,rotX+.15);if(reduced)drawCore();}});
+
+/* --- cursor ring with live label --- */
+var ring=$('#cursorRing'),mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my,ringLabel='';
+addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;
+ var t=e.target.closest?e.target.closest('[data-cursor],a,button,.skill,.node'):null;
+ if(t){ring.classList.add('on','hot');
+  var lbl=t.getAttribute('data-cursor')||(t.tagName==='A'?'Open':'Tap');
+  if(lbl!==ringLabel){ringLabel=lbl;ring.textContent=lbl;}}
+ else{ring.classList.add('on');ring.classList.remove('hot');
+  if(ringLabel){ringLabel='';ring.textContent='';}}},{passive:true});
+document.addEventListener('mouseleave',function(){ring.classList.remove('on');});
+
+/* --- one shared animation loop: cursor, letters, parallax, 3D --- */
+var layers=$$('[data-depth]'),pmx=0,pmy=0;
+function frame(){
+ rx+=(mx-rx)*0.20;ry+=(my-ry)*0.20;
+ var hot=ring.classList.contains('hot');
+ ring.style.transform='translate('+(rx-27)+'px,'+(ry-27)+'px) scale('+(hot?1.35:1)+')';
+ pmx+=(((mx/innerWidth)-.5)-pmx)*0.06;pmy+=(((my/innerHeight)-.5)-pmy)*0.06;
+ if(heroVisible){
+  layers.forEach(function(el){var d=+el.getAttribute('data-depth');
+   el.style.translate=(-pmx*d)+'px '+(-pmy*d*0.6)+'px';});
+  letters.forEach(function(L){var r=L.el.getBoundingClientRect();
+   var dx=mx-(r.left+r.width/2),dy=my-(r.top+r.height/2);
+   var dist=Math.sqrt(dx*dx+dy*dy),near=Math.max(0,1-dist/170);
+   var ty=-near*7,ts=1+near*0.07;
+   L.y+=(ty-L.y)*0.18;L.s+=(ts-L.s)*0.18;
+   L.el.style.transform='translateY('+L.y.toFixed(1)+'px) scale('+L.s.toFixed(3)+')';});
+  if(!spinDrag){rotY+=velY;rotX+=velX;velX*=0.94;
+   velY+=(0.006-velY)*0.012;}
+  drawCore();
+ }
+ requestAnimationFrame(frame);
+}
+if(reduced){drawCore();ring.remove();}
+else requestAnimationFrame(frame);
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&reduced)drawCore();});
+})();
+</script>
+
+<script>
+/* ===== Clarity pass: system-design simulator + next-step guide ===== */
+(function(){
+"use strict";
+var NODES=[
+ ['Phone app','URLSession + Codable'],
+ ['CDN','images & files near users'],
+ ['Load balancer','spreads traffic'],
+ ['API servers','stateless, add more anytime'],
+ ['Cache','hot answers in memory'],
+ ['Queue + workers','slow jobs in background'],
+ ['Database','source of truth'],
+ ['Read replicas','copies for read traffic'],
+ ['Shards','data split across machines']];
+var SCALES=[
+ {on:[0,3,6],
+  brk:'Nothing, yet. One server and one database handle 10 users easily — the risk is building for scale you don\'t have.',
+  add:'Just the basics: one API server, one database, HTTPS, backups. Ship and learn from real users.',
+  trade:'Simplicity wins. Every extra piece is a thing that can break at 3 a.m.'},
+ {on:[0,1,2,3,4,6],
+  brk:'The database. Every screen load hits it, pages slow down, and one busy server becomes a single point of failure.',
+  add:'A load balancer with 2–3 stateless API servers, a cache for hot data (feeds, profiles), and a CDN for images and files.',
+  trade:'Cached data can be briefly stale. You choose: fresh-and-slow, or fast-and-seconds-old.'},
+ {on:[0,1,2,3,4,5,6,7],
+  brk:'Writes and slow jobs. Email, image processing and notifications block requests; read traffic drowns the main database.',
+  add:'A queue with background workers for anything slow, read replicas for read traffic, rate limits per user, and monitoring with alerts.',
+  trade:'Eventual consistency: a replica may lag a second behind. Design the UI to tolerate it.'},
+ {on:[0,1,2,3,4,5,6,7,8],
+  brk:'A single database can no longer hold or write everything, and one region going down takes the product with it.',
+  add:'Sharding (split data by user or region), multi-region deployment, and careful capacity planning. This is Apple PCC / iCloud territory.',
+  trade:'Complexity explodes: cross-shard queries hurt, and correctness needs deliberate design — not hope.'}];
+var diagram=document.getElementById('sysDiagram');
+function renderScale(i){
+ var sc=SCALES[i];
+ diagram.innerHTML=NODES.map(function(n,idx){
+  var on=sc.on.indexOf(idx)>-1;
+  return (idx?'<span class="darrow" aria-hidden="true">→</span>':'')
+   +'<div class="dnode'+(on?' on':'')+'"><b>'+n[0]+'</b><span>'+n[1]+'</span></div>';
+ }).join('');
+ document.getElementById('scaleBreak').textContent=sc.brk;
+ document.getElementById('scaleAdd').textContent=sc.add;
+ document.getElementById('scaleTrade').textContent=sc.trade;
+ document.querySelectorAll('.scale-btn').forEach(function(b){
+  b.setAttribute('aria-pressed',+b.getAttribute('data-scale')===i?'true':'false');});
+}
+document.querySelectorAll('.scale-btn').forEach(function(b){
+ b.addEventListener('click',function(){renderScale(+b.getAttribute('data-scale'));});});
+renderScale(0);
+
+var BLOCKS=[
+ ['Client–server & APIs','The phone asks; the server answers. A clean API (few endpoints, typed JSON, pagination, versioning) is the contract both sides build against.','Always — this is the starting point.','A sloppy API is forever: old app versions in the wild keep calling it.'],
+ ['Load balancer','One front door that spreads requests across many identical servers and routes around dead ones.','When one server is a bottleneck or a single point of failure.','Servers must be stateless — no session data kept on one machine.'],
+ ['Cache','Keep hot answers in fast memory (on-device, CDN edge, or Redis) so the database is touched rarely.','Read-heavy screens: feeds, profiles, catalogues.','Staleness and invalidation. Decide how old an answer may be, per screen.'],
+ ['Database: SQL vs NoSQL','SQL gives relationships and transactions (money, bookings). NoSQL gives simple lookups at huge scale (feeds, logs, chat).','Choose by access pattern and correctness needs — not fashion.','Migrating later is painful. Model for the queries you actually run.'],
+ ['Queue & background workers','Slow work (email, transcoding, AI inference) goes on a queue; workers process it without blocking the user.','Anything over ~200 ms that the user doesn\'t need to watch.','Jobs can fail or run twice — make them idempotent and retryable.'],
+ ['CDN','Copies of images, video and files stored near users worldwide, so downloads are short trips.','Any media-heavy app, almost immediately.','Invalidating a wrong file everywhere takes time; version your URLs.'],
+ ['Rate limiting & API gateway','One entry point enforcing auth, quotas and abuse limits before traffic reaches your services.','Public APIs, AI endpoints, anything an abuser can drain.','Legit bursts get throttled too — set limits from real usage data.'],
+ ['Offline sync & conflicts','The phone keeps working offline; changes sync later. You need a conflict rule before two devices edit the same record.','Notes, field work, anything used on a plane or in a tunnel.','Last-writer-wins is simple but silently loses edits. Choose deliberately.'],
+ ['Observability','Logs, metrics and traces that tell you what broke, for whom, and since when — before users tell you.','From the first real user. You cannot fix what you cannot see.','Noise and cost. Alert on user pain (errors, latency), not on everything.']];
+document.getElementById('sysBlocks').innerHTML=BLOCKS.map(function(b,i){
+ return '<details class="block"'+(i===0?' open':'')+'><summary>'+b[0]+'<span class="plus" aria-hidden="true">+</span></summary>'
+  +'<div class="inner"><p>'+b[1]+'</p>'
+  +'<p class="mt-2"><strong>When you need it:</strong> '+b[2]+'</p>'
+  +'<p class="mt-1"><strong>What it costs:</strong> '+b[3]+'</p></div></details>';
+}).join('');
+
+/* Next-step guide follows real progress */
+window.updateContinue=function(){
+ var next=null;
+ for(var i=0;i<CHAPTERS.length;i++){if(chapterCount(CHAPTERS[i])<CHAPTERS[i].skills.length){next=CHAPTERS[i];break;}}
+ var t=document.getElementById('continueTitle'),x=document.getElementById('continueText'),btn=document.getElementById('continueBtn');
+ if(!t)return;
+ if(!next){t.textContent='Maestro milestone earned — all 35 skills checked.';
+  x.textContent='Ship the capstone, earn a free certification, and publish this roadmap.';
+  btn.textContent='Open free certifications →';btn.onclick=function(){document.getElementById('certs').scrollIntoView({behavior:'smooth'});};return;}
+ var n=chapterCount(next),meta=META[next.id];
+ t.textContent=STAGES[meta.stage].name+' · '+meta.weeks+' — Chapter '+next.id+': '+next.title;
+ x.textContent=next.sub+'. '+(n>0?n+' of '+next.skills.length+' skills done — finish the rest.':'Daily loop: 15m learn, 35m build & lab, 10m check.');
+ btn.textContent=(n>0?'Continue Chapter ':'Start Chapter ')+next.id+' →';
+ btn.onclick=function(){openChapter(next.id);};
+};
+window.updateContinue();
+})();
+</script>
+
+<script>
+/* ===== 90-day plan: every chapter, lab, system-design block and cert has a week ===== */
+(function(){
+"use strict";
+var WEEKS=[
+ {label:'Week 1',days:'Days 1–7',stage:0,title:'How code & memory work',chapters:[1],
+  focus:'Chapter 1, first half. Variables, state, loops, functions, value vs. reference types — traced by hand until prediction is boring.',
+  missions:[['Mon–Tue','A Swift Tour + Develop in Swift tutorials. Write 10 tiny programs; predict output before running each.'],
+   ['Wed–Thu','Value vs. reference drills: copy a struct, share a class, prove the difference in a playground.'],
+   ['Fri','Memory & State lab in Chapter 1. Mutate state, watch redraws, create the retain cycle on purpose.'],
+   ['Sat','Build: a one-screen counter/notes app where you can point at every piece of state.'],
+   ['Sun','Checkpoint: narrate your app line by line. Tick the Chapter 1 skills you can teach.']],
+  proof:'A playground + mini app you can explain without notes, including where every value lives.'},
+ {label:'Week 2',days:'Days 8–14',stage:0,title:'ARC, frames & first SwiftUI',chapters:[1,2],
+  focus:'Finish Chapter 1 (ARC, retain cycles, frame-by-frame rendering), then open Chapter 2: state, bindings, single source of truth.',
+  missions:[['Mon–Tue','ARC deep-dive: closures capturing self, [weak self], and hunting a leak you planted yourself.'],
+   ['Wed','CS193p Lectures 1–4. Map every demo back to "state changes → view redraws".'],
+   ['Thu–Fri','Chapter 2 mental model + Data Essentials in SwiftUI. Rebuild Week 1\'s app with clean state flow.'],
+   ['Sat','Build: a two-screen app with navigation and shared state owned in exactly one place.'],
+   ['Sun','Checkpoint: finish Chapter 1 skills. Audit your code with the Chapter 1 checklist.']],
+  proof:'Chapter 1 complete (500 XP) and a two-screen app with one source of truth.'},
+ {label:'Week 3',days:'Days 15–21',stage:0,title:'MVVM & concurrency',chapters:[2],
+  focus:'Chapter 2 core: View / ViewModel / Model split, async/await off the main actor, actors killing data races.',
+  missions:[['Mon–Tue','Split Week 2\'s app into MVVM. ViewModels must not import views.'],
+   ['Wed–Thu','Actor vs. Data Race lab, then the real thing: an actor protecting shared state in your app.'],
+   ['Fri','Async networking stub with cancellation when the screen disappears. No main-thread blocking.'],
+   ['Sat','Build: a list app that loads, cancels and retries cleanly.'],
+   ['Sun','Checkpoint: explain why your counter can never lose an update.']],
+  proof:'An MVVM app whose shared state is actor-protected — and you can prove why it is safe.'},
+ {label:'Week 4',days:'Days 22–30',stage:0,title:'SwiftData + Beginner checkpoint',chapters:[2],
+  focus:'Offline-first storage with SwiftData, then the Beginner milestone: rebuild a real client from scratch, unaided.',
+  missions:[['Mon–Tue','SwiftData models, queries and persistence. Kill the app; data must survive.'],
+   ['Wed','Offline-first pass: local store is the truth, network is a sync detail.'],
+   ['Thu–Fri','Milestone build: a fresh small app from an empty project — MVVM, actor, SwiftData, no tutorial open.'],
+   ['Sat','AI-audit day: generate one feature with AI, then run both Beginner checklists on it and fix what fails.'],
+   ['Sun','Beginner checkpoint (Day 28–30): tick remaining skills, write the README, rest. Month 1 done.']],
+  proof:'Beginner milestone earned: a from-scratch offline-first app in a repo, with its state flow documented.'},
+ {label:'Week 5',days:'Days 31–37',stage:1,title:'System design I: one request, then scale',chapters:[3],
+  focus:'Chapter 3 + the system-design section on this page. URLSession + Codable first, then caching, load balancing and databases.',
+  missions:[['Mon','Build a typed API client: timeouts, retries, offline path, no keys in the binary.'],
+   ['Tue–Wed','Work the scale simulator on this page (10 → 100M users) until you can predict each break before tapping.'],
+   ['Thu','Building blocks 1–4: APIs, load balancer, cache, SQL vs. NoSQL — each with its cost.'],
+   ['Fri','ByteByteGo + Gaurav Sen sessions, notes in your own words.'],
+   ['Sat–Sun','Design a feed app on paper with the six-step framework. Checkpoint against the worked chat example.']],
+  proof:'A working API client and a one-page feed design: requirements, estimates, API, data model, bottleneck.'},
+ {label:'Week 6',days:'Days 38–45',stage:1,title:'System design II: queues, sync & PCC',chapters:[3],
+  focus:'Finish Chapter 3: queues and workers, rate limiting and gateways, offline sync conflicts, Private Cloud Compute.',
+  missions:[['Mon–Tue','Building blocks 5–9: queue, CDN, gateway, sync conflicts, observability.'],
+   ['Wed','On-Device vs. Cloud Routing lab. Write the routing rule for your capstone idea.'],
+   ['Thu–Fri','System Design Primer case studies: pick two, solve before reading the sample solution.'],
+   ['Sat','Full chat-app design defended out loud, timed, using the six steps.'],
+   ['Sun','Checkpoint: finish Chapter 3 skills. Glossary drill — every term in plain English.']],
+  proof:'Chapter 3 complete and a chat design you can defend: send, deliver, order, scale, failure.'},
+ {label:'Week 7',days:'Days 46–52',stage:1,title:'DevOps: pipeline that ships itself',chapters:[4],
+  focus:'Chapter 4 end to end: protected main, GitHub Actions on macOS, fastlane signing, Docker, TestFlight with zero manual steps.',
+  missions:[['Mon','Branch → PR → protected main on your Beginner app repo. No direct pushes.'],
+   ['Tue–Wed','GitHub Actions workflow: build + unit/UI tests on a macOS runner, secrets in secret storage only.'],
+   ['Thu','fastlane signing + TestFlight upload. Run the Pipeline lab, then make the real one match it.'],
+   ['Fri','Docker: containerize a tiny inference-style backend (TechWorld with Nana as backup).'],
+   ['Sat–Sun','Break the pipeline on purpose (failing test, leaked secret) and watch it refuse. Checkpoint.']],
+  proof:'One push to main lands a signed build on TestFlight — or tells you exactly why not.'},
+ {label:'Week 8',days:'Days 53–60',stage:1,title:'Core ML I + Deep checkpoint',chapters:[5],
+  focus:'Chapter 5 core: tensors and the ANE, coremltools conversion, quantization against a real RAM budget.',
+  missions:[['Mon–Tue','Tensors, weights, ANE vs. GPU vs. CPU. Hugging Face LLM Course, first chapters.'],
+   ['Wed','Convert a PyTorch/ONNX model to .mlpackage with coremltools and run it on device.'],
+   ['Thu','Quantization & RAM lab, then real numbers: FP16 vs. 8-bit vs. 4-bit on your smallest target iPhone.'],
+   ['Fri','Quality check: quantized vs. original on the same inputs. Measure, do not guess.'],
+   ['Sat–Sun','Deep checkpoint: design doc + green pipeline + quantization numbers in one folder. Month 2 done.']],
+  proof:'Deep milestone earned: a converted, quantized model running on-device inside budget, with measured quality.'},
+ {label:'Week 9',days:'Days 61–67',stage:2,title:'Core ML II: Foundation Models & local RAG',chapters:[5],
+  focus:'Maestro depth on intelligence: Apple\'s Foundation Models framework, streaming tokens, document chunking and vector search.',
+  missions:[['Mon–Tue','WWDC Foundation Models session; guided generation with availability checks.'],
+   ['Wed','Stream tokens with AsyncSequence so answers feel instant.'],
+   ['Thu–Fri','Local RAG: chunk documents, embed, search by similarity, feed best chunks to the model.'],
+   ['Sat','Hugging Face AI Agents Course push — this is your first free certificate target.'],
+   ['Sun','Checkpoint: finish Chapter 5 skills; demo RAG answering from your own documents, offline.']],
+  proof:'Offline RAG over your own documents, streaming on-device — the capstone\'s brain, working.'},
+ {label:'Week 10',days:'Days 68–74',stage:2,title:'Cybersecurity & DevSecOps',chapters:[6],
+  focus:'Chapter 6: threat modeling, CryptoKit, Keychain and Secure Enclave, ATS and pinning, secret-scanning in CI.',
+  missions:[['Mon','Threat-model your capstone feature: what, from whom, what if they win.'],
+   ['Tue–Wed','CryptoKit encryption with keys in Keychain/Enclave. Harden the App lab to zero risk.'],
+   ['Thu','ATS enforced, certificate pinned, tokens out of UserDefaults, secrets out of logs.'],
+   ['Fri','Secret-scanning in your GitHub Actions pipeline; OWASP Mobile Top 10 pass over your app.'],
+   ['Sat–Sun','Cisco Ethical Hacker labs or Professor Messer sessions. Checkpoint: Chapter 6 skills.']],
+  proof:'A hardened app with a written threat model and a CI pipeline that catches leaked secrets.'},
+ {label:'Week 11',days:'Days 75–81',stage:2,title:'Capstone build',chapters:[7],
+  focus:'Chapter 7 build week: the encrypted Core ML + RAG app, assembled from everything — MVVM, actors, sync rule, pipeline, hardening.',
+  missions:[['Mon–Tue','Architecture first: one-page design using the six steps, sync conflict rule chosen and written down.'],
+   ['Wed–Fri','Build the core loop: documents in, encrypted at rest, RAG answers streaming, offline-first.'],
+   ['Sat','Wire CI/CD + secret-scanning to the capstone repo. Every push ships to TestFlight.'],
+   ['Sun','Checkpoint: a stranger could install it. List what is still fake — then remove the fakes.']],
+  proof:'The capstone running on a real phone, shipped by your own pipeline. No demo data presented as real.'},
+ {label:'Week 12',days:'Days 82–84 + buffer',stage:2,title:'Profile, audit, interview-proof',chapters:[7],
+  focus:'Instruments profiling, OWASP self-audit, and defending the architecture out loud like a systems interview.',
+  missions:[['Mon','Profile the Capstone lab, then a real Instruments trace: ANE/GPU/CPU, latency per token.'],
+   ['Tue','One optimization from that evidence — quantization, chunk size or caching — re-measure.'],
+   ['Wed','OWASP MASTG iOS test cases against your own capstone; document every result.'],
+   ['Thu–Fri','Mock rounds: system design (your capstone, then chat) + algorithms basics. Record, review, redo.'],
+   ['Sat–Sun','Buffer and repair: whatever slipped in Weeks 1–11 gets finished here, not carried.']],
+  proof:'A trace, an audit, and a recorded architecture defense you would not be embarrassed to send.'},
+ {label:'Launch',days:'Days 85–90',stage:2,title:'Ship it & prove it',chapters:[7],
+  focus:'The 6-day sprint: publish, certify, and put verifiable proof where anyone can check it.',
+  missions:[['Day 85','Final TestFlight/GitHub release. README: architecture, setup, trade-offs, screenshots.'],
+   ['Day 86','Publish this roadmap on GitHub Pages with the deploy guide at the top of this site.'],
+   ['Day 87–88','Finish the free certificate you started (Hugging Face Agents, Cisco badge, or GitHub Skills path).'],
+   ['Day 89','Swift Student Challenge check: if the February window is near, package the capstone for it.'],
+   ['Day 90','Maestro milestone review: all 35 skills, all three checkpoints, proof linked. Plan the next 90 days of reps.']],
+  proof:'Maestro milestone earned: live links, a certificate or submission, and a public record of the whole path.'}];
+var grid=document.getElementById('weekGrid'),detail=document.getElementById('weekDetail');
+if(!grid||!detail)return;
+function stageColor(i){return STAGES[i].color;}
+function renderWeek(i){
+ var w=WEEKS[i];
+ grid.querySelectorAll('.week-btn').forEach(function(b,bi){b.setAttribute('aria-pressed',bi===i?'true':'false');});
+ detail.innerHTML=
+  '<div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">'
+  +'<h3 class="text-2xl font-extrabold tracking-tight">'+w.label+': '+w.title+'</h3>'
+  +'<span class="mono text-xs font-bold" style="color:'+stageColor(w.stage)+'">'+STAGES[w.stage].name.toUpperCase()+' · '+w.days.toUpperCase()+' · ~60 MIN/DAY</span></div>'
+  +'<p class="mt-2 leading-relaxed" style="color:var(--muted)">'+w.focus+'</p>'
+  +'<ul>'+w.missions.map(function(m){return '<li><b>'+m[0]+'</b><span>'+m[1]+'</span></li>';}).join('')+'</ul>'
+  +'<div class="proof"><strong>Finish the week with:</strong> '+w.proof+'</div>'
+  +'<div class="flex flex-wrap gap-2 mt-4">'+w.chapters.map(function(id){
+     return '<button class="btn" data-open-chapter="'+id+'">Open Chapter '+id+': '+CHAPTERS[id-1].title+' →</button>';}).join('')
+  +'</div>';
+}
+grid.innerHTML=WEEKS.map(function(w,i){
+ return '<button class="week-btn" style="--wc:'+stageColor(w.stage)+'" data-week="'+i+'" aria-pressed="'+(i===0)+'">'
+  +'<span class="w-when">'+w.label+' · '+w.days+'</span>'
+  +'<span class="w-title">'+w.title+'</span>'
+  +'<span class="w-stage">'+STAGES[w.stage].name+' stage</span></button>';}).join('');
+grid.querySelectorAll('[data-week]').forEach(function(b){
+ b.addEventListener('click',function(){renderWeek(+b.getAttribute('data-week'));});});
+renderWeek(0);
+
+/* pace calculator: ~90 focused hours total */
+var TOTAL_MIN=90*60,paceOut=document.getElementById('paceOut');
+function renderPace(min){
+ document.querySelectorAll('[data-pace]').forEach(function(b){
+  b.setAttribute('aria-pressed',+b.getAttribute('data-pace')===min?'true':'false');});
+ var days=Math.ceil(TOTAL_MIN/min),weeks=(days/7).toFixed(1).replace(/\.0$/,'');
+ paceOut.innerHTML='At <strong>'+min+' minutes a day</strong> you finish in about <strong>'+days+' days</strong> ('+weeks+' weeks)'
+  +(min===60?' — exactly the 3-month plan above. Beginner by Day 30, Deep by Day 60, Maestro by Day 90.'
+    :min>60?' — ahead of the 3-month plan. Spend the spare time on the capstone and certificates, not on skipping labs.'
+    :' — slower than 3 months, same path. Protect the daily loop; consistency beats weekend marathons.') ;
+}
+document.querySelectorAll('[data-pace]').forEach(function(b){
+ b.addEventListener('click',function(){renderPace(+b.getAttribute('data-pace'));});});
+renderPace(60);
+
+/* day slider: where am I on day N? */
+var range=document.getElementById('dayRange'),dayLbl=document.getElementById('dayLbl'),dayOut=document.getElementById('dayOut');
+function renderDay(){
+ var d=+range.value;dayLbl.textContent=d;
+ var wi=d>84?12:Math.min(11,Math.floor((d-1)/7));
+ var w=WEEKS[wi];
+ dayOut.innerHTML='Day '+d+' is in <strong style="color:var(--text)">'+w.label+' — '+w.title+'</strong> ('+STAGES[w.stage].name+' stage, '+w.days+'). '
+  +'Tap that week below for its daily missions.';
+}
+range.addEventListener('input',renderDay);renderDay();
+})();
+</script>
+</body>
+</html>
