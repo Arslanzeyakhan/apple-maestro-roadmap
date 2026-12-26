@@ -389,6 +389,108 @@ details.block .inner strong{color:var(--text)}
 .path-label .pl-cta{display:inline-block;margin-top:.6rem;font-weight:800;font-size:.84rem}
 @media(max-width:640px){.path-label{width:min(300px,68vw)}.hud b{font-size:.92rem}}
 @media(prefers-reduced-motion:reduce){.start-bubble,.path-node.current::after{animation:none}}
+
+/* ===== Spacing pass: one rhythm for the whole page ===== */
+:root{--page:min(1180px,100% - 2.5rem);--section:clamp(3.5rem,7vw,5.5rem)}
+.max-w-6xl{width:var(--page);max-width:1180px}
+header .max-w-6xl{width:var(--page)}
+main>.max-w-6xl>section{padding-block:var(--section)}
+main>.max-w-6xl>section+section{border-top:1px solid var(--border)}
+main>.max-w-6xl>section:first-child{padding-top:clamp(2.75rem,5vw,4rem)}
+section h2{line-height:1.12}
+section .lede{margin-top:.8rem}
+.kicker{margin-bottom:.65rem}
+.hero{padding:clamp(2.75rem,6vw,4.5rem) 1.25rem clamp(2.5rem,5vw,3.75rem)}
+.hero-inner{width:min(1180px,100%);gap:clamp(2rem,4vw,3.5rem)}
+.hero-inner .mt-7{margin-top:1.75rem}
+.stat-btn{padding:1rem 1.1rem}
+.stat-btn span{line-height:1.35;display:block;margin-top:.2rem}
+.scroll-prompt{margin-top:2.25rem}
+.steps{margin-top:1.75rem}
+.step{padding:1.5rem}
+.step p{margin-top:.45rem}
+.continue-bar{margin-top:1.25rem;padding:1.35rem 1.5rem;gap:1.25rem}
+#mastery{padding:clamp(1.5rem,3vw,2.25rem)}
+#pillars{gap:1.5rem 2rem;margin-top:1.75rem;cursor:pointer}
+/* The path is a single centred column at every width */
+#chapterMap{display:block!important;overflow:visible;padding:0;cursor:default}
+.path-wrap{max-width:680px;margin-inline:auto;padding:.5rem 0 1.5rem}
+.hud{max-width:680px;gap:.85rem;margin-top:1.75rem}
+.hud>div{padding:1rem .75rem}
+#chapters .meter{max-width:680px;margin:1.5rem auto 0}
+.unit-banner{padding:1.5rem 1.6rem;margin:2.25rem 0 1rem}
+.unit-banner p{margin-top:.5rem}
+.path-item{padding:1.6rem 0 .5rem}
+.path-item:has(.start-bubble){padding-top:3.1rem}
+.path-label{width:min(390px,88vw);padding:1.05rem 1.2rem 1.15rem;margin-top:.9rem}
+.path-label .pl-meta{margin-top:.7rem}
+.path-label .pl-cta{margin-top:.75rem}
+/* Grids: equal heights, one gap */
+#labGrid,#certGrid{gap:1.25rem;margin-top:1.75rem;align-items:stretch}
+.lab-card,.cert-card{height:100%;padding:1.5rem}
+.lab-card .cta,.cert-card .btn{margin-top:auto}
+.cert-card p{margin-bottom:1.25rem}
+#links .grid{gap:1.25rem;margin-top:1.75rem;align-items:start}
+.link-rows{gap:.85rem}
+.link-row{padding:1.2rem 1.35rem}
+#linkPreview{padding:1.6rem;position:sticky;top:96px}
+#certFilters{gap:.6rem;margin-top:1.75rem}
+/* Plan */
+#plan .card{padding:clamp(1.5rem,3vw,2.25rem)}
+.week-grid{gap:.85rem;margin-top:1.5rem}
+.week-btn{padding:1.05rem 1.1rem;min-height:112px}
+.week-detail{margin-top:1.25rem}
+.week-detail ul{gap:.7rem;margin-top:1.1rem}
+.proof{margin-top:1.25rem;padding:1.05rem 1.2rem}
+.pace-btns{gap:.6rem;margin-top:1.25rem}
+.day-slider{margin-top:1.5rem}
+/* System design diagram: tidy rows, no stray arrows */
+.diagram{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin-top:1.5rem}
+@media(min-width:820px){.diagram{grid-template-columns:repeat(3,1fr)}}
+.darrow{display:none}
+.dnode{padding:1.05rem .7rem}
+.scale-btns{gap:.6rem;margin-top:1.35rem}
+.scale-out{gap:1rem;margin-top:1.25rem}
+.scale-out>div{padding:1.2rem}
+details.block{margin-top:.7rem}
+details.block summary{padding:1.1rem 1.25rem}
+details.block .inner{padding:0 1.25rem 1.25rem}
+.framework{gap:.85rem;margin-top:1.35rem}
+.fw{padding:1.2rem}
+.glossary{gap:1.5rem 2rem;margin-top:1.5rem}
+#system-design h3.mt-10{margin-top:3rem}
+/* Drawer + modal breathing room */
+#drawerBody>div{padding:clamp(1.5rem,4vw,2.5rem)}
+#drawerBody h3{margin-top:2.5rem}
+#drawerBody .reslink,#drawerBody .skill{padding:1rem 1.1rem}
+.modal .sheet{padding:clamp(1.5rem,4vw,2.5rem)}
+.modal ol{gap:1.75rem!important;margin-top:2rem!important}
+.modal .step-num{margin-top:.15rem}
+.gh-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.85rem}
+.gh-actions .btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+footer{padding-block:3rem!important;line-height:1.7}
+.footer-row{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1rem}
+.footer-row p{flex:1 1 340px}
+/* On-page publish section */
+.publish-grid{display:grid;gap:1.25rem;margin-top:1.75rem}
+@media(min-width:820px){.publish-grid{grid-template-columns:repeat(3,1fr)}}
+.publish-card{padding:1.6rem;display:flex;flex-direction:column}
+.publish-card .n{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:900;
+ background:var(--ios);color:#fff;margin-bottom:1rem}
+.publish-card p{color:var(--muted);font-size:.95rem;line-height:1.65;margin-top:.45rem;flex:1}
+.publish-card .btn{margin-top:1.25rem;align-self:flex-start}
+@media(max-width:640px){
+ :root{--page:calc(100% - 2rem)}
+ .hero{padding:2.25rem 1rem 2.5rem}
+ .hero-inner{gap:1.75rem}
+ .unit-banner{padding:1.3rem 1.25rem}
+ .path-label{width:min(320px,72vw)}
+ .hud{gap:.55rem}
+ .hud>div{padding:.85rem .4rem}
+ #linkPreview{position:static}
+ .continue-bar .btn{width:100%}
+ footer .btn{flex:1}
+}
 /* 90-day plan */
 .pace-btns{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
 .pace-btn{min-height:48px;padding:.65rem 1.05rem;border-radius:999px;border:1px solid var(--border);background:var(--surface);
@@ -429,6 +531,93 @@ details.block .inner strong{color:var(--text)}
 .meta-pills span{border:1px solid var(--border);background:var(--surface2);border-radius:999px;padding:.38rem .75rem;
  font:700 .74rem "JetBrains Mono",monospace}
 
+/* ===== Lab hub: coding, graphs, system design ===== */
+.lab-filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.75rem}
+.lab-card .lab-done{color:var(--cyber);font-weight:800}
+#labWorkspace{margin-top:1.75rem}
+.lab-shell{padding:clamp(1.4rem,3vw,2.25rem)}
+.lab-head{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.lab-head .spacer{flex:1}
+.lab-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;margin-top:1.4rem}
+.lab-cols>*{min-width:0}
+.lab-shell{overflow:hidden}
+pre.code{max-width:100%}
+svg.lab-svg{max-width:100%}
+@media(min-width:960px){.lab-cols{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.lab-cols h4,.lab-shell h4.lab-h{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:0 0 .55rem}
+.lab-shell p.body{color:var(--muted);line-height:1.65;font-size:.97rem}
+.lab-shell p.body strong{color:var(--text)}
+pre.code{background:#0B0D12;color:#E6E9F2;border:1px solid var(--border);border-radius:14px;
+ padding:1rem 1.1rem;overflow-x:auto;font:13.5px/1.65 "JetBrains Mono","SF Mono",monospace;margin:.7rem 0 0;white-space:pre}
+html[data-theme="light"] pre.code{background:#14161D;color:#E6E9F2}
+textarea.code-editor{width:100%;min-height:260px;background:#0B0D12;color:#E6E9F2;border:1px solid var(--border);
+ border-radius:14px;padding:1rem 1.1rem;font:14px/1.65 "JetBrains Mono","SF Mono",monospace;resize:vertical;tab-size:4}
+textarea.code-editor:focus{outline:2px solid var(--ios);outline-offset:1px}
+.lab-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.lab-actions .btn[disabled]{opacity:.45;pointer-events:none}
+.test-list{display:flex;flex-direction:column;gap:.5rem;margin-top:1rem}
+.test-row{display:flex;flex-wrap:wrap;gap:.35rem .8rem;align-items:baseline;border:1px solid var(--border);
+ border-radius:12px;padding:.65rem .9rem;background:var(--surface2);font-size:.9rem}
+.test-row .st{font:800 .78rem "JetBrains Mono",monospace}
+.test-row.pass .st{color:var(--cyber)} .test-row.fail .st{color:#FF453A}
+.test-row code{font-family:"JetBrains Mono",monospace;font-size:.85em;color:var(--muted);word-break:break-word}
+.lab-note{border:1px dashed var(--border);border-radius:14px;padding:.9rem 1.05rem;background:var(--surface2);
+ color:var(--muted);font-size:.93rem;line-height:1.6;margin-top:1rem}
+.lab-note strong{color:var(--text)}
+.quiz{margin-top:1.6rem;border-top:1px solid var(--border);padding-top:1.3rem}
+.quiz-opts{display:grid;gap:.55rem;margin-top:.8rem}
+@media(min-width:700px){.quiz-opts{grid-template-columns:1fr 1fr}}
+.quiz-opt{text-align:left;background:var(--surface2);border:1px solid var(--border);border-radius:12px;
+ padding:.8rem 1rem;color:var(--text);font:inherit;font-size:.94rem;cursor:pointer;min-height:48px;line-height:1.45}
+.quiz-opt:hover{border-color:var(--text)}
+.quiz-opt.right{border-color:var(--cyber);box-shadow:0 0 0 1px var(--cyber) inset}
+.quiz-opt.wrong{border-color:#FF453A;box-shadow:0 0 0 1px #FF453A inset}
+.quiz-why{margin-top:.8rem;color:var(--muted);line-height:1.6;font-size:.94rem}
+.quiz-why strong{color:var(--text)}
+.ctl-grid{display:grid;gap:1rem;margin-top:1rem}
+@media(min-width:640px){.ctl-grid{grid-template-columns:1fr 1fr}}
+.ctl label{display:block;font-size:.88rem;font-weight:650}
+.ctl .val{font-family:"JetBrains Mono",monospace;color:var(--sys)}
+.ctl input[type="number"]{width:100%;margin-top:.35rem;background:var(--surface2);border:1px solid var(--border);
+ color:var(--text);border-radius:12px;min-height:48px;padding:.6rem .85rem;font:inherit}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1.1rem}
+@media(min-width:700px){.stat-grid{grid-template-columns:repeat(4,1fr)}}
+.stat-grid>div{border:1px solid var(--border);border-radius:14px;padding:.9rem 1rem;background:var(--surface2)}
+.stat-grid b{display:block;font-size:1.18rem;line-height:1.25;word-break:break-word}
+.stat-grid span{font:700 .66rem "JetBrains Mono",monospace;letter-spacing:.08em;color:var(--faint);text-transform:uppercase}
+.formula{font:13px/1.8 "JetBrains Mono",monospace;color:var(--muted);margin-top:.9rem;word-break:break-word}
+.formula b{color:var(--text)}
+svg.lab-svg{width:100%;height:auto;display:block;background:var(--surface2);border:1px solid var(--border);border-radius:16px}
+.gnode{cursor:pointer}
+.gnode circle{fill:var(--surface);stroke:var(--border);stroke-width:2;transition:fill .3s,stroke .3s}
+.gnode text{fill:var(--text);font:800 15px "JetBrains Mono",monospace;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.gnode.visited circle{fill:rgba(255,159,10,.25);stroke:var(--sys)}
+.gnode.current circle{fill:var(--sys);stroke:var(--sys)}
+.gnode.current text{fill:#1a1200}
+.gnode.start circle{stroke:var(--cyber);stroke-width:3.5}
+.gedge{stroke:var(--faint);stroke-width:2;opacity:.55}
+.gedge.tree{stroke:var(--sys);opacity:1;stroke-width:3.5}
+.gweight{fill:var(--muted);font:700 11px "JetBrains Mono",monospace;text-anchor:middle}
+.order-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem;min-height:34px;align-items:center}
+.order-chips .oc{font:800 .82rem "JetBrains Mono",monospace;border:1px solid var(--sys);color:var(--sys);
+ border-radius:999px;padding:.3rem .7rem}
+.order-chips .oc.front{border-color:var(--border);color:var(--muted)}
+.lab-table{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.9rem}
+.lab-table th,.lab-table td{border:1px solid var(--border);padding:.5rem .6rem;text-align:center}
+.lab-table th{background:var(--surface2);font:700 .72rem "JetBrains Mono",monospace;letter-spacing:.05em}
+.lab-table td{font-family:"JetBrains Mono",monospace}
+.server-grid{display:grid;gap:.8rem;margin-top:1.1rem}
+@media(min-width:700px){.server-grid{grid-template-columns:repeat(3,1fr)}}
+.server{border:1px solid var(--border);border-radius:16px;padding:1.05rem;background:var(--surface2)}
+.server.down{opacity:.55}
+.server .load{height:10px;border-radius:99px;background:var(--surface);overflow:hidden;margin-top:.7rem}
+.server .load i{display:block;height:100%;background:var(--devops);border-radius:99px;transition:width .4s var(--spring)}
+.legend{display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;margin-top:.9rem;font-size:.85rem;color:var(--muted)}
+.legend i{display:inline-block;width:22px;height:5px;border-radius:99px;vertical-align:middle;margin-right:.4rem}
+.lab-progress{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;
+ margin-top:1.75rem;padding:1.1rem 1.3rem;border:1px solid var(--border);border-radius:18px;background:var(--surface)}
+.lab-progress .meter{flex:1 1 220px;height:12px}
+@media(max-width:640px){textarea.code-editor{min-height:220px;font-size:13px}.stat-grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -442,6 +631,7 @@ details.block .inner strong{color:var(--text)}
       <a class="px-3 py-2 rounded-full no-underline" style="color:inherit" href="#system-design">System design</a>
       <a class="px-3 py-2 rounded-full no-underline" style="color:inherit" href="#labs">Labs</a>
       <a class="px-3 py-2 rounded-full no-underline" style="color:inherit" href="#certs">Free certs</a>
+      <a class="px-3 py-2 rounded-full no-underline" style="color:inherit" href="#publish">Publish</a>
     </nav>
     <div class="ml-auto flex items-center gap-2">
       <button id="themeBtn" class="btn" style="padding:.65rem .9rem" aria-label="Toggle dark and light mode" data-cursor="Theme">◐<span class="theme-word"> Theme</span></button>
@@ -449,7 +639,7 @@ details.block .inner strong{color:var(--text)}
     </div>
   </div>
   <nav class="mobile-nav" aria-label="Sections">
-    <a href="#chapters">The path</a><a href="#plan">90-day plan</a><a href="#system-design">System design</a><a href="#labs">Labs</a><a href="#certs">Free certs</a>
+    <a href="#chapters">The path</a><a href="#plan">90-day plan</a><a href="#system-design">System design</a><a href="#labs">Labs</a><a href="#certs">Free certs</a><a href="#publish">Publish</a>
   </nav>
 </header>
 
@@ -495,7 +685,7 @@ details.block .inner strong{color:var(--text)}
     <p class="lede">No account, no setup, no deciding what to study. Open the current node on the path, run the loop, check off what you can now explain out loud. Saturdays build the week's proof; Sundays are a lighter checkpoint and review.</p>
     <div class="steps mt-6">
       <div class="step"><div class="n">15m</div><h3 class="font-bold">Learn one idea</h3><p class="text-sm mt-1" style="color:var(--muted);line-height:1.6">Read the chapter's mental model and watch or read one linked free resource. One idea only — depth comes from the build.</p></div>
-      <div class="step"><div class="n">35m</div><h3 class="font-bold">Build &amp; play the lab</h3><p class="text-sm mt-1" style="color:var(--muted);line-height:1.6">Run the chapter's simulation, then write the real version in Xcode. Break it on purpose until you can predict it.</p></div>
+      <div class="step"><div class="n">35m</div><h3 class="font-bold">Build &amp; play the lab</h3><p class="text-sm mt-1" style="color:var(--muted);line-height:1.6">Run the chapter's lab — coding, graph or system-design — using the tiered hints if you get stuck, then write the real version in Xcode. Break it on purpose until you can predict it.</p></div>
       <div class="step"><div class="n">10m</div><h3 class="font-bold">Check &amp; earn XP</h3><p class="text-sm mt-1" style="color:var(--muted);line-height:1.6">Run the AI code-auditor checklist on your code, then tick the skill only if you can teach it back without notes.</p></div>
     </div>
     <div class="continue-bar">
@@ -549,7 +739,7 @@ details.block .inner strong{color:var(--text)}
   <section id="plan" class="py-12">
     <div class="kicker" style="color:var(--cyber)">The schedule · 3 months, thoroughly</div>
     <h2 class="font-extrabold tracking-tight">The 90-day plan, week by week</h2>
-    <p class="lede">Everything on this site has a week: all 7 chapters, all 7 labs, the full system-design section, the free certifications and the capstone ship. Twelve focused weeks (Days 1–84), then a 6-day launch sprint (Days 85–90). Tap any week to see its daily missions and the proof you finish it with.</p>
+    <p class="lede">Everything on this site has a week: all 7 chapters, all 18 labs (coding, graphs, algorithms, iOS, system design, DevOps, Core ML and cybersecurity) plus the 7 chapter simulations, the full system-design section, the free certifications and the capstone ship. Twelve focused weeks (Days 1–84), then a 6-day launch sprint (Days 85–90). Tap any week to see its daily missions and the proof you finish it with.</p>
     <div class="card p-5 sm:p-7 mt-7">
       <h3 class="text-xl font-extrabold">Pick your pace</h3>
       <p class="text-sm mt-1" style="color:var(--muted)">The full path is about 90 focused hours. At 60 minutes a day you finish in 90 days; faster or slower just stretches the same weeks.</p>
@@ -619,6 +809,7 @@ details.block .inner strong{color:var(--text)}
       </ul>
       <div class="flex flex-wrap gap-3 mt-5">
         <button class="btn btn-primary" data-open-chapter="3">Open Chapter 3: System Design →</button>
+        <a class="btn" href="#labs">Run the system-design labs →</a>
         <a class="btn" href="https://github.com/donnemartin/system-design-primer" target="_blank" rel="noopener">Free System Design Primer ↗</a>
         <a class="btn" href="https://www.youtube.com/@ByteByteGo" target="_blank" rel="noopener">ByteByteGo videos ↗</a>
       </div>
@@ -638,10 +829,20 @@ details.block .inner strong{color:var(--text)}
   </section>
 
   <section id="labs" class="py-12">
-    <div class="kicker">Hands-on</div>
-    <h2 class="font-extrabold tracking-tight">Playable concept labs</h2>
-    <p class="lede">Working simulations, not pictures — one per chapter, scheduled into its week. Tap one to open it inside its chapter: leak memory, race tasks, route AI requests, blow a RAM budget, harden an app.</p>
+    <div class="kicker">Hands-on · the tone for the whole path</div>
+    <h2 class="font-extrabold tracking-tight">Labs: coding, graphs &amp; system design</h2>
+    <p class="lede">Every chapter on this site follows the same lab discipline: <strong style="color:var(--text)">predict → run → explain → check</strong>. Eighteen working labs across every pillar, not pictures — write real code and pass real tests, run graph algorithms step by step, operate the system-design machinery with the formulas shown, and get tiered hints whenever you are stuck (hints never cost you completion). Each lab names its chapter, its week, and what “done” means.</p>
+    <div class="lab-progress">
+      <div><div class="font-extrabold" id="labProgressTitle">0 of 18 labs completed this session</div>
+      <div class="text-sm" style="color:var(--muted)">Coding labs complete when every test passes. Every other lab completes when you answer its check question correctly after running it. Hints are free.</div></div>
+      <div class="meter"><i id="labProgressBar" style="background:linear-gradient(90deg,var(--ios),var(--sys),var(--cyber))"></i></div>
+    </div>
+    <div class="lab-filters" role="group" aria-label="Filter labs by type" id="labFilters"></div>
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6" id="labGrid"></div>
+    <div id="labWorkspace" aria-live="polite"></div>
+    <h3 class="text-xl font-extrabold mt-10">Chapter simulations</h3>
+    <p class="lede" style="font-size:.98rem">The seven in-chapter simulations still live inside their lessons — memory leaks, data races, routing, pipelines, RAM budgets, hardening and profiling. Open one to jump straight to it.</p>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6" id="simGrid"></div>
   </section>
 
   <section id="links" class="py-12">
@@ -663,8 +864,29 @@ details.block .inner strong{color:var(--text)}
     <div id="certGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6"></div>
   </section>
 
+  <section id="publish" class="py-12">
+    <div class="kicker" style="color:var(--ios)">Put it on the web · free, on GitHub</div>
+    <h2 class="font-extrabold tracking-tight">Publish this site on GitHub Pages</h2>
+    <p class="lede">Start here: download the single file, then follow the launcher's direct links to create a public repo, upload the file and switch Pages on in your own GitHub account — about two minutes, $0, no build step. Nothing is published until you complete those GitHub steps; the moment you save the Pages settings, the site is live.</p>
+    <div class="publish-grid">
+      <div class="card publish-card"><span class="n">1</span><h3 class="font-extrabold text-lg">Get the file</h3>
+        <p>One self-contained <code class="k">index.html</code> — the whole site, labs and all. Download it, or copy the full HTML to paste.</p>
+        <button class="btn btn-primary" id="publishDl">Download index.html</button></div>
+      <div class="card publish-card"><span class="n">2</span><h3 class="font-extrabold text-lg">Create &amp; upload</h3>
+        <p>Create a <strong style="color:var(--text)">Public</strong> repo (free Pages needs public), then upload the file and commit. The launcher links straight to both screens.</p>
+        <a class="btn" href="https://github.com/new?name=apple-maestro-roadmap&amp;description=Zero%20to%20Apple%20Maestro%20%E2%80%94%20a%20free%2090-day%20roadmap%20across%20Core%20ML%2C%20iOS%2C%20system%20design%2C%20DevOps%20and%20cybersecurity" target="_blank" rel="noopener">Create the repo on GitHub ↗</a></div>
+      <div class="card publish-card"><span class="n">3</span><h3 class="font-extrabold text-lg">Switch Pages on</h3>
+        <p><strong style="color:var(--text)">Settings → Pages → Deploy from a branch → <code class="k">main</code> / <code class="k">(root)</code> → Save.</strong> Your site is live at <code class="k">username.github.io/apple-maestro-roadmap/</code> in about 30 seconds.</p>
+        <button class="btn" id="publishOpen">Open the step-by-step launcher →</button></div>
+    </div>
+  </section>
+
   <footer class="py-10 text-sm" style="color:var(--faint);border-top:1px solid var(--border)">
-    Built as one self-contained <code class="k">index.html</code> — host it free on GitHub Pages. <button class="btn" id="footerGoLive" data-cursor="Open" style="margin-left:.5rem">Open the deploy guide →</button> <button class="btn" data-goto="#top" data-cursor="Top">↑ Back to top</button> Resource links point to the official free pages; programs change, so confirm details on the provider's page before you enrol.
+    <div class="footer-row">
+      <p>Built as one self-contained <code class="k">index.html</code> — host it free on GitHub Pages. Resource links point to the official free pages; programs change, so confirm details on the provider's page before you enrol.</p>
+      <button class="btn" id="footerGoLive" data-cursor="Open">Open the deploy guide →</button>
+      <button class="btn" data-goto="#top" data-cursor="Top">↑ Back to top</button>
+    </div>
   </footer>
   </div>
 </main>
@@ -696,26 +918,31 @@ details.block .inner strong{color:var(--text)}
         </div></div></li>
       <li class="flex gap-4"><span class="step-num">2</span><div class="flex-1">
         <h3 class="font-bold">Create a free GitHub repository</h3>
-        <p class="text-sm mt-1" style="color:var(--muted)">Open <a href="https://github.com" target="_blank" rel="noopener" style="color:var(--ios)">github.com</a>, click <strong>New repository</strong>, name it e.g. <code class="k">apple-maestro-roadmap</code>, set it to <strong>Public</strong> (required for free GitHub Pages), then <strong>Create repository</strong>.</p>
+        <p class="text-sm mt-1" style="color:var(--muted)">Name it <code class="k">apple-maestro-roadmap</code> (prefilled for you), set it to <strong>Public</strong> (required for free GitHub Pages), then <strong>Create repository</strong>.</p>
+        <div class="gh-actions"><a class="btn btn-primary" href="https://github.com/new?name=apple-maestro-roadmap&amp;description=Zero%20to%20Apple%20Maestro%20%E2%80%94%20a%20free%2090-day%20roadmap%20across%20Core%20ML%2C%20iOS%2C%20system%20design%2C%20DevOps%20and%20cybersecurity" target="_blank" rel="noopener">Create repo on GitHub ↗</a></div>
       </div></li>
       <li class="flex gap-4"><span class="step-num">3</span><div class="flex-1">
         <h3 class="font-bold">Upload <code class="k">index.html</code></h3>
-        <p class="text-sm mt-1" style="color:var(--muted)">In the repo, click <strong>Add file → Upload files</strong> and drop in <code class="k">index.html</code> — or <strong>Create new file</strong>, name it <code class="k">index.html</code> and paste the copied code. Then <strong>Commit changes</strong>.</p>
+        <p class="text-sm mt-1" style="color:var(--muted)">Drop in the downloaded <code class="k">index.html</code>, then <strong>Commit changes</strong>. Type your username in Step 5 and this button jumps straight to your repo's upload screen.</p>
+        <div class="gh-actions"><a class="btn" id="ghUploadLink" href="#" target="_blank" rel="noopener" aria-disabled="true">Open upload screen ↗</a></div>
       </div></li>
       <li class="flex gap-4"><span class="step-num">4</span><div class="flex-1">
         <h3 class="font-bold">Enable GitHub Pages</h3>
         <p class="text-sm mt-1" style="color:var(--muted)">Go to <strong>Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: <code class="k">main</code> / <code class="k">(root)</code> → Save</strong>.</p>
+        <div class="gh-actions"><a class="btn" id="ghPagesLink" href="#" target="_blank" rel="noopener" aria-disabled="true">Open Pages settings ↗</a></div>
       </div></li>
       <li class="flex gap-4"><span class="step-num">5</span><div class="flex-1">
         <h3 class="font-bold">Preview your live URL</h3>
         <div class="grid sm:grid-cols-2 gap-3 mt-3">
           <label class="text-sm font-semibold">GitHub username<input id="ghUser" type="text" placeholder="your-username" autocomplete="off" class="mt-1"></label>
-          <label class="text-sm font-semibold">Repository name<input id="ghRepo" type="text" placeholder="apple-maestro-roadmap" autocomplete="off" class="mt-1"></label>
+          <label class="text-sm font-semibold">Repository name<input id="ghRepo" type="text" value="apple-maestro-roadmap" placeholder="apple-maestro-roadmap" autocomplete="off" class="mt-1"></label>
         </div>
         <div class="mono text-sm mt-3 break-all rounded-xl px-4 py-3" style="background:var(--surface2);border:1px solid var(--border)" id="liveUrl">https://&lt;username&gt;.github.io/&lt;repo-name&gt;/</div>
         <div class="flex flex-wrap gap-2 mt-3">
+          <a id="ghLiveLink" class="btn btn-primary" href="#" target="_blank" rel="noopener" aria-disabled="true">Open my live site ↗</a>
           <button id="copyUrlBtn" class="btn">Copy live URL</button>
           <button id="copyReadmeBtn" class="btn">Copy portfolio README.md</button>
+          <button id="dlReadmeBtn" class="btn">Download README.md</button>
         </div>
         <p class="text-sm mt-3" style="color:var(--muted)">Your site goes online roughly 30 seconds after you save the Pages settings.</p>
       </div></li>
@@ -1211,6 +1438,7 @@ function openChapter(id){
   +ch.model.map(function(m){return '<p class="mt-3 leading-relaxed text-[15px]" style="color:var(--muted)">'+m+'</p>';}).join('')
 
   +'<h3 class="text-lg font-extrabold mt-9">Interactive concept lab</h3><div class="mt-3">'+labHTML(ch.id)+'</div>'
+  +'<div id="linkedLabs"></div>'
 
   +'<h3 class="text-lg font-extrabold mt-9">Free videos &amp; docs</h3><div class="flex flex-col gap-2 mt-3">'
   +ch.resources.map(function(r){
@@ -1241,6 +1469,7 @@ function openChapter(id){
  $('#scrim').classList.add('open');document.body.style.overflow='hidden';
  $('#drawer').scrollTop=0;
  initLab(ch.id);
+ if(window.renderLinkedLabs)window.renderLinkedLabs(ch.id);
  $('#drawerClose').onclick=closeDrawer;
  var nx=$('#nextCh');if(nx)nx.onclick=function(){openChapter(id+1);};
  var gl=$('#drawerGoLive');if(gl)gl.onclick=function(){closeDrawer();openDeploy();};
@@ -1343,7 +1572,25 @@ $('#goLiveBtn').onclick=openDeploy;
 $('#deployClose').onclick=closeDeploy;
 $('#deployScrim').onclick=closeDeploy;
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeDeploy();closeDrawer();}});
-function fullHTML(){return '<!DOCTYPE html>\n'+document.documentElement.outerHTML;}
+function fullHTML(){
+ /* Export a clean copy: no open drawer/modal, no toast, no typed username,
+    no session progress baked in — the GitHub version starts fresh. */
+ var root=document.documentElement.cloneNode(true);
+ root.querySelectorAll('.open').forEach(function(el){el.classList.remove('open');});
+ var drawer=root.querySelector('#drawer'),modal=root.querySelector('#deployModal');
+ if(drawer){drawer.setAttribute('aria-hidden','true');
+  var db=root.querySelector('#drawerBody');if(db)db.innerHTML='';}
+ if(modal)modal.setAttribute('aria-hidden','true');
+ var body=root.querySelector('body');if(body)body.removeAttribute('style');
+ var toastEl=root.querySelector('#toast');if(toastEl)toastEl.textContent='';
+ root.querySelectorAll('.particle').forEach(function(el){el.remove();});
+ var user=root.querySelector('#ghUser');if(user)user.removeAttribute('value');
+ return '<!DOCTYPE html>\n'+root.outerHTML;}
+function downloadFile(name,text,type){
+ var blob=new Blob([text],{type:type||'text/plain'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(a.href);},4000);}
 function copyText(txt,msg){
  function fallback(){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
   document.body.appendChild(ta);ta.select();
@@ -1354,38 +1601,56 @@ function copyText(txt,msg){
  }else fallback();
 }
 $('#dlBtn').onclick=function(){
- var blob=new Blob([fullHTML()],{type:'text/html'});
- var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='index.html';
- document.body.appendChild(a);a.click();a.remove();
- setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+ downloadFile('index.html',fullHTML(),'text/html');
  toast('index.html downloaded — now create your repo');};
+var publishDl=$('#publishDl');
+if(publishDl)publishDl.onclick=function(){
+ downloadFile('index.html',fullHTML(),'text/html');
+ toast('index.html downloaded — next, create the repo');};
+var publishOpen=$('#publishOpen');
+if(publishOpen)publishOpen.onclick=openDeploy;
 $('#copyHtmlBtn').onclick=function(){copyText(fullHTML(),'Full HTML copied — paste it into a new index.html on GitHub');};
 function liveUrl(){
  var u=($('#ghUser').value||'').trim().replace(/\s+/g,''),r=($('#ghRepo').value||'').trim().replace(/\s+/g,'-');
  return 'https://'+(u||'<username>')+'.github.io/'+(r||'<repo-name>')+'/';}
-function updateUrl(){$('#liveUrl').textContent=liveUrl();}
+function updateUrl(){
+ $('#liveUrl').textContent=liveUrl();
+ var u=($('#ghUser').value||'').trim().replace(/\s+/g,''),
+     r=($('#ghRepo').value||'').trim().replace(/\s+/g,'-')||'apple-maestro-roadmap',
+     ready=!!u;
+ [['#ghUploadLink','https://github.com/'+u+'/'+r+'/upload/main'],
+  ['#ghPagesLink','https://github.com/'+u+'/'+r+'/settings/pages'],
+  ['#ghLiveLink',liveUrl()]].forEach(function(pair){
+   var el=$(pair[0]);if(!el)return;
+   el.href=ready?pair[1]:'#';
+   el.setAttribute('aria-disabled',ready?'false':'true');});}
 $('#ghUser').addEventListener('input',updateUrl);
 $('#ghRepo').addEventListener('input',updateUrl);
 $('#copyUrlBtn').onclick=function(){
  if(!$('#ghUser').value.trim()||!$('#ghRepo').value.trim()){toast('Type your username and repo name first');return;}
  copyText(liveUrl(),'Live URL copied');};
-$('#copyReadmeBtn').onclick=function(){
+function readmeText(){
  var url=liveUrl();
- var md='# Zero to Apple Maestro\n\n'
+ return '# Zero to Apple Maestro\n\n'
   +'A free, chapter-by-chapter roadmap from core foundations to Principal Apple Maestro across **Core ML**, **iOS architecture**, **system design**, **DevOps** and **cybersecurity**.\n\n'
   +'**Live site:** '+url+'\n\n'
   +'## What is inside\n\n'
   +'- A 90-day milestone path: Beginner → Deep → Maestro, 7 chapters, 3 checkpoints\n'
   +'- Week-by-week plan (about 60 minutes a day) covering every lab, system design and free cert\n'
-  +'- Memory & state simulator, on-device vs. cloud routing toggle, quantization RAM calculator\n'
+  +'- 18 labs with tiered hints: coding with real tests, graph algorithms, system-design simulators, iOS, Core ML RAG, DevOps, cybersecurity\n'
   +'- XP, ranks and five-pillar mastery meters\n'
   +'- A vault of free tests and certifications ($0 routes, honestly flagged)\n'
   +'- AI code-auditor checklists for every chapter\n\n'
   +'## Run it\n\n'
   +'One self-contained `index.html` — no build step. Open it in a browser, or host it free with GitHub Pages:\n'
   +'**Settings → Pages → Deploy from a branch → `main` / `(root)` → Save.**\n\n'
-  +'Every learning resource linked from the site is free.\n';
- copyText(md,'Portfolio README.md copied — paste it into your repo');};
+  +'Every learning resource linked from the site is free.\n';}
+$('#copyReadmeBtn').onclick=function(){
+ copyText(readmeText(),'Portfolio README.md copied — paste it into your repo');};
+var dlReadme=$('#dlReadmeBtn');
+if(dlReadme)dlReadme.onclick=function(){
+ downloadFile('README.md',readmeText(),'text/markdown');
+ toast('README.md downloaded — upload it next to index.html');};
 
 /* ---------- theme ---------- */
 $('#themeBtn').onclick=function(){
@@ -1416,7 +1681,7 @@ var LABS=[
  [5,'Quantization RAM Calculator','Slide model size and precision against a real iPhone RAM budget.','var(--ml)'],
  [6,'Harden the App','Toggle six defences and drive residual risk to zero.','var(--cyber)'],
  [7,'Profile the Capstone','Run a trace: ANE vs GPU vs CPU, where latency really goes.','var(--ml)']];
-$('#labGrid').innerHTML=LABS.map(function(l){
+$('#simGrid').innerHTML=LABS.map(function(l){
  return '<button class="card spot lab-card p-5 reveal" data-open-chapter="'+l[0]+'" data-cursor="Play">'
   +'<span class="tag mono" style="background:var(--surface2);color:'+l[3]+'">CHAPTER '+l[0]+' LAB</span>'
   +'<span class="block text-lg font-extrabold tracking-tight mt-3">'+l[1]+'</span>'
@@ -1702,7 +1967,7 @@ var WEEKS=[
   focus:'Chapter 1, first half. Variables, state, loops, functions, value vs. reference types — traced by hand until prediction is boring.',
   missions:[['Mon–Tue','A Swift Tour + Develop in Swift tutorials. Write 10 tiny programs; predict output before running each.'],
    ['Wed–Thu','Value vs. reference drills: copy a struct, share a class, prove the difference in a playground.'],
-   ['Fri','Memory & State lab in Chapter 1. Mutate state, watch redraws, create the retain cycle on purpose.'],
+   ['Fri','Memory & State lab in Chapter 1, plus Coding Lab 1 (Sum the Array) in the Labs section — use the tiered hints if stuck. Mutate state, watch redraws, create the retain cycle on purpose.'],
    ['Sat','Build: a one-screen counter/notes app where you can point at every piece of state.'],
    ['Sun','Checkpoint: narrate your app line by line. Tick the Chapter 1 skills you can teach.']],
   proof:'A playground + mini app you can explain without notes, including where every value lives.'},
@@ -1717,7 +1982,7 @@ var WEEKS=[
  {label:'Week 3',days:'Days 15–21',stage:0,title:'MVVM & concurrency',chapters:[2],
   focus:'Chapter 2 core: View / ViewModel / Model split, async/await off the main actor, actors killing data races.',
   missions:[['Mon–Tue','Split Week 2\'s app into MVVM. ViewModels must not import views.'],
-   ['Wed–Thu','Actor vs. Data Race lab, then the real thing: an actor protecting shared state in your app.'],
+   ['Wed–Thu','Actor vs. Data Race lab and the iOS State & Redraw lab, then the real thing: an actor protecting shared state in your app.'],
    ['Fri','Async networking stub with cancellation when the screen disappears. No main-thread blocking.'],
    ['Sat','Build: a list app that loads, cancels and retries cleanly.'],
    ['Sun','Checkpoint: explain why your counter can never lose an update.']],
@@ -1733,7 +1998,7 @@ var WEEKS=[
  {label:'Week 5',days:'Days 31–37',stage:1,title:'System design I: one request, then scale',chapters:[3],
   focus:'Chapter 3 + the system-design section on this page. URLSession + Codable first, then caching, load balancing and databases.',
   missions:[['Mon','Build a typed API client: timeouts, retries, offline path, no keys in the binary.'],
-   ['Tue–Wed','Work the scale simulator on this page (10 → 100M users) until you can predict each break before tapping.'],
+   ['Tue–Wed','Work the scale simulator (10 → 100M users), then System Labs 1–2 (Capacity Estimation, Cache Hit Ratio) until you can predict each number before dragging.'],
    ['Thu','Building blocks 1–4: APIs, load balancer, cache, SQL vs. NoSQL — each with its cost.'],
    ['Fri','ByteByteGo + Gaurav Sen sessions, notes in your own words.'],
    ['Sat–Sun','Design a feed app on paper with the six-step framework. Checkpoint against the worked chat example.']],
@@ -1741,7 +2006,7 @@ var WEEKS=[
  {label:'Week 6',days:'Days 38–45',stage:1,title:'System design II: queues, sync & PCC',chapters:[3],
   focus:'Finish Chapter 3: queues and workers, rate limiting and gateways, offline sync conflicts, Private Cloud Compute.',
   missions:[['Mon–Tue','Building blocks 5–9: queue, CDN, gateway, sync conflicts, observability.'],
-   ['Wed','On-Device vs. Cloud Routing lab. Write the routing rule for your capstone idea.'],
+   ['Wed','On-Device vs. Cloud Routing lab, Graph Labs 1–2 (BFS/DFS, Dijkstra) and the Data Query lab. Write the routing rule for your capstone idea.'],
    ['Thu–Fri','System Design Primer case studies: pick two, solve before reading the sample solution.'],
    ['Sat','Full chat-app design defended out loud, timed, using the six steps.'],
    ['Sun','Checkpoint: finish Chapter 3 skills. Glossary drill — every term in plain English.']],
@@ -1750,7 +2015,7 @@ var WEEKS=[
   focus:'Chapter 4 end to end: protected main, GitHub Actions on macOS, fastlane signing, Docker, TestFlight with zero manual steps.',
   missions:[['Mon','Branch → PR → protected main on your Beginner app repo. No direct pushes.'],
    ['Tue–Wed','GitHub Actions workflow: build + unit/UI tests on a macOS runner, secrets in secret storage only.'],
-   ['Thu','fastlane signing + TestFlight upload. Run the Pipeline lab, then make the real one match it.'],
+   ['Thu','fastlane signing + TestFlight upload. Run the Pipeline lab, System Lab 4 (Load Balancer) and DevOps Pipeline Doctor, then make the real pipeline match them.'],
    ['Fri','Docker: containerize a tiny inference-style backend (TechWorld with Nana as backup).'],
    ['Sat–Sun','Break the pipeline on purpose (failing test, leaked secret) and watch it refuse. Checkpoint.']],
   proof:'One push to main lands a signed build on TestFlight — or tells you exactly why not.'},
@@ -1758,7 +2023,7 @@ var WEEKS=[
   focus:'Chapter 5 core: tensors and the ANE, coremltools conversion, quantization against a real RAM budget.',
   missions:[['Mon–Tue','Tensors, weights, ANE vs. GPU vs. CPU. Hugging Face LLM Course, first chapters.'],
    ['Wed','Convert a PyTorch/ONNX model to .mlpackage with coremltools and run it on device.'],
-   ['Thu','Quantization & RAM lab, then real numbers: FP16 vs. 8-bit vs. 4-bit on your smallest target iPhone.'],
+   ['Thu','Quantization & RAM lab plus Graph Lab 3 (Big-O Growth), then real numbers: FP16 vs. 8-bit vs. 4-bit on your smallest target iPhone.'],
    ['Fri','Quality check: quantized vs. original on the same inputs. Measure, do not guess.'],
    ['Sat–Sun','Deep checkpoint: design doc + green pipeline + quantization numbers in one folder. Month 2 done.']],
   proof:'Deep milestone earned: a converted, quantized model running on-device inside budget, with measured quality.'},
@@ -1766,21 +2031,21 @@ var WEEKS=[
   focus:'Maestro depth on intelligence: Apple\'s Foundation Models framework, streaming tokens, document chunking and vector search.',
   missions:[['Mon–Tue','WWDC Foundation Models session; guided generation with availability checks.'],
    ['Wed','Stream tokens with AsyncSequence so answers feel instant.'],
-   ['Thu–Fri','Local RAG: chunk documents, embed, search by similarity, feed best chunks to the model.'],
+   ['Thu–Fri','Local RAG lab in the Labs section first (chunk, retrieve, rank), then the real thing: chunk documents, embed, search by similarity, feed best chunks to the model.'],
    ['Sat','Hugging Face AI Agents Course push — this is your first free certificate target.'],
    ['Sun','Checkpoint: finish Chapter 5 skills; demo RAG answering from your own documents, offline.']],
   proof:'Offline RAG over your own documents, streaming on-device — the capstone\'s brain, working.'},
  {label:'Week 10',days:'Days 68–74',stage:2,title:'Cybersecurity & DevSecOps',chapters:[6],
   focus:'Chapter 6: threat modeling, CryptoKit, Keychain and Secure Enclave, ATS and pinning, secret-scanning in CI.',
   missions:[['Mon','Threat-model your capstone feature: what, from whom, what if they win.'],
-   ['Tue–Wed','CryptoKit encryption with keys in Keychain/Enclave. Harden the App lab to zero risk.'],
+   ['Tue–Wed','CryptoKit encryption with keys in Keychain/Enclave. Harden the App lab to zero risk, then the Hashing & Salting lab.'],
    ['Thu','ATS enforced, certificate pinned, tokens out of UserDefaults, secrets out of logs.'],
    ['Fri','Secret-scanning in your GitHub Actions pipeline; OWASP Mobile Top 10 pass over your app.'],
    ['Sat–Sun','Cisco Ethical Hacker labs or Professor Messer sessions. Checkpoint: Chapter 6 skills.']],
   proof:'A hardened app with a written threat model and a CI pipeline that catches leaked secrets.'},
  {label:'Week 11',days:'Days 75–81',stage:2,title:'Capstone build',chapters:[7],
   focus:'Chapter 7 build week: the encrypted Core ML + RAG app, assembled from everything — MVVM, actors, sync rule, pipeline, hardening.',
-  missions:[['Mon–Tue','Architecture first: one-page design using the six steps, sync conflict rule chosen and written down.'],
+  missions:[['Mon–Tue','Architecture first: one-page design using the six steps, sync conflict rule chosen and written down. Run System Lab 5 (Consistent Hashing) before deciding how data shards.'],
    ['Wed–Fri','Build the core loop: documents in, encrypted at rest, RAG answers streaming, offline-first.'],
    ['Sat','Wire CI/CD + secret-scanning to the capstone repo. Every push ships to TestFlight.'],
    ['Sun','Checkpoint: a stranger could install it. List what is still fake — then remove the fakes.']],
@@ -1852,6 +2117,1980 @@ function renderDay(){
   +'Tap that week below for its daily missions.';
 }
 range.addEventListener('input',renderDay);renderDay();
+})();
+</script>
+
+<script>
+/* ===== Lab hub: coding runner, graph algorithms, system-design simulators ===== */
+/*LAB-ENGINE-START*/
+/* --- A small, honest Swift-subset interpreter for the coding labs.
+   Same logic as Swift; types are omitted so it can run in the browser.
+   Supports: let/var, func/return, if/else, for-in (arrays, strings, 0..<n),
+   while, break/continue, arrays + indexing + .count/.append, strings,
+   + - * / % == != < <= > >= && || !, print, abs, min, max. --- */
+function labTokenize(src){
+ var toks=[],i=0,line=1;
+ function err(m){throw new Error('Line '+line+': '+m);}
+ while(i<src.length){
+  var c=src[i];
+  if(c==='\n'){line++;i++;continue;}
+  if(c===' '||c==='\t'||c==='\r'){i++;continue;}
+  if(c==='/'&&src[i+1]==='/'){while(i<src.length&&src[i]!=='\n')i++;continue;}
+  if(c==='/'&&src[i+1]==='*'){var end=src.indexOf('*/',i+2);if(end<0)err('unterminated /* comment');
+   line+=(src.slice(i,end).match(/\n/g)||[]).length;i=end+2;continue;}
+  if(/[0-9]/.test(c)){var num='';while(i<src.length&&/[0-9.]/.test(src[i])){
+    if(src[i]==='.'&&src[i+1]==='.')break;num+=src[i++];}
+   toks.push({t:'num',v:parseFloat(num),line:line});continue;}
+  if(c==='"'){i++;var s='',closed=false;
+   while(i<src.length){var ch=src[i++];
+    if(ch==='"'){closed=true;break;}
+    if(ch==='\\'){var e=src[i++];
+     if(e==='n')s+='\n';else if(e==='t')s+='\t';else if(e==='"')s+='"';
+     else if(e==='\\')s+='\\';else if(e==='(')err('string interpolation \\(...) is not in this subset — use + to join strings');
+     else s+=e;}
+    else{if(ch==='\n')line++;s+=ch;}}
+   if(!closed)err('unterminated string');
+   toks.push({t:'str',v:s,line:line});continue;}
+  if(/[A-Za-z_]/.test(c)){var id='';while(i<src.length&&/[A-Za-z0-9_]/.test(src[i]))id+=src[i++];
+   toks.push({t:'id',v:id,line:line});continue;}
+  var three=src.slice(i,i+3),two=src.slice(i,i+2);
+  if(three==='..<'||three==='...'){toks.push({t:'op',v:three,line:line});i+=3;continue;}
+  if(['==','!=','<=','>=','&&','||','+=','-=','*=','/=','%='].indexOf(two)>-1){
+   toks.push({t:'op',v:two,line:line});i+=2;continue;}
+  if('+-*/%<>=!(){}[],.:;'.indexOf(c)>-1){toks.push({t:'op',v:c,line:line});i++;continue;}
+  err('unexpected character "'+c+'"');
+ }
+ toks.push({t:'eof',v:'',line:line});
+ return toks;
+}
+function labParse(src){
+ var toks=labTokenize(src),pos=0;
+ function peek(){return toks[pos];}
+ function next(){return toks[pos++];}
+ function err(m){throw new Error('Line '+peek().line+': '+m);}
+ function expectOp(v){var t=next();if(t.t!=='op'||t.v!==v)err('expected "'+v+'" but found "'+(t.v||'end of code')+'"');}
+ function acceptOp(v){if(peek().t==='op'&&peek().v===v){pos++;return true;}return false;}
+ function isId(v){return peek().t==='id'&&peek().v===v;}
+ function parseProgram(){
+  var funcs={},body=[];
+  while(peek().t!=='eof'){
+   if(acceptOp(';'))continue;
+   if(isId('func')){var f=parseFunc();funcs[f.name]=f;}
+   else body.push(parseStmt());
+  }
+  return{funcs:funcs,body:body};
+ }
+ function parseFunc(){
+  next();var name=next();if(name.t!=='id')err('func needs a name');
+  expectOp('(');var params=[];
+  if(!acceptOp(')')){
+   do{var p=next();if(p.t==='id'&&p.v==='_')p=next();
+    if(p.t!=='id')err('parameter needs a name');
+    if(acceptOp(':')){var ty=next(); /* skip a simple type annotation */
+     if(ty.t==='op'&&ty.v==='['){while(peek().t!=='eof'&&!acceptOp(']'))next();}}
+    params.push(p.v);
+   }while(acceptOp(','));
+   expectOp(')');
+  }
+  if(acceptOp('-')){expectOp('>');var rt=next();
+   if(rt.t==='op'&&rt.v==='['){while(peek().t!=='eof'&&!acceptOp(']'))next();}}
+  return{type:'func',name:name.v,params:params,body:parseBlock()};
+ }
+ function parseBlock(){
+  expectOp('{');var stmts=[];
+  while(!(peek().t==='op'&&peek().v==='}')){
+   if(peek().t==='eof')err('missing closing }');
+   if(acceptOp(';'))continue;
+   stmts.push(parseStmt());
+  }
+  expectOp('}');return stmts;
+ }
+ function parseStmt(){
+  var t=peek();
+  if(t.t==='id'){
+   if(t.v==='if'){next();var cond=parseExpr();var then=parseBlock(),els=null;
+    if(isId('else')){next();els=isId('if')?[parseStmt()]:parseBlock();}
+    return{type:'if',cond:cond,then:then,els:els};}
+   if(t.v==='while'){next();var wc=parseExpr();return{type:'while',cond:wc,body:parseBlock()};}
+   if(t.v==='for'){next();var v=next();if(v.t!=='id')err('for needs a variable name');
+    if(!isId('in'))err('expected "in" after for variable');next();
+    var seq=parseExpr();return{type:'for',name:v.v,seq:seq,body:parseBlock()};}
+   if(t.v==='return'){next();
+    if(peek().t==='op'&&(peek().v==='}'||peek().v===';')){acceptOp(';');return{type:'return',expr:null};}
+    return{type:'return',expr:parseExpr()};}
+   if(t.v==='let'||t.v==='var'){next();var n=next();if(n.t!=='id')err(t.v+' needs a name');
+    var init=null;if(acceptOp('='))init=parseExpr();
+    return{type:'decl',name:n.v,init:init};}
+   if(t.v==='break'){next();return{type:'break'};}
+   if(t.v==='continue'){next();return{type:'continue'};}
+  }
+  var expr=parseExpr();
+  var op=peek();
+  if(op.t==='op'&&['=','+=','-=','*=','/=','%='].indexOf(op.v)>-1){
+   next();
+   if(expr.type!=='var'&&expr.type!=='index')err('left side of '+op.v+' must be a variable or an element like a[i]');
+   return{type:'assign',target:expr,op:op.v,expr:parseExpr()};
+  }
+  return{type:'expr',expr:expr};
+ }
+ function parseExpr(){
+  var left=parseOr();
+  if(peek().t==='op'&&(peek().v==='..<'||peek().v==='...')){
+   var op=next().v;return{type:'range',from:left,to:parseOr(),inclusive:op==='...'};
+  }
+  return left;
+ }
+ function binary(nextFn,ops){
+  var left=nextFn();
+  while(peek().t==='op'&&ops.indexOf(peek().v)>-1){
+   var op=next().v;left={type:'bin',op:op,left:left,right:nextFn()};
+  }
+  return left;
+ }
+ function parseOr(){return binary(parseAnd,['||']);}
+ function parseAnd(){return binary(parseEq,['&&']);}
+ function parseEq(){return binary(parseCmp,['==','!=']);}
+ function parseCmp(){return binary(parseAdd,['<','<=','>','>=']);}
+ function parseAdd(){return binary(parseMul,['+','-']);}
+ function parseMul(){return binary(parseUnary,['*','/','%']);}
+ function parseUnary(){
+  if(peek().t==='op'&&(peek().v==='-'||peek().v==='!')){
+   var op=next().v;return{type:'un',op:op,expr:parseUnary()};}
+  return parsePostfix();
+ }
+ function parsePostfix(){
+  var e=parsePrimary();
+  for(;;){
+   if(acceptOp('[')){var idx=parseExpr();expectOp(']');e={type:'index',obj:e,index:idx};}
+   else if(acceptOp('.')){
+    var m=next();if(m.t!=='id')err('expected a name after .');
+    if(acceptOp('(')){var args=parseArgs();e={type:'method',obj:e,name:m.v,args:args};}
+    else e={type:'prop',obj:e,name:m.v};
+   }
+   else if(peek().t==='op'&&peek().v==='('&&e.type==='var'){
+    next();e={type:'call',name:e.name,args:parseArgs()};
+   }
+   else break;
+  }
+  return e;
+ }
+ function parseArgs(){
+  var args=[];
+  if(acceptOp(')'))return args;
+  do{args.push(parseExpr());}while(acceptOp(','));
+  expectOp(')');return args;
+ }
+ function parsePrimary(){
+  var t=next();
+  if(t.t==='num')return{type:'lit',v:t.v};
+  if(t.t==='str')return{type:'lit',v:t.v};
+  if(t.t==='id'){
+   if(t.v==='true')return{type:'lit',v:true};
+   if(t.v==='false')return{type:'lit',v:false};
+   if(t.v==='nil')return{type:'lit',v:null};
+   return{type:'var',name:t.v};
+  }
+  if(t.t==='op'&&t.v==='('){var e=parseExpr();expectOp(')');return e;}
+  if(t.t==='op'&&t.v==='['){
+   var els=[];
+   if(!acceptOp(']')){do{els.push(parseExpr());}while(acceptOp(','));expectOp(']');}
+   return{type:'array',els:els};
+  }
+  throw new Error('Line '+t.line+': unexpected "'+(t.v||'end of code')+'"');
+ }
+ return parseProgram();
+}
+function labFmt(v,quote){
+ if(v===null||v===undefined)return'nil';
+ if(Array.isArray(v))return'['+v.map(function(x){return labFmt(x,true);}).join(', ')+']';
+ if(typeof v==='string')return quote?'"'+v+'"':v;
+ if(typeof v==='number'&&!Number.isInteger(v))return String(Math.round(v*1e10)/1e10);
+ return String(v);
+}
+function labDeepEq(a,b){
+ if(Array.isArray(a)&&Array.isArray(b)){
+  return a.length===b.length&&a.every(function(x,i){return labDeepEq(x,b[i]);});}
+ return a===b;
+}
+function labRun(code,tests){
+ var prog;
+ try{prog=labParse(code);}
+ catch(e){return{error:e.message,results:[]};}
+ if(!prog.funcs.solve)return{error:'No func solve(...) found. Keep the starter function signature and write your logic inside it.',results:[]};
+ var ctx={funcs:prog.funcs,steps:0,out:[]};
+ function step(){if(++ctx.steps>200000)throw new Error('Step limit hit — your loop probably never ends. Check the condition and the update.');}
+ function makeEnv(parent){return{vars:{},parent:parent||null};}
+ function lookup(env,name){
+  for(var e=env;e;e=e.parent)if(Object.prototype.hasOwnProperty.call(e.vars,name))return e;
+  return null;
+ }
+ function truthy(v,what){
+  if(typeof v!=='boolean')throw new Error(what+' must be true or false, got '+labFmt(v,true)+'. In Swift, conditions are always Bool.');
+  return v;
+ }
+ function evalExpr(node,env){
+  step();
+  switch(node.type){
+   case 'lit':return node.v;
+   case 'array':return node.els.map(function(e){return evalExpr(e,env);});
+   case 'var':{var holder=lookup(env,node.name);
+    if(!holder)throw new Error('Unknown variable "'+node.name+'" — declare it with let/var first (check spelling).');
+    return holder.vars[node.name];}
+   case 'range':{var a=evalExpr(node.from,env),b=evalExpr(node.to,env);
+    if(!Number.isInteger(a)||!Number.isInteger(b))throw new Error('Ranges need whole numbers, like 0..<nums.count.');
+    var out=[];for(var i=a;node.inclusive?i<=b:i<b;i++)out.push(i);return out;}
+   case 'index':{var obj=evalExpr(node.obj,env),idx=evalExpr(node.index,env);
+    if(!Number.isInteger(idx))throw new Error('Index must be a whole number, got '+labFmt(idx,true)+'.');
+    if(Array.isArray(obj)||typeof obj==='string'){
+     if(idx<0||idx>=obj.length)throw new Error('Index '+idx+' is out of range (count is '+obj.length+'). Swift would crash here — guard with a condition.');
+     return obj[idx];}
+    throw new Error('Only arrays and strings can be indexed with [ ].');}
+   case 'prop':{var o=evalExpr(node.obj,env);
+    if(node.name==='count'&&(Array.isArray(o)||typeof o==='string'))return o.length;
+    if(node.name==='isEmpty'&&(Array.isArray(o)||typeof o==='string'))return o.length===0;
+    throw new Error('".'+node.name+'" is not in this subset. Available: .count, .isEmpty, .append(x).');}
+   case 'method':{var mo=evalExpr(node.obj,env);
+    if(node.name==='append'&&Array.isArray(mo)){
+     if(node.args.length!==1)throw new Error('.append takes exactly one value.');
+     mo.push(evalExpr(node.args[0],env));return null;}
+    throw new Error('".'+node.name+'(...)" is not in this subset. Available: .append(x).');}
+   case 'un':{var v=evalExpr(node.expr,env);
+    if(node.op==='-'){if(typeof v!=='number')throw new Error('Cannot negate '+labFmt(v,true)+'.');return -v;}
+    return !truthy(v,'! operand');}
+   case 'bin':return evalBin(node,env);
+   case 'call':return evalCall(node,env);
+  }
+  throw new Error('Internal error: unknown expression.');
+ }
+ function evalBin(node,env){
+  var op=node.op;
+  if(op==='&&'){var l=truthy(evalExpr(node.left,env),'Left side of &&');
+   return l?truthy(evalExpr(node.right,env),'Right side of &&'):false;}
+  if(op==='||'){var lo=truthy(evalExpr(node.left,env),'Left side of ||');
+   return lo?true:truthy(evalExpr(node.right,env),'Right side of ||');}
+  var a=evalExpr(node.left,env),b=evalExpr(node.right,env);
+  if(op==='==')return labDeepEq(a,b);
+  if(op==='!=')return !labDeepEq(a,b);
+  if(op==='+'){
+   if(typeof a==='number'&&typeof b==='number')return a+b;
+   if(typeof a==='string'&&typeof b==='string')return a+b;
+   if(Array.isArray(a)&&Array.isArray(b))return a.concat(b);
+   throw new Error('Cannot add '+labFmt(a,true)+' and '+labFmt(b,true)+' — types must match (number+number, string+string).');
+  }
+  if(['-','*','/','%'].indexOf(op)>-1){
+   if(typeof a!=='number'||typeof b!=='number')
+    throw new Error('Operator '+op+' needs numbers, got '+labFmt(a,true)+' and '+labFmt(b,true)+'.');
+   if(op==='-')return a-b;
+   if(op==='*')return a*b;
+   if(b===0)throw new Error(op==='/'?'Division by zero — Swift crashes here too. Guard the divisor.':'Modulo by zero.');
+   if(op==='/')return (Number.isInteger(a)&&Number.isInteger(b))?Math.trunc(a/b):a/b;
+   return a%b;
+  }
+  if((typeof a==='number'&&typeof b==='number')||(typeof a==='string'&&typeof b==='string')){
+   if(op==='<')return a<b;if(op==='<=')return a<=b;
+   if(op==='>')return a>b;if(op==='>=')return a>=b;
+  }
+  throw new Error('Cannot compare '+labFmt(a,true)+' '+op+' '+labFmt(b,true)+' — compare numbers with numbers, strings with strings.');
+ }
+ function evalCall(node,env){
+  var args=node.args.map(function(e){return evalExpr(e,env);});
+  if(node.name==='print'){ctx.out.push(args.map(function(a){return labFmt(a,false);}).join(' '));return null;}
+  if(node.name==='abs')return Math.abs(args[0]);
+  if(node.name==='min')return Math.min.apply(null,args);
+  if(node.name==='max')return Math.max.apply(null,args);
+  if(node.name==='String')return labFmt(args[0],false);
+  if(node.name==='Int')return Math.trunc(args[0]);
+  var fn=ctx.funcs[node.name];
+  if(!fn)throw new Error('Unknown function "'+node.name+'(...)". Available: print, abs, min, max, String, Int, and functions you define.');
+  if(args.length!==fn.params.length)
+   throw new Error(fn.name+' expects '+fn.params.length+' argument(s), got '+args.length+'.');
+  var local=makeEnv(null);
+  fn.params.forEach(function(p,i){local.vars[p]=args[i];});
+  try{execBlock(fn.body,local);}
+  catch(sig){if(sig&&sig.__ret!==undefined)return sig.__ret;throw sig;}
+  return null;
+ }
+ function execBlock(stmts,env){
+  var child=makeEnv(env);
+  stmts.forEach(function(s){execStmt(s,child);});
+ }
+ function execStmt(node,env){
+  step();
+  switch(node.type){
+   case 'decl':env.vars[node.name]=node.init?evalExpr(node.init,env):null;return;
+   case 'expr':evalExpr(node.expr,env);return;
+   case 'return':throw{__ret:node.expr?evalExpr(node.expr,env):null};
+   case 'break':throw{__break:true};
+   case 'continue':throw{__continue:true};
+   case 'assign':{
+    var val=evalExpr(node.expr,env);
+    if(node.op!=='='){
+     var cur=evalExpr(node.target,env);
+     val=evalBin({op:node.op[0],left:{type:'lit',v:cur},right:{type:'lit',v:val}},env);
+    }
+    if(node.target.type==='var'){
+     var holder=lookup(env,node.target.name);
+     if(!holder)throw new Error('Cannot assign to undeclared "'+node.target.name+'" — declare it with var first.');
+     holder.vars[node.target.name]=val;
+    }else{
+     var arr=evalExpr(node.target.obj,env),idx=evalExpr(node.target.index,env);
+     if(!Array.isArray(arr))throw new Error('Only array elements can be assigned with a[i] = value.');
+     if(!Number.isInteger(idx)||idx<0||idx>=arr.length)
+      throw new Error('Index '+labFmt(idx,true)+' is out of range (count is '+arr.length+').');
+     arr[idx]=val;
+    }
+    return;}
+   case 'if':
+    if(truthy(evalExpr(node.cond,env),'if condition'))execBlock(node.then,env);
+    else if(node.els)execBlock(node.els,env);
+    return;
+   case 'while':
+    while(truthy(evalExpr(node.cond,env),'while condition')){
+     step();
+     try{execBlock(node.body,env);}
+     catch(sig){if(sig&&sig.__break)break;if(sig&&sig.__continue)continue;throw sig;}
+    }
+    return;
+   case 'for':{
+    var seq=evalExpr(node.seq,env),items;
+    if(Array.isArray(seq))items=seq.slice();
+    else if(typeof seq==='string')items=seq.split('');
+    else throw new Error('for-in needs an array, a string, or a range like 0..<n.');
+    for(var i=0;i<items.length;i++){
+     step();
+     var child=makeEnv(env);child.vars[node.name]=items[i];
+     try{node.body.forEach(function(s){execStmt(s,child);});}
+     catch(sig){if(sig&&sig.__break)break;if(sig&&sig.__continue)continue;throw sig;}
+    }
+    return;}
+  }
+ }
+ var results=[];
+ try{
+  var global=makeEnv(null);
+  prog.body.forEach(function(s){execStmt(s,global);});
+ }catch(e){
+  if(e&&e.__ret!==undefined)return{error:'return used outside a function.',results:[]};
+  return{error:e.message,results:[]};
+ }
+ tests.forEach(function(t){
+  ctx.steps=0;ctx.out=[];
+  var args=JSON.parse(JSON.stringify(t.args));
+  try{
+   var got=evalCall({name:'solve',args:args.map(function(a){return{type:'lit',v:a};})},makeEnv(null));
+   results.push({args:t.args,expected:t.expected,got:got,pass:labDeepEq(got,t.expected),out:ctx.out.slice()});
+  }catch(e){
+   results.push({args:t.args,expected:t.expected,got:null,pass:false,error:e.message,out:ctx.out.slice()});
+  }
+ });
+ return{error:null,results:results};
+}
+/* --- Graph algorithms (deterministic; neighbours visited alphabetically) --- */
+var GRAPH_NODES=['A','B','C','D','E','F','G'];
+var GRAPH_EDGES=[['A','B',4],['A','C',2],['B','C',1],['B','D',5],['C','D',8],['C','E',10],
+ ['D','E',2],['D','F',6],['E','F',3],['E','G',5],['F','G',1]];
+function graphAdj(){
+ var adj={};GRAPH_NODES.forEach(function(n){adj[n]=[];});
+ GRAPH_EDGES.forEach(function(e){
+  adj[e[0]].push({to:e[1],w:e[2]});adj[e[1]].push({to:e[0],w:e[2]});});
+ GRAPH_NODES.forEach(function(n){adj[n].sort(function(a,b){return a.to<b.to?-1:1;});});
+ return adj;
+}
+function bfsSteps(start){
+ var adj=graphAdj(),seen={},parent={},queue=[start],order=[],steps=[];
+ seen[start]=true;parent[start]=null;
+ steps.push({current:null,order:[],frontier:queue.slice(),parent:Object.assign({},parent)});
+ while(queue.length){
+  var cur=queue.shift();order.push(cur);
+  adj[cur].forEach(function(e){
+   if(!seen[e.to]){seen[e.to]=true;parent[e.to]=cur;queue.push(e.to);}});
+  steps.push({current:cur,order:order.slice(),frontier:queue.slice(),parent:Object.assign({},parent)});
+ }
+ return steps;
+}
+function dfsSteps(start){
+ var adj=graphAdj(),seen={},parent={},stack=[start],order=[],steps=[];
+ seen[start]=true;parent[start]=null;
+ steps.push({current:null,order:[],frontier:stack.slice(),parent:Object.assign({},parent)});
+ while(stack.length){
+  var cur=stack.pop();order.push(cur);
+  var nbrs=adj[cur].slice().reverse();
+  nbrs.forEach(function(e){
+   if(!seen[e.to]){seen[e.to]=true;parent[e.to]=cur;stack.push(e.to);}});
+  steps.push({current:cur,order:order.slice(),frontier:stack.slice(),parent:Object.assign({},parent)});
+ }
+ return steps;
+}
+function dijkstraSteps(start){
+ var adj=graphAdj(),dist={},prev={},done={},steps=[];
+ GRAPH_NODES.forEach(function(n){dist[n]=Infinity;prev[n]=null;});
+ dist[start]=0;
+ steps.push({current:null,dist:Object.assign({},dist),prev:Object.assign({},prev),done:[]});
+ for(;;){
+  var cur=null,best=Infinity;
+  GRAPH_NODES.forEach(function(n){if(!done[n]&&dist[n]<best){best=dist[n];cur=n;}});
+  if(cur===null)break;
+  done[cur]=true;
+  adj[cur].forEach(function(e){
+   if(!done[e.to]&&dist[cur]+e.w<dist[e.to]){dist[e.to]=dist[cur]+e.w;prev[e.to]=cur;}});
+  steps.push({current:cur,dist:Object.assign({},dist),prev:Object.assign({},prev),
+   done:Object.keys(done)});
+ }
+ return steps;
+}
+function shortestPath(prev,target){
+ var path=[],cur=target;
+ while(cur){path.unshift(cur);cur=prev[cur];}
+ return path;
+}
+function bigOValues(n){
+ var lg=n>1?Math.log2(n):0;
+ return{'O(1)':1,'O(log n)':lg,'O(n)':n,'O(n log n)':n*lg,'O(n²)':n*n,'O(2^n)':Math.pow(2,n)};
+}
+/* --- System-design math (assumptions stated in each lab) --- */
+function capacityCalc(o){
+ var reqPerDay=o.dau*o.actions;
+ var avgRps=reqPerDay/86400;
+ var peakRps=avgRps*o.peak;
+ function mbps(rps){return rps*o.payloadKB*1000*8/1e6;} /* KB = 1000 bytes (SI) */
+ var storageGBperDay=reqPerDay*o.storeKB/1e6;         /* KB -> GB (SI) */
+ return{reqPerDay:reqPerDay,avgRps:avgRps,peakRps:peakRps,
+  avgMbps:mbps(avgRps),peakMbps:mbps(peakRps),
+  storageGBperDay:storageGBperDay,
+  retentionTB:storageGBperDay*o.retention/1000};
+}
+function cacheCalc(hit,cacheMs,dbMs,rps){
+ return{avgMs:cacheMs+(1-hit)*dbMs,missMs:cacheMs+dbMs,hitMs:cacheMs,
+  dbRps:(1-hit)*rps,servedByCache:hit*rps};
+}
+function tokenBucket(cap,refill){return{tokens:cap,cap:cap,refill:refill,allowed:0,rejected:0};}
+function tbRequest(tb,n){
+ var ok=Math.min(n,Math.floor(tb.tokens));
+ tb.tokens-=ok;tb.allowed+=ok;tb.rejected+=n-ok;
+ return{allowed:ok,rejected:n-ok};
+}
+function tbAdvance(tb,seconds){
+ tb.tokens=Math.min(tb.cap,tb.tokens+tb.refill*seconds);
+ return tb.tokens;
+}
+var HASH_NODES=[{id:'Node A',pos:40},{id:'Node B',pos:130},{id:'Node C',pos:215},
+ {id:'Node D',pos:305},{id:'Node E',pos:85}];
+var HASH_KEYS=[{id:'user:1',pos:12},{id:'user:2',pos:58},{id:'user:3',pos:96},
+ {id:'user:4',pos:121},{id:'user:5',pos:150},{id:'user:6',pos:188},
+ {id:'user:7',pos:230},{id:'user:8',pos:262},{id:'user:9',pos:290},
+ {id:'user:10',pos:322},{id:'user:11',pos:348},{id:'user:12',pos:170}];
+function hashAssign(activeIds){
+ var nodes=HASH_NODES.filter(function(n){return activeIds.indexOf(n.id)>-1;})
+  .slice().sort(function(a,b){return a.pos-b.pos;});
+ var map={};
+ HASH_KEYS.forEach(function(k){
+  var owner=nodes.filter(function(n){return n.pos>=k.pos;})[0]||nodes[0];
+  map[k.id]=owner.id;
+ });
+ return map;
+}
+function hashMoved(before,after){
+ return HASH_KEYS.filter(function(k){return before[k.id]!==after[k.id];})
+  .map(function(k){return k.id;});
+}
+/*LAB-ENGINE-END*/
+</script>
+
+<script>
+/* ===== Lab hub UI ===== */
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s);};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function fmtNum(x){
+ if(!isFinite(x))return'∞';
+ if(Math.abs(x)>=1000000)return (x/1000000).toFixed(2).replace(/\.?0+$/,'')+'M';
+ if(Math.abs(x)>=1000)return Math.round(x).toLocaleString();
+ if(Math.abs(x)>=100)return x.toFixed(0);
+ if(Math.abs(x)>=10)return x.toFixed(1).replace(/\.0$/,'');
+ return x.toFixed(2).replace(/\.?0+$/,'');
+}
+var LABS_HUB=[
+ {id:'code-sum',type:'Coding',color:'var(--ios)',level:'Beginner',chapter:1,week:'Week 1',mins:'15 min',
+  title:'Coding 1 — Sum the Array',
+  desc:'Write a real function, run it against 5 tests including the empty array. Loops and accumulation, proven.',
+  done:'All 5 tests pass.'},
+ {id:'code-max',type:'Coding',color:'var(--ios)',level:'Beginner',chapter:1,week:'Week 2',mins:'15 min',
+  title:'Coding 2 — Find the Maximum',
+  desc:'The classic trap: starting at 0 breaks on all-negative input. Your tests will catch it.',
+  done:'All 5 tests pass, negatives included.'},
+ {id:'code-fizz',type:'Coding',color:'var(--ios)',level:'Beginner',chapter:2,week:'Week 3',mins:'20 min',
+  title:'Coding 3 — FizzBuzz, Properly',
+  desc:'Conditionals, modulo and arrays of strings — the interview warm-up, with edge cases.',
+  done:'All 4 tests pass.'},
+ {id:'code-two',type:'Coding',color:'var(--sys)',level:'Deep',chapter:3,week:'Week 5',mins:'25 min',
+  title:'Coding 4 — Two Sum',
+  desc:'Nested loops first, then think: what does a hash map buy you? Indices, duplicates and no-solution cases.',
+  done:'All 5 tests pass.'},
+ {id:'graph-traverse',type:'Graphs',color:'var(--sys)',level:'Deep',chapter:3,week:'Week 6',mins:'20 min',
+  title:'Graphs 1 — BFS vs. DFS',
+  desc:'Run both traversals step by step on the same graph. Queue vs. stack is the whole difference — watch it.',
+  done:'Run both, then answer the check question.'},
+ {id:'graph-dijkstra',type:'Graphs',color:'var(--sys)',level:'Deep',chapter:3,week:'Week 6',mins:'25 min',
+  title:'Graphs 2 — Dijkstra Shortest Path',
+  desc:'Weighted edges, a distance table that updates live, and why the greedy choice is safe here.',
+  done:'Find A → G, then answer the check question.'},
+ {id:'graph-bigo',type:'Graphs',color:'var(--ml)',level:'Deep',chapter:5,week:'Week 8',mins:'15 min',
+  title:'Graphs 3 — Big-O Growth Chart',
+  desc:'Plot O(1) to O(2^n) and drag n. This chart is why algorithm choice beats micro-optimisation.',
+  done:'Explore the chart, then answer the check question.'},
+ {id:'sys-capacity',type:'System Design',color:'var(--sys)',level:'Deep',chapter:3,week:'Week 5',mins:'20 min',
+  title:'System 1 — Capacity Estimation',
+  desc:'Users → requests/second → bandwidth → storage. The interview maths, with every formula shown.',
+  done:'Size the preset scenario, then answer the check question.'},
+ {id:'sys-cache',type:'System Design',color:'var(--sys)',level:'Deep',chapter:3,week:'Week 5',mins:'15 min',
+  title:'System 2 — Cache Hit Ratio & Latency',
+  desc:'Drag the hit ratio and watch average latency and database load collapse — or not.',
+  done:'Hit the target latency, then answer the check question.'},
+ {id:'sys-ratelimit',type:'System Design',color:'var(--cyber)',level:'Maestro',chapter:6,week:'Week 10',mins:'15 min',
+  title:'System 3 — Token Bucket Rate Limiter',
+  desc:'Fire bursts at the bucket, advance time, and see exactly which requests get 429s.',
+  done:'Survive a burst, then answer the check question.'},
+ {id:'sys-loadbalancer',type:'System Design',color:'var(--devops)',level:'Deep',chapter:4,week:'Week 7',mins:'20 min',
+  title:'System 4 — Load Balancer & Failure',
+  desc:'Round-robin vs. least-connections across three servers. Kill one mid-traffic and watch rerouting.',
+  done:'Kill a server under load, then answer the check question.'},
+ {id:'sys-hashing',type:'System Design',color:'var(--ml)',level:'Maestro',chapter:7,week:'Week 11',mins:'20 min',
+  title:'System 5 — Consistent Hashing Ring',
+  desc:'Add a node to the ring and count how few keys move — versus modulo hashing, computed live.',
+  done:'Add Node E, then answer the check question.'},
+ {id:'ios-redraw',type:'iOS',color:'var(--ios)',level:'Beginner',chapter:2,week:'Week 3',mins:'15 min',
+  title:'iOS — State & Redraw Predictor',
+  desc:'Mutate count, username and theme in a SwiftUI view tree and see exactly which views redraw — and why.',
+  done:'Try every mutation, then answer the check question.'},
+ {id:'algo-sort',type:'Algorithms',color:'var(--ml)',level:'Deep',chapter:3,week:'Week 6',mins:'20 min',
+  title:'Algorithms — Sorting, Counted',
+  desc:'Bubble vs. insertion sort on the same data, with real comparison and swap counts. Nearly-sorted data changes everything.',
+  done:'Compare both on shuffled and nearly-sorted data, then answer the check.'},
+ {id:'data-query',type:'System Design',color:'var(--sys)',level:'Deep',chapter:3,week:'Week 6',mins:'15 min',
+  title:'Data — Query Builder (SQL Thinking)',
+  desc:'Filter, sort and limit a real table while the equivalent SQL writes itself. WHERE, ORDER BY, LIMIT — in that order.',
+  done:'Build a query that returns exactly 3 rows, then answer the check.'},
+ {id:'devops-doctor',type:'DevOps',color:'var(--devops)',level:'Deep',chapter:4,week:'Week 7',mins:'20 min',
+  title:'DevOps — Pipeline Doctor',
+  desc:'Three broken pipelines: a leaked secret, a failing test, expired signing. Read the log, choose the real fix.',
+  done:'Fix all three incidents, then answer the check question.'},
+ {id:'ml-rag',type:'Core ML',color:'var(--ml)',level:'Maestro',chapter:5,week:'Week 9',mins:'25 min',
+  title:'Core ML — Local RAG Retrieval',
+  desc:'Chunk documents, ask questions, and watch retrieval rank the chunks — with the scoring formula shown, no magic.',
+  done:'Retrieve the right chunk for two questions, then answer the check.'},
+ {id:'cyber-hash',type:'Cybersecurity',color:'var(--cyber)',level:'Maestro',chapter:6,week:'Week 10',mins:'20 min',
+  title:'Cybersecurity — Hashing & Salting',
+  desc:'Real SHA-256 in your browser: same password, same hash — until a salt changes everything. And why fast hashes are wrong for passwords.',
+  done:'Hash, salt and verify, then answer the check question.'}
+];
+var CODING={
+ 'code-sum':{
+  prompt:'Return the sum of every number in <code class="k">nums</code>. An empty array sums to <strong>0</strong>.',
+  swift:'func solve(_ nums: [Int]) -> Int',
+  starter:'func solve(nums) {\n    // Your code here.\n    // Tip: keep a running total, add each number to it.\n    return 0\n}',
+  hint:'Start with var total = 0, loop for n in nums { total += n }, then return total. Starting at 0 is correct here because 0 is the identity for addition — and it makes the empty array work for free.',
+  solution:'func solve(nums) {\n    var total = 0\n    for n in nums {\n        total += n\n    }\n    return total\n}',
+  complexity:'Time O(n) — every element visited once. Extra space O(1).',
+  tests:[{args:[[1,2,3,4]],expected:10},{args:[[]],expected:0},{args:[[-5,5,-10,10]],expected:0},
+   {args:[[42]],expected:42},{args:[[100,200,300,400,500]],expected:1500}]},
+ 'code-max':{
+  prompt:'Return the largest number in <code class="k">nums</code>. The array always has at least one element — and it may be <strong>all negative</strong>.',
+  swift:'func solve(_ nums: [Int]) -> Int',
+  starter:'func solve(nums) {\n    // Careful: what should "best so far" start as?\n    var best = 0\n    for n in nums {\n        if n > best {\n            best = n\n        }\n    }\n    return best\n}',
+  hint:'The starter passes positive tests and fails all-negative ones, because 0 is bigger than every element. Start from a real element: var best = nums[0], then compare the rest.',
+  solution:'func solve(nums) {\n    var best = nums[0]\n    for n in nums {\n        if n > best {\n            best = n\n        }\n    }\n    return best\n}',
+  complexity:'Time O(n), extra space O(1). The lesson generalises: initialise accumulators from the data, not from a guessed constant.',
+  tests:[{args:[[3,9,4]],expected:9},{args:[[-5,-2,-9]],expected:-2},{args:[[7]],expected:7},
+   {args:[[0,-1,-2]],expected:0},{args:[[10,10,10]],expected:10}]},
+ 'code-fizz':{
+  prompt:'Return an array of strings for the numbers <strong>1 through n</strong>: <code class="k">"FizzBuzz"</code> if divisible by 15, <code class="k">"Fizz"</code> if divisible by 3, <code class="k">"Buzz"</code> if divisible by 5, otherwise the number as a string. <code class="k">n</code> can be 0.',
+  swift:'func solve(_ n: Int) -> [String]',
+  starter:'func solve(n) {\n    var out = []\n    // Loop 1...n. Order of checks matters.\n    // String(i) converts a number to a string.\n    return out\n}',
+  hint:'Check % 15 first — if you check % 3 first, 15 becomes "Fizz" and never reaches the FizzBuzz branch. For n = 0, 1...0 is invalid in Swift, so guard: if n == 0 { return [] }.',
+  solution:'func solve(n) {\n    var out = []\n    if n == 0 {\n        return out\n    }\n    for i in 1...n {\n        if i % 15 == 0 {\n            out.append("FizzBuzz")\n        } else if i % 3 == 0 {\n            out.append("Fizz")\n        } else if i % 5 == 0 {\n            out.append("Buzz")\n        } else {\n            out.append(String(i))\n        }\n    }\n    return out\n}',
+  complexity:'Time O(n), space O(n) for the output array.',
+  tests:[{args:[5],expected:['1','2','Fizz','4','Buzz']},{args:[15],expected:['1','2','Fizz','4','Buzz','Fizz','7','8','Fizz','Buzz','11','Fizz','13','14','FizzBuzz']},
+   {args:[1],expected:['1']},{args:[0],expected:[]}]},
+ 'code-two':{
+  prompt:'Return the <strong>indices</strong> <code class="k">[i, j]</code> (i &lt; j) of the two numbers that add up to <code class="k">target</code>. If no pair works, return an empty array. Each test has at most one valid pair.',
+  swift:'func solve(_ nums: [Int], _ target: Int) -> [Int]',
+  starter:'func solve(nums, target) {\n    // Try every pair (i, j) with i < j.\n    // Return [i, j] on a match, [] if none.\n    return []\n}',
+  hint:'Nested loops: for i in 0..<nums.count { for j in i+1..<nums.count { ... } }. Starting j at i+1 avoids pairing an element with itself and checking pairs twice. The O(n) upgrade is a hash map of value → index, checking for target - nums[i] as you go.',
+  solution:'func solve(nums, target) {\n    for i in 0..<nums.count {\n        for j in i + 1..<nums.count {\n            if nums[i] + nums[j] == target {\n                return [i, j]\n            }\n        }\n    }\n    return []\n}',
+  complexity:'This solution: time O(n²), space O(1). With a hash map: time O(n), space O(n) — the classic time-for-space trade you will meet again in caching.',
+  tests:[{args:[[2,7,11,15],9],expected:[0,1]},{args:[[3,2,4],6],expected:[1,2]},
+   {args:[[3,3],6],expected:[0,1]},{args:[[1,2,3],100],expected:[]},
+   {args:[[-1,-2,-3,-4,-5],-8],expected:[2,4]}]}
+};
+var QUIZ={
+ 'graph-traverse':{q:'You need the shortest path (fewest edges) in an unweighted graph, and separately you need to explore one branch as deep as possible to detect a cycle. Which pairing is correct?',
+  opts:['BFS for shortest path, DFS for deep exploration','DFS for shortest path, BFS for deep exploration','Either — they visit in the same order','Dijkstra for both, always'],answer:0,
+  why:'BFS expands level by level, so the first time it reaches a node is via the fewest edges. DFS dives down one branch first, which suits cycle detection, topological order and maze-style search. Dijkstra is for weighted edges — overkill (and still correct) here.'},
+ 'graph-dijkstra':{q:'Dijkstra settles the closest unsettled node permanently. What breaks that guarantee?',
+  opts:['A graph with more than 100 nodes','Negative edge weights','Cycles in the graph','Multiple edges between the same nodes'],answer:1,
+  why:'The proof assumes extending a path can only make it longer. A negative edge can make a "settled" node reachable more cheaply later, so the greedy choice is unsafe. Cycles and size are fine. (For negative weights without negative cycles, use Bellman–Ford.)'},
+ 'graph-bigo':{q:'At n = 30, roughly how many operations is O(2^n), and what does that tell you?',
+  opts:['About 900 — fine','About 1 billion — too slow, find a smarter algorithm','About 30,000 — fine','About 150 — fine'],answer:1,
+  why:'2^30 ≈ 1.07 billion. Exponential algorithms die around n ≈ 30–40 no matter how fast the machine is. That is why the Big-O chart matters more than micro-optimisations: change the curve, not the constant.'},
+ 'sys-capacity':{q:'Your estimate says 230 requests/second average, peak factor 3×. What should you provision and test for?',
+  opts:['230 rps — averages are what matter','About 700 rps peak, plus headroom — systems fail at peaks, not averages','23 rps — most users are idle','Exactly 690 rps, no more, to save money'],answer:1,
+  why:'Traffic is spiky: launches, notifications and time zones concentrate load. Capacity planning uses peak (here ≈ 694 rps) plus headroom for growth and a server dying. Averages hide the moment your system falls over.'},
+ 'sys-cache':{q:'Cache latency 2 ms, database 80 ms. You raise hit ratio from 90% to 99%. What happens to average latency and database load?',
+  opts:['Average 10 ms → 2.8 ms; database load falls 10×','Average barely moves; database load halves','Average 10 ms → 9 ms; database load unchanged','Both get worse — caches add a hop'],answer:0,
+  why:'Average = 2 + (1 − hit) × 80. At 90%: 2 + 8 = 10 ms. At 99%: 2 + 0.8 = 2.8 ms. Database traffic is the miss fraction: 10% → 1%, a 10× reduction. The last few points of hit ratio are the most valuable.'},
+ 'sys-ratelimit':{q:'A token bucket holds 10 tokens and refills 2/second. A client sends 10 instantly (all pass), then keeps sending 5/second. What happens?',
+  opts:['All pass — the bucket refills fast enough','About 2/second pass, 3/second get 429 — sustained rate is capped at the refill rate','Everything is rejected for a minute','The bucket grows to match the client'],answer:1,
+  why:'The bucket size controls burst allowance; the refill rate controls the sustained rate. After the initial burst drains the bucket, only 2 tokens/second appear, so 2 of every 5 requests pass. That separation — burst vs. sustained — is exactly why token buckets are used.'},
+ 'sys-loadbalancer':{q:'Requests vary wildly in duration (some 10 ms, some 10 s). Which strategy balances load better, and why?',
+  opts:['Round-robin — it is perfectly fair','Least-connections — it sees actual in-flight work, not just request count','Random — statistically even','Send everything to the fastest server'],answer:1,
+  why:'Round-robin equalises request count, but one server can collect all the 10-second jobs. Least-connections routes to whoever is actually least busy right now. Round-robin is fine when requests are uniform — which is why knowing your workload comes first.'},
+ 'sys-hashing':{q:'You grow a sharded store from 4 nodes to 5. Why does consistent hashing beat hash(key) % nodeCount?',
+  opts:['It is faster to compute','Only keys near the new node move (~1/5), instead of nearly all keys remapping','It needs no hash function','It guarantees perfectly even load'],answer:1,
+  why:'With modulo, changing the divisor changes almost every key\'s destination — a full data migration. On a ring, the new node only claims the arc behind it, so roughly 1/5 of keys move. Load is approximately even, not perfect — virtual nodes smooth it further.'},
+ 'ios-redraw':{q:'In SwiftUI with @Observable, the Counter view reads count and theme; the Header reads username and theme. You change count. What redraws?',
+  opts:['The whole screen','Only views that read count — the Counter','Header and Counter','Nothing until you call setNeedsDisplay'],answer:1,
+  why:'Observation tracks which properties each view body actually reads. Mutating count invalidates only readers of count. That precision is why @Observable beats the old objectWillChange sledgehammer — and why reading state you do not need costs redraws.'},
+ 'algo-sort':{q:'Your data is nearly sorted (one element out of place). Which of these two sorts adapts, and what is its best-case cost?',
+  opts:['Bubble sort as implemented here — O(n)','Insertion sort — O(n) comparisons on nearly-sorted data','Both are always O(n²)','Neither; sorting is always O(n log n) minimum'],answer:1,
+  why:'Insertion sort shifts each element left only past bigger neighbours, so nearly-sorted input costs about one comparison per element: O(n). The bubble sort here has no early-exit check, so it pays full O(n²) comparisons regardless. Real libraries use adaptive hybrids (Timsort) for exactly this reason.'},
+ 'data-query':{q:'In what order does the database logically apply WHERE, ORDER BY and LIMIT — and why does it matter?',
+  opts:['ORDER BY, then WHERE, then LIMIT','WHERE filters first, ORDER BY sorts the survivors, LIMIT takes the top rows','LIMIT first for speed, then filter','Any order — results are identical'],answer:1,
+  why:'Filter → sort → limit. If LIMIT ran first you would get an arbitrary subset, then filter it — wrong answers. This is also why an index on the WHERE/ORDER BY columns matters: it lets the database find and order rows without scanning and sorting everything.'},
+ 'devops-doctor':{q:'A real API key was committed to git history, then deleted in the next commit. What is the correct response?',
+  opts:['Nothing — it is deleted now','Rotate/revoke the key immediately, move it to secret storage, and purge history — deletion does not un-leak it','Make the repo private and move on','Rename the key variable'],answer:1,
+  why:'Anyone who cloned the repo (and every bot scanning GitHub) already has the key; deleting the file does not remove it from history. Treat it as compromised: revoke and rotate first, store the new one in CI secret storage, add secret-scanning so the next one is caught in the pull request.'},
+ 'ml-rag':{q:'Your chunks are huge (whole chapters) and retrieval keeps returning irrelevant text. What is the first fix?',
+  opts:['A bigger model','Smaller, focused chunks so each vector/keyword set represents one idea — then tune overlap','More documents','Lower the temperature'],answer:1,
+  why:'A chunk is the unit of retrieval: if it mixes ten topics, its embedding/keywords match everything weakly and the model gets noise. Smaller chunks (roughly 200–500 tokens for prose) with slight overlap retrieve precisely. Chunking quality usually beats model size in RAG.'},
+ 'cyber-hash':{q:'Why is plain SHA-256 the wrong tool for storing passwords, even with a salt?',
+  opts:['SHA-256 is reversible','It is too fast — attackers can try billions of guesses per second; passwords need a slow, memory-hard hash like Argon2id or bcrypt','Salts break SHA-256','Hashes must be encrypted instead'],answer:1,
+  why:'SHA-256 is designed for speed and integrity. Password storage wants the opposite: Argon2id/bcrypt deliberately cost ~100 ms and memory per guess, with a unique random salt per user so identical passwords store differently and rainbow tables are useless. Salt stops precomputation; slowness stops brute force.'}
+};
+/* Tiered help for every lab: plain-English first, then hints that get
+   stronger. Using hints never blocks completion — getting unstuck is the skill. */
+var HELP={
+ 'code-sum':{plain:'Adding a list of numbers one at a time, keeping a running total — like a shop till.',
+  hints:['You need two things: a variable for the running total, and a loop that visits every number.',
+   'Start the total at 0. For each n in nums, do total += n. After the loop, return total.',
+   'Shape: var total = 0 / for n in nums { total += n } / return total. The empty array never enters the loop, so it correctly returns 0.'],
+  mistake:'Returning inside the loop — that exits after the first number. Return after the loop finishes.'},
+ 'code-max':{plain:'Finding the biggest number by remembering the biggest you have seen so far.',
+  hints:['Run the starter and read which test fails. That failure is the whole lesson.',
+   'Starting best at 0 assumes a positive number exists. Start from a real element instead: nums[0].',
+   'var best = nums[0], then for n in nums { if n > best { best = n } }, return best.'],
+  mistake:'Initialising from a guessed constant (0, or 9999 for minimum) instead of from the data.'},
+ 'code-fizz':{plain:'A counting game: multiples of 3 say Fizz, multiples of 5 say Buzz, multiples of both say FizzBuzz.',
+  hints:['n % 3 == 0 means "n is divisible by 3". You need three checks and an else.',
+   'Order matters: check % 15 before % 3 and % 5, or 15 gets claimed by the Fizz branch.',
+   'Guard n == 0 first (1...0 is invalid), loop 1...n, append "FizzBuzz" / "Fizz" / "Buzz" / String(i).'],
+  mistake:'Forgetting the n = 0 case, or appending the number itself instead of String(i).'},
+ 'code-two':{plain:'Given a list and a target, find two numbers that add up to it — and report where they sit, not what they are.',
+  hints:['Try every pair. The outer loop picks i, the inner loop picks j after i.',
+   'Start j at i + 1 so you never pair an element with itself or check a pair twice.',
+   'for i in 0..<nums.count { for j in i+1..<nums.count { if nums[i] + nums[j] == target { return [i, j] } } } return [].'],
+  mistake:'Returning the values instead of the indices, or returning [0, 0] when there is no pair instead of [].'},
+ 'graph-traverse':{plain:'Exploring a map of connected places. BFS checks everything nearby first; DFS follows one road to the end, then backtracks.',
+  hints:['The only difference between the two algorithms is the container: queue vs. stack.',
+   'Step BFS from A and write the queue after each visit. Then reset, switch to DFS, and compare the frontier.',
+   'BFS from A: A B C D E F G (level by level). DFS dives A → B → D → … because the stack hands back the newest node first.'],
+  mistake:'Marking nodes seen when visited instead of when queued — that queues duplicates and corrupts the order.'},
+ 'graph-dijkstra':{plain:'Finding the cheapest route when roads have different costs — like Maps choosing minutes, not hops.',
+  hints:['Always settle the unsettled node with the smallest distance. That is the whole algorithm.',
+   'A→C costs 2, so C settles before B (A→B is 4) — but C→B costs 1, making B = 3 via C.',
+   'Distances from A: C 2, B 3, D 8, E 10, F 13, G 14. Cheapest route A → C → B → D → E → F → G.'],
+  mistake:'Using BFS (fewest edges) on a weighted graph — fewest hops is not cheapest cost.'},
+ 'graph-bigo':{plain:'How the work grows as the input grows. Big-O is the shape of that growth, ignoring constant speed-ups.',
+  hints:['Drag n slowly and watch which curve separates from the pack first.',
+   'The y-axis is logarithmic: each gridline is 10× more work. A straight-looking red line is actually exploding.',
+   'At n = 30, O(2^n) ≈ 1 billion operations while O(n²) = 900. Algorithm choice beats faster hardware.'],
+  mistake:'Optimising constants (a faster loop) when the curve itself is the problem.'},
+ 'sys-capacity':{plain:'Back-of-envelope maths: how many requests, how much bandwidth, how much storage — before choosing any technology.',
+  hints:['Start with requests per day, then divide by 86,400 to get per-second.',
+   'Peak is what breaks systems: multiply average rps by the peak factor before sizing servers.',
+   '1M users × 20 actions = 20M/day ≈ 231 rps average, ≈ 694 peak at 3×, 40 GB/day stored at 2 KB each.'],
+  mistake:'Sizing for the average and being surprised by the launch-day spike.'},
+ 'sys-cache':{plain:'Keeping hot answers in fast memory so most requests never touch the slow database.',
+  hints:['Average latency is a weighted mix: mostly hits, occasionally a miss.',
+   'avg = cache + (1 − hit) × database. At 90% hit: 2 + 0.1 × 80 = 10 ms.',
+   'Push hit ratio to 99% and watch database load fall 10× — the last points of hit ratio matter most.'],
+  mistake:'Caching everything forever with no invalidation plan — stale data is a correctness bug.'},
+ 'sys-ratelimit':{plain:'A bouncer with a token bucket: bursts are fine, sustained flooding is not.',
+  hints:['Bucket size and refill rate control two different things. Send a burst, then advance time.',
+   'After the bucket empties, only the refill rate gets through — everything else is a 429.',
+   'Capacity 10, refill 2/s: a burst of 15 lets 10 through and rejects 5; one second later exactly 2 more can pass.'],
+  mistake:'Rate limiting by IP only — shared NATs and mobile carriers punish innocent users together.'},
+ 'sys-loadbalancer':{plain:'Spreading work across identical servers so no single machine drowns — and surviving one dying.',
+  hints:['Send 10 requests, tick once, and compare in-flight counts between strategies.',
+   'Round-robin counts requests; least-connections sees actual unfinished work.',
+   'Kill a server with jobs in flight: those drop (clients must retry), new traffic reroutes instantly.'],
+  mistake:'Keeping session state on one server — then the balancer cannot freely reroute and failure logs users out.'},
+ 'sys-hashing':{plain:'Splitting data across machines so adding a machine moves as little data as possible.',
+  hints:['Each key belongs to the next node clockwise from its position on the ring.',
+   'Node E at position 85 only claims keys between Node A (40) and itself.',
+   'Only user:2 moves when E joins — 1 of 12 keys, versus most keys under modulo hashing.'],
+  mistake:'Using hash % nodeCount and triggering a full reshuffle on every scale-out.'},
+ 'ios-redraw':{plain:'SwiftUI redraws only the views that read the state that changed — like only repainting the room you touched.',
+  hints:['Each view card lists what it reads. Mutate one value and see which readers light up.',
+   'Theme is read by all three views, so changing it redraws everything. Count is read by one.',
+   'Mutate count → Counter only. Username → Header only. Theme → all three.'],
+  mistake:'Reading state in a parent view "just in case" — it subscribes the whole subtree to redraws.'},
+ 'algo-sort':{plain:'Putting numbers in order, and counting the actual work two classic methods do.',
+  hints:['Run both on shuffled data first. Then switch to nearly-sorted and run again.',
+   'Insertion sort only shifts elements past bigger neighbours — nearly-sorted input is almost free.',
+   'Bubble sort here always pays n(n−1)/2 comparisons; insertion adapts down to ~n on nearly-sorted data.'],
+  mistake:'Quoting O(n²) for both and stopping — input shape and constants decide real performance.'},
+ 'data-query':{plain:'Asking a database a precise question: filter rows, sort them, take the top few.',
+  hints:['Change one control at a time and watch both the table and the SQL.',
+   'WHERE decides which rows exist, ORDER BY decides their sequence, LIMIT cuts the list.',
+   'To get exactly 3 rows: filter to one city, sort by orders descending, LIMIT 3.'],
+  mistake:'Fetching the whole table and filtering in app code — slow, and it leaks data the user should not see.'},
+ 'devops-doctor':{plain:'When the pipeline goes red, read the log like a doctor reads symptoms: what stage, what exact error, what changed.',
+  hints:['Each incident log names its own cause. Find the failing stage first.',
+   'A leaked secret is compromised forever, even after deletion. A failing test is information, not an obstacle to delete.',
+   'Fix order: rotate the secret, fix the code the test caught, renew signing — never bypass the gate.'],
+  mistake:'Deleting the failing test or committing the secret "temporarily" to get green.'},
+ 'ml-rag':{plain:'Giving a model your documents to quote from: chop them into chunks, find the relevant chunks, answer from those.',
+  hints:['Ask a question whose words appear in exactly one document. Watch which chunk wins.',
+   'Smaller chunks rank more precisely; huge chunks match everything weakly.',
+   'Score here is keyword overlap — real systems use embedding vectors, but the chunking lesson is identical.'],
+  mistake:'Blaming the model when retrieval fed it the wrong chunks. RAG failures are usually retrieval failures.'},
+ 'cyber-hash':{plain:'A hash is a one-way fingerprint. A salt is random seasoning so identical passwords fingerprint differently.',
+  hints:['Hash the same password twice with no salt. Then add a salt and hash again.',
+   'Verification re-hashes the attempt with the stored salt and compares — the password itself is never stored.',
+   'SHA-256 is fast, which is great for files and terrible for passwords. Argon2id/bcrypt are deliberately slow.'],
+  mistake:'Storing passwords encrypted (reversible) or hashed fast without salt.'}
+};
+var labDone=new Set(),labFilter='All',openLabId=null;
+var LAB_TYPES=['All','Coding','Graphs','Algorithms','iOS','System Design','DevOps','Core ML','Cybersecurity'];
+function labById(id){return LABS_HUB.filter(function(l){return l.id===id;})[0];}
+function renderLabFilters(){
+ $('#labFilters').innerHTML=LAB_TYPES.map(function(t){
+  var n=t==='All'?LABS_HUB.length:LABS_HUB.filter(function(l){return l.type===t;}).length;
+  return '<button class="chip" data-lab-filter="'+t+'" aria-pressed="'+(t===labFilter)+'">'+t+' · '+n+'</button>';}).join('');
+ document.querySelectorAll('[data-lab-filter]').forEach(function(b){
+  b.onclick=function(){labFilter=b.getAttribute('data-lab-filter');renderLabFilters();renderLabGrid();};});
+}
+function renderLabGrid(){
+ var list=LABS_HUB.filter(function(l){return labFilter==='All'||l.type===labFilter;});
+ $('#labGrid').innerHTML=list.map(function(l){
+  var done=labDone.has(l.id);
+  return '<button class="card spot lab-card p-5 reveal in" data-open-lab="'+l.id+'" aria-label="Open lab: '+esc(l.title)+'">'
+   +'<span class="tag mono" style="background:var(--surface2);color:'+l.color+'">'+l.type.toUpperCase()+' · '+l.level.toUpperCase()+'</span>'
+   +(done?' <span class="lab-done text-sm">✓ Done</span>':'')
+   +'<span class="block text-lg font-extrabold tracking-tight mt-3">'+esc(l.title)+'</span>'
+   +'<span class="block text-sm leading-relaxed mt-2" style="color:var(--muted)">'+esc(l.desc)+'</span>'
+   +'<span class="block mono text-xs mt-3" style="color:var(--faint)">CHAPTER '+l.chapter+' · '+l.week.toUpperCase()+' · '+l.mins.toUpperCase()+'</span>'
+   +'<span class="cta" style="color:'+l.color+'">'+(done?'Run it again':'Open lab')+' →</span></button>';}).join('');
+ document.querySelectorAll('[data-open-lab]').forEach(function(b){
+  b.onclick=function(){openLab(b.getAttribute('data-open-lab'),true);};});
+ if(window.bindSpot)bindSpot();
+}
+function renderLabProgress(){
+ $('#labProgressTitle').textContent=labDone.size+' of '+LABS_HUB.length+' labs completed this session';
+ $('#labProgressBar').style.width=(labDone.size/LABS_HUB.length*100)+'%';
+}
+function markLabDone(id){
+ if(labDone.has(id))return;
+ labDone.add(id);renderLabProgress();renderLabGrid();
+ toast('Lab complete — '+labDone.size+' of '+LABS_HUB.length+' done');
+ if(labDone.size===LABS_HUB.length)toast('All '+LABS_HUB.length+' labs complete. That is the Maestro standard.');
+}
+function quizHTML(id){
+ var q=QUIZ[id];if(!q)return'';
+ return '<div class="quiz"><h4 class="lab-h">Check — predict, then answer</h4>'
+  +'<p class="body"><strong>'+esc(q.q)+'</strong></p>'
+  +'<div class="quiz-opts" role="group" aria-label="Check question options">'
+  +q.opts.map(function(o,i){return '<button class="quiz-opt" data-quiz="'+i+'">'+esc(o)+'</button>';}).join('')
+  +'</div><p class="quiz-why" id="quizWhy" aria-live="polite"></p></div>';
+}
+function bindQuiz(id){
+ var q=QUIZ[id];if(!q)return;
+ document.querySelectorAll('[data-quiz]').forEach(function(b){
+  b.onclick=function(){
+   var i=+b.getAttribute('data-quiz');
+   document.querySelectorAll('[data-quiz]').forEach(function(x){x.classList.remove('right','wrong');});
+   if(i===q.answer){
+    b.classList.add('right');
+    $('#quizWhy').innerHTML='<strong>Correct.</strong> '+esc(q.why);
+    markLabDone(id);
+   }else{
+    b.classList.add('wrong');
+    $('#quizWhy').innerHTML='<strong>Not quite — here is a nudge:</strong> '
+     +esc((HELP[id]&&HELP[id].hints[1])||'Re-run the lab above and watch what actually happens.')
+     +' Then try again; wrong answers cost nothing.';
+   }
+  };});
+}
+function bindHelp(id){
+ var h=HELP[id];if(!h)return;
+ var shown=0;
+ function show(html){$('#helpOut').innerHTML='<div class="lab-note">'+html+'</div>';}
+ $('#helpPlain').onclick=function(){show('<strong>Simply put:</strong> '+esc(h.plain));};
+ $('#helpMistake').onclick=function(){show('<strong>Common mistake:</strong> '+esc(h.mistake));};
+ $('#helpHint').onclick=function(){
+  if(shown<h.hints.length){
+   shown++;
+   $('#hintCount').textContent=shown+'/3';
+   show('<strong>Hint '+shown+' of 3:</strong> '+esc(h.hints[shown-1])
+    +(shown<3?' <span style="color:var(--faint)">Still stuck? Tap Hint again for a stronger one.</span>'
+      :' <span style="color:var(--faint)">That is the full path — now do it yourself above.</span>'));
+  }else{
+   show('<strong>All hints shown.</strong> Work through hint 3 step by step above. '
+    +'If a check question is blocking you, re-run the lab and watch the exact moment the answer reveals itself.');
+  }
+ };
+}
+function openLab(id,scroll){
+ var lab=labById(id);if(!lab)return;
+ openLabId=id;
+ $('#labWorkspace').innerHTML=
+  '<div class="card lab-shell">'
+  +'<div class="lab-head"><span class="tag mono" style="background:var(--surface2);color:'+lab.color+'">'
+  +lab.type.toUpperCase()+' LAB · '+lab.level.toUpperCase()+'</span>'
+  +'<span class="tag mono" style="background:var(--surface2);color:var(--muted)">CHAPTER '+lab.chapter+' · '+lab.week.toUpperCase()+' · '+lab.mins.toUpperCase()+'</span>'
+  +(labDone.has(id)?'<span class="lab-done">✓ Completed</span>':'')
+  +'<span class="spacer"></span>'
+  +'<button class="btn" data-open-chapter="'+lab.chapter+'">Open Chapter '+lab.chapter+' lesson →</button>'
+  +'<button class="btn" id="labClose" aria-label="Close lab">✕ Close</button></div>'
+  +'<h3 class="text-2xl font-extrabold tracking-tight mt-4">'+esc(lab.title)+'</h3>'
+  +'<p class="body mt-2" style="color:var(--muted);line-height:1.65">'+esc(lab.desc)
+  +' <strong style="color:var(--text)">Done when:</strong> '+esc(lab.done)+'</p>'
+  +'<div class="lab-actions" role="group" aria-label="Help">'
+  +'<button class="btn" id="helpPlain">Explain it simply</button>'
+  +'<button class="btn" id="helpHint">Hint <span class="mono" id="hintCount">0/3</span></button>'
+  +'<button class="btn" id="helpMistake">Common mistake</button>'
+  +'<span class="text-sm" style="color:var(--faint);align-self:center">Hints never block completion — getting unstuck is the skill.</span></div>'
+  +'<div id="helpOut" aria-live="polite"></div>'
+  +'<div id="labBody"></div>'
+  +'</div>';
+ $('#labClose').onclick=function(){$('#labWorkspace').innerHTML='';openLabId=null;};
+ var body=$('#labBody');
+ if(lab.type==='Coding')renderCodingLab(lab,body);
+ else if(id==='graph-traverse')renderTraverseLab(lab,body);
+ else if(id==='graph-dijkstra')renderDijkstraLab(lab,body);
+ else if(id==='graph-bigo')renderBigOLab(lab,body);
+ else if(id==='sys-capacity')renderCapacityLab(lab,body);
+ else if(id==='sys-cache')renderCacheLab(lab,body);
+ else if(id==='sys-ratelimit')renderRateLab(lab,body);
+ else if(id==='sys-loadbalancer')renderBalancerLab(lab,body);
+ else if(id==='sys-hashing')renderHashLab(lab,body);
+ else if(id==='ios-redraw')renderRedrawLab(lab,body);
+ else if(id==='algo-sort')renderSortLab(lab,body);
+ else if(id==='data-query')renderQueryLab(lab,body);
+ else if(id==='devops-doctor')renderDoctorLab(lab,body);
+ else if(id==='ml-rag')renderRagLab(lab,body);
+ else if(id==='cyber-hash')renderHashingLab(lab,body);
+ bindQuiz(id);
+ bindHelp(id);
+ if(scroll)$('#labWorkspace').scrollIntoView({behavior:'smooth',block:'start'});
+}
+window.openLab=openLab;
+
+/* --- coding labs --- */
+function renderCodingLab(lab,body){
+ var c=CODING[lab.id];
+ body.innerHTML=
+  '<div class="lab-cols"><div>'
+  +'<h4>The task</h4><p class="body">'+c.prompt+'</p>'
+  +'<p class="body mt-3">In Xcode this is:</p><pre class="code">'+esc(c.swift)+'</pre>'
+  +'<h4 style="margin-top:1.4rem">Tests your code must pass</h4>'
+  +'<div class="test-list">'+c.tests.map(function(t,i){
+     return '<div class="test-row"><span class="st">TEST '+(i+1)+'</span><code>solve('
+      +t.args.map(function(a){return labFmt(a,true);}).join(', ')+') → '+labFmt(t.expected,true)+'</code></div>';}).join('')
+  +'</div>'
+  +'<div class="lab-note"><strong>Honest subset:</strong> this browser runner uses Swift-like syntax with types omitted '
+  +'(<code class="k">func solve(nums)</code> instead of <code class="k">func solve(_ nums: [Int]) -&gt; Int</code>). '
+  +'The logic, loops and edge cases are identical — write the typed version in Xcode as your Saturday build. '
+  +'Available: <code class="k">let/var</code>, <code class="k">if/else</code>, <code class="k">for x in array</code>, '
+  +'<code class="k">for i in 0..&lt;n</code>, <code class="k">while</code>, <code class="k">.count</code>, '
+  +'<code class="k">.append(x)</code>, <code class="k">print</code>, <code class="k">String()</code>, '
+  +'<code class="k">abs/min/max</code>. Integer division truncates, like Swift <code class="k">Int / Int</code>.</div>'
+  +'</div><div>'
+  +'<h4>Your code</h4>'
+  +'<textarea class="code-editor" id="codeEditor" spellcheck="false" aria-label="Code editor">'+esc(c.starter)+'</textarea>'
+  +'<div class="lab-actions"><button class="btn btn-primary" id="codeRun">▶ Run tests</button>'
+  +'<button class="btn" id="codeHint">Hint</button>'
+  +'<button class="btn" id="codeSolution">Reveal solution</button>'
+  +'<button class="btn" id="codeReset">Reset starter</button></div>'
+  +'<div id="codeOut" aria-live="polite"></div>'
+  +'</div></div>';
+ var editor=$('#codeEditor');
+ editor.addEventListener('keydown',function(e){
+  if(e.key==='Tab'){e.preventDefault();
+   var s=editor.selectionStart;
+   editor.setRangeText('    ',s,editor.selectionEnd,'end');}
+  if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();run();}
+ });
+ function run(){
+  var res=labRun(editor.value,c.tests),out=$('#codeOut');
+  if(res.error){
+   out.innerHTML='<div class="lab-note" style="border-color:#FF453A"><strong style="color:#FF453A">Could not run:</strong> '+esc(res.error)+'</div>';
+   return;
+  }
+  var passed=res.results.filter(function(r){return r.pass;}).length;
+  out.innerHTML='<div class="test-list">'+res.results.map(function(r,i){
+    return '<div class="test-row '+(r.pass?'pass':'fail')+'"><span class="st">'+(r.pass?'✓ PASS':'✗ FAIL')+' '+(i+1)+'</span>'
+     +'<code>solve('+r.args.map(function(a){return labFmt(a,true);}).join(', ')+')</code>'
+     +'<code>expected '+labFmt(r.expected,true)+'</code>'
+     +'<code>'+(r.error?'error: '+esc(r.error):'got '+labFmt(r.got,true))+'</code>'
+     +(r.out.length?'<code>print: '+esc(r.out.join(' · '))+'</code>':'')
+     +'</div>';}).join('')+'</div>'
+   +(passed===res.results.length
+     ?'<div class="lab-note" style="border-color:var(--cyber)"><strong>All '+passed+' tests pass.</strong> '+esc(c.complexity)
+       +' Now the Maestro step: rewrite it in Xcode with full Swift types, from memory.</div>'
+     :'<div class="lab-note"><strong>'+passed+' of '+res.results.length+' passing.</strong> '
+       +'Debugging loop: take the first failing test, trace your code on that exact input line by line on paper, '
+       +'find the first line where reality and your prediction split, change only that, re-run. '
+       +'Stuck after two loops? Tap Hint — that is what it is for.</div>');
+  if(passed===res.results.length)markLabDone(lab.id);
+ }
+ $('#codeRun').onclick=run;
+ $('#codeReset').onclick=function(){editor.value=c.starter;$('#codeOut').innerHTML='';editor.focus();};
+ var hintStep=0;
+ $('#codeHint').onclick=function(){
+  var hints=(HELP[lab.id]&&HELP[lab.id].hints)||[c.hint];
+  if(hintStep<hints.length){
+   $('#codeOut').innerHTML='<div class="lab-note"><strong>Hint '+(hintStep+1)+' of '+hints.length+':</strong> '
+    +esc(hints[hintStep])+(hintStep<hints.length-1?' Tap Hint again if you need the next level.':'')+'</div>';
+   hintStep++;
+  }else{
+   $('#codeOut').innerHTML='<div class="lab-note"><strong>All hints shown.</strong> '
+    +esc(c.hint)+' Still stuck? Reveal the solution, study it, close it, and retype it from memory — that still counts as learning.</div>';
+  }
+ };
+ $('#codeSolution').onclick=function(){
+  $('#codeOut').innerHTML='<h4 class="lab-h" style="margin-top:1.2rem">Reference solution — type it yourself, do not paste</h4>'
+   +'<pre class="code">'+esc(c.solution)+'</pre>'
+   +'<div class="lab-note">'+esc(c.complexity)+'</div>';};
+}
+/* --- graph labs --- */
+var GPOS={A:[80,70],B:[215,42],C:[215,150],D:[350,82],E:[350,198],F:[485,140],G:[570,58]};
+function graphSVG(showWeights){
+ var edges=GRAPH_EDGES.map(function(e){
+  var a=GPOS[e[0]],b=GPOS[e[1]];
+  return '<line class="gedge" data-edge="'+e[0]+'-'+e[1]+'" x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'"/>'
+   +(showWeights?'<text class="gweight" x="'+((a[0]+b[0])/2)+'" y="'+((a[1]+b[1])/2-7)+'">'+e[2]+'</text>':'');
+ }).join('');
+ var nodes=GRAPH_NODES.map(function(n){
+  return '<g class="gnode" data-node="'+n+'" role="button" tabindex="0" aria-label="Node '+n+'">'
+   +'<circle cx="'+GPOS[n][0]+'" cy="'+GPOS[n][1]+'" r="24"/><text x="'+GPOS[n][0]+'" y="'+GPOS[n][1]+'">'+n+'</text></g>';
+ }).join('');
+ return '<svg class="lab-svg" viewBox="0 0 640 250" role="img" aria-label="Graph with 7 nodes A to G and '
+  +GRAPH_EDGES.length+' edges'+(showWeights?', weighted':'')+'">'+edges+nodes+'</svg>';
+}
+function paintGraph(order,current,start,parent){
+ document.querySelectorAll('.gnode').forEach(function(g){
+  var n=g.getAttribute('data-node');
+  g.classList.toggle('visited',order.indexOf(n)>-1&&n!==current);
+  g.classList.toggle('current',n===current);
+  g.classList.toggle('start',n===start);
+ });
+ document.querySelectorAll('.gedge').forEach(function(line){
+  var parts=line.getAttribute('data-edge').split('-');
+  var tree=parent&&(parent[parts[0]]===parts[1]||parent[parts[1]]===parts[0]);
+  line.classList.toggle('tree',!!tree);
+ });
+}
+function renderTraverseLab(lab,body){
+ var mode='BFS',start='A',steps=[],idx=0,timer=null,showMatrix=false;
+ body.innerHTML=
+  '<div class="lab-cols"><div>'
+  +'<h4>Predict first</h4><p class="body">Same graph, same start. BFS uses a <strong>queue</strong> (first in, first out); '
+  +'DFS uses a <strong>stack</strong> (last in, first out). Neighbours are always considered alphabetically, and a node is marked '
+  +'seen when it enters the frontier — so each node is queued exactly once. Predict both orders from A before you step.</p>'
+  +'<pre class="code">BFS: queue = [start]; mark seen\nwhile queue not empty:\n    cur = queue.removeFirst()   // oldest first\n    visit(cur)\n    enqueue unseen neighbours\n\nDFS: stack = [start]; mark seen\nwhile stack not empty:\n    cur = stack.removeLast()    // newest first\n    visit(cur)\n    push unseen neighbours (reverse order)</pre>'
+  +'<div class="lab-actions"><button class="btn" id="adjToggle">Show adjacency matrix</button></div>'
+  +'<div id="adjOut"></div>'
+  +'</div><div>'
+  +'<h4>Run it — tap a node to change the start</h4>'+graphSVG(false)
+  +'<div class="lab-actions" role="group" aria-label="Traversal mode">'
+  +'<button class="chip" id="modeBFS" aria-pressed="true">BFS · queue</button>'
+  +'<button class="chip" id="modeDFS" aria-pressed="false">DFS · stack</button>'
+  +'<button class="btn btn-primary" id="travStep">Step →</button>'
+  +'<button class="btn" id="travPlay">▶ Play</button>'
+  +'<button class="btn" id="travReset">Reset</button></div>'
+  +'<p class="body mt-4"><strong>Visit order:</strong></p><div class="order-chips" id="travOrder"></div>'
+  +'<p class="body"><strong id="frontierLabel">Queue (front → back):</strong></p><div class="order-chips" id="travFrontier"></div>'
+  +'<p class="body" id="travMsg" aria-live="polite"></p>'
+  +'</div></div>'+quizHTML(lab.id);
+ function renderAdj(){
+  var adj=graphAdj(),out=$('#adjOut');
+  if(!showMatrix){
+   out.innerHTML='<h4 class="lab-h" style="margin-top:1.2rem">Adjacency list — O(V + E) space</h4>'
+    +'<pre class="code">'+GRAPH_NODES.map(function(n){
+       return n+': '+adj[n].map(function(e){return e.to;}).join(', ');}).join('\n')+'</pre>'
+    +'<p class="body mt-2">What real systems use: each node stores only its neighbours. A social graph with a billion users still fits, because average degree is small.</p>';
+  }else{
+   var head='<tr><th></th>'+GRAPH_NODES.map(function(n){return '<th>'+n+'</th>';}).join('')+'</tr>';
+   var rows=GRAPH_NODES.map(function(n){
+    return '<tr><th>'+n+'</th>'+GRAPH_NODES.map(function(m){
+     var linked=adj[n].some(function(e){return e.to===m;});
+     return '<td>'+(linked?'1':'0')+'</td>';}).join('')+'</tr>';}).join('');
+   out.innerHTML='<h4 class="lab-h" style="margin-top:1.2rem">Adjacency matrix — O(V²) space</h4>'
+    +'<table class="lab-table" aria-label="Adjacency matrix">'+head+rows+'</table>'
+    +'<p class="body mt-2">Instant "are A and B connected?" checks, but 1 billion users would need 10¹⁸ cells. Representation is a trade-off, like everything else.</p>';
+  }
+ }
+ function reset(){
+  stopPlay();
+  steps=mode==='BFS'?bfsSteps(start):dfsSteps(start);
+  idx=0;paint();
+ }
+ function paint(){
+  var s=steps[idx];
+  paintGraph(s.order,s.current,start,s.parent);
+  $('#travOrder').innerHTML=s.order.length
+   ?s.order.map(function(n){return '<span class="oc">'+n+'</span>';}).join('')
+   :'<span style="color:var(--faint)">Nothing visited yet — press Step.</span>';
+  $('#frontierLabel').textContent=mode==='BFS'?'Queue (front → back):':'Stack (bottom → top):';
+  $('#travFrontier').innerHTML=s.frontier.length
+   ?s.frontier.map(function(n){return '<span class="oc front">'+n+'</span>';}).join('')
+   :'<span style="color:var(--faint)">Empty</span>';
+  $('#travMsg').innerHTML=idx===0
+   ?'<strong>'+mode+' from '+start+'.</strong> '+start+' is in the '+(mode==='BFS'?'queue':'stack')+'. Step to visit it.'
+   :idx<steps.length-1
+    ?'Visited <strong>'+s.current+'</strong>. Its unseen neighbours joined the '+(mode==='BFS'?'back of the queue':'top of the stack')+'.'
+    :'<strong>Done.</strong> '+mode+' order from '+start+': <strong>'+s.order.join(' → ')+'</strong>. '
+     +'Amber edges are the tree the traversal built. Now switch mode and compare — same graph, different frontier, different order.';
+  $('#travStep').disabled=idx>=steps.length-1;
+ }
+ function stopPlay(){if(timer){clearInterval(timer);timer=null;var b=$('#travPlay');if(b)b.textContent='▶ Play';}}
+ $('#modeBFS').onclick=function(){mode='BFS';$('#modeBFS').setAttribute('aria-pressed','true');$('#modeDFS').setAttribute('aria-pressed','false');reset();};
+ $('#modeDFS').onclick=function(){mode='DFS';$('#modeDFS').setAttribute('aria-pressed','true');$('#modeBFS').setAttribute('aria-pressed','false');reset();};
+ $('#travStep').onclick=function(){if(idx<steps.length-1){idx++;paint();}};
+ $('#travReset').onclick=reset;
+ $('#travPlay').onclick=function(){
+  if(timer){stopPlay();return;}
+  if(idx>=steps.length-1)reset();
+  this.textContent='⏸ Pause';
+  timer=setInterval(function(){
+   if(!document.body.contains($('#travStep'))){stopPlay();return;}
+   if(idx<steps.length-1){idx++;paint();}
+   if(idx>=steps.length-1)stopPlay();
+  },750);
+ };
+ $('#adjToggle').onclick=function(){
+  showMatrix=!showMatrix;
+  this.textContent=showMatrix?'Show adjacency list':'Show adjacency matrix';
+  renderAdj();
+ };
+ document.querySelectorAll('.gnode').forEach(function(g){
+  function pick(){start=g.getAttribute('data-node');reset();}
+  g.addEventListener('click',pick);
+  g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
+ });
+ renderAdj();reset();
+}
+function renderDijkstraLab(lab,body){
+ var start='A',target='G',steps=[],idx=0,timer=null;
+ body.innerHTML=
+  '<div class="lab-cols"><div>'
+  +'<h4>Predict first</h4><p class="body">Edge numbers are costs (minutes, kilometres, latency — your pick). '
+  +'Dijkstra repeatedly settles the <strong>closest unsettled node</strong>: because every edge cost is positive, '
+  +'no later path can beat the distance it already has. Predict the cheapest A → G route and its cost before stepping. '
+  +'Hint: the direct-looking routes are not the cheap ones.</p>'
+  +'<pre class="code">dist[start] = 0, all others = ∞\nrepeat:\n    cur = unsettled node with smallest dist\n    settle cur permanently\n    for each edge cur → next (cost w):\n        if dist[cur] + w &lt; dist[next]:\n            dist[next] = dist[cur] + w\n            prev[next] = cur</pre>'
+  +'<div class="lab-note"><strong>Where you will use this:</strong> Maps routing, network packet paths, '
+  +'and any "cheapest sequence of steps" problem. Complexity with a binary heap: O((V + E) log V).</div>'
+  +'</div><div>'
+  +'<h4>Run it — tap a node to set the target</h4>'+graphSVG(true)
+  +'<div class="lab-actions"><button class="btn btn-primary" id="dijStep">Step →</button>'
+  +'<button class="btn" id="dijPlay">▶ Play</button><button class="btn" id="dijReset">Reset</button>'
+  +'<span class="mono text-sm" style="color:var(--muted)">Start <strong>A</strong> · Target <strong id="dijTarget">G</strong></span></div>'
+  +'<div id="dijTable"></div>'
+  +'<p class="body mt-4" id="dijMsg" aria-live="polite"></p>'
+  +'</div></div>'+quizHTML(lab.id);
+ function reset(){stopPlay();steps=dijkstraSteps(start);idx=0;paint();}
+ function paint(){
+  var s=steps[idx];
+  paintGraph(s.done,s.current,start,s.prev);
+  $('#dijTarget').textContent=target;
+  $('#dijTable').innerHTML='<table class="lab-table" aria-label="Distance table"><tr><th>Node</th>'
+   +GRAPH_NODES.map(function(n){return '<th>'+n+'</th>';}).join('')+'</tr><tr><th>dist</th>'
+   +GRAPH_NODES.map(function(n){
+     var settled=s.done.indexOf(n)>-1;
+     return '<td style="'+(settled?'color:var(--sys);font-weight:800':'')+'">'
+      +(isFinite(s.dist[n])?s.dist[n]:'∞')+'</td>';}).join('')+'</tr></table>';
+  if(idx===0){
+   $('#dijMsg').innerHTML='<strong>dist[A] = 0</strong>, everything else ∞. Step to settle A and relax its edges.';
+  }else if(idx<steps.length-1){
+   $('#dijMsg').innerHTML='Settled <strong>'+s.current+'</strong> at distance <strong>'+s.dist[s.current]
+    +'</strong> — permanently, because all edge costs are positive. Neighbours updated if this route is cheaper.';
+  }else{
+   var path=shortestPath(s.prev,target);
+   $('#dijMsg').innerHTML='<strong>Cheapest A → '+target+': '+path.join(' → ')+' = '+s.dist[target]+'.</strong> '
+    +'Every node is settled with its true shortest distance from A — one run answers all destinations, which is why routing tables are built this way.';
+  }
+  $('#dijStep').disabled=idx>=steps.length-1;
+ }
+ function stopPlay(){if(timer){clearInterval(timer);timer=null;var b=$('#dijPlay');if(b)b.textContent='▶ Play';}}
+ $('#dijStep').onclick=function(){if(idx<steps.length-1){idx++;paint();}};
+ $('#dijReset').onclick=reset;
+ $('#dijPlay').onclick=function(){
+  if(timer){stopPlay();return;}
+  if(idx>=steps.length-1)reset();
+  this.textContent='⏸ Pause';
+  timer=setInterval(function(){
+   if(!document.body.contains($('#dijStep'))){stopPlay();return;}
+   if(idx<steps.length-1){idx++;paint();}
+   if(idx>=steps.length-1)stopPlay();
+  },800);
+ };
+ document.querySelectorAll('.gnode').forEach(function(g){
+  function pick(){var n=g.getAttribute('data-node');if(n!==start){target=n;paint();}}
+  g.addEventListener('click',pick);
+  g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
+ });
+ reset();
+}
+function renderBigOLab(lab,body){
+ var series=[
+  ['O(1)','#30D158'],['O(log n)','#64D2FF'],['O(n)','#0A84FF'],
+  ['O(n log n)','#FF9F0A'],['O(n²)','#BF5AF2'],['O(2^n)','#FF453A']];
+ var on={'O(1)':true,'O(log n)':true,'O(n)':true,'O(n log n)':true,'O(n²)':true,'O(2^n)':true};
+ body.innerHTML=
+  '<div class="lab-cols"><div>'
+  +'<h4>How to read this chart</h4><p class="body">The vertical axis is <strong>logarithmic</strong> — each gridline is '
+  +'10× the operations of the one below. That is the only way O(1) and O(2^n) fit on one chart, and it still cannot '
+  +'hide the truth: exponential growth leaves the chart. Drag <strong>n</strong> and read the exact operation counts.</p>'
+  +'<div class="lab-note"><strong>Rule of thumb:</strong> n ≤ 20, exponential may survive. n ≤ 10⁵, O(n log n) is safe, '
+  +'O(n²) is 10¹⁰ — dead. n = 10⁶+, you need O(n) or O(log n) per operation. Interviewers and production incidents '
+  +'both test exactly this judgement.</div>'
+  +'<div id="bigoTable"></div>'
+  +'</div><div>'
+  +'<h4>Operations vs. input size n (log scale)</h4><div id="bigoChart"></div>'
+  +'<div class="legend">'+series.map(function(s){
+     return '<button class="chip" data-series="'+s[0]+'" aria-pressed="true"><i style="background:'+s[1]+'"></i>'+s[0]+'</button>';}).join('')
+  +'</div>'
+  +'<label class="text-sm font-semibold block mt-5">Input size n = <span class="mono" id="bigoN">20</span>'
+  +'<input type="range" id="bigoRange" min="2" max="40" step="1" value="20" aria-label="Input size n"></label>'
+  +'<p class="body" id="bigoMsg" aria-live="polite"></p>'
+  +'</div></div>'+quizHTML(lab.id);
+ function paint(){
+  var n=+$('#bigoRange').value;
+  $('#bigoN').textContent=n;
+  var W=640,H=300,L=58,R=14,T=14,B=36,maxLog=12.1;
+  function X(v){return L+(v/40)*(W-L-R);}
+  function Y(ops){return T+(1-Math.log10(Math.max(ops,1))/maxLog)*(H-T-B);}
+  var grid='';
+  for(var k=0;k<=12;k+=2){
+   var y=Y(Math.pow(10,k));
+   grid+='<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="var(--border)" stroke-width="1"/>'
+    +'<text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end" fill="var(--faint)" font-size="11" font-family="JetBrains Mono,monospace">10^'+k+'</text>';
+  }
+  var lines=series.filter(function(s){return on[s[0]];}).map(function(s){
+   var pts=[];
+   for(var v=1;v<=40;v++)pts.push(X(v).toFixed(1)+','+Y(bigOValues(v)[s[0]]).toFixed(1));
+   return '<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+s[1]+'" stroke-width="2.5"/>';
+  }).join('');
+  var vals=bigOValues(n);
+  var dots=series.filter(function(s){return on[s[0]];}).map(function(s){
+   return '<circle cx="'+X(n)+'" cy="'+Y(vals[s[0]])+'" r="4.5" fill="'+s[1]+'"/>';}).join('');
+  $('#bigoChart').innerHTML='<svg class="lab-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Big-O growth chart, logarithmic vertical axis">'
+   +grid+lines
+   +'<line x1="'+X(n)+'" y1="'+T+'" x2="'+X(n)+'" y2="'+(H-B)+'" stroke="var(--text)" stroke-width="1.5" stroke-dasharray="4 4"/>'
+   +dots
+   +'<text x="'+X(n)+'" y="'+(H-12)+'" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">n = '+n+'</text>'
+   +'<text x="'+(W-R)+'" y="'+(H-12)+'" text-anchor="end" fill="var(--faint)" font-size="11">input size →</text></svg>';
+  $('#bigoTable').innerHTML='<h4 class="lab-h" style="margin-top:1.2rem">Exact operations at n = '+n+'</h4>'
+   +'<table class="lab-table" aria-label="Operation counts"><tr><th>Complexity</th><th>Operations</th><th>At 10⁸ ops/sec</th></tr>'
+   +series.map(function(s){
+     var ops=vals[s[0]],secs=ops/1e8;
+     var time=secs<0.001?'< 1 ms':secs<1?fmtNum(secs*1000)+' ms':secs<90?fmtNum(secs)+' s'
+      :secs<86400?fmtNum(secs/60)+' min':fmtNum(secs/86400)+' days';
+     return '<tr><td style="color:'+s[1]+';font-weight:800">'+s[0]+'</td><td>'+fmtNum(ops)+'</td><td>'+time+'</td></tr>';}).join('')
+   +'</table>';
+  $('#bigoMsg').innerHTML=n>=30
+   ?'<strong>n = '+n+':</strong> O(2^n) is '+fmtNum(vals['O(2^n)'])+' operations — hours to days. The polynomial curves barely noticed. This is why Two Sum\'s hash-map upgrade (Coding 4) matters at scale.'
+   :'<strong>n = '+n+':</strong> everything still looks survivable. Drag n to 30+ and watch only the red curve explode.';
+ }
+ document.querySelectorAll('[data-series]').forEach(function(b){
+  b.onclick=function(){
+   var k=b.getAttribute('data-series');on[k]=!on[k];
+   b.setAttribute('aria-pressed',on[k]);paint();};});
+ $('#bigoRange').addEventListener('input',paint);
+ paint();
+}
+/* --- system-design labs --- */
+function statGrid(items){
+ return '<div class="stat-grid">'+items.map(function(s){
+  return '<div><span>'+s[0]+'</span><b>'+s[1]+'</b></div>';}).join('')+'</div>';
+}
+function renderCapacityLab(lab,body){
+ body.innerHTML=
+  '<div class="lab-cols"><div>'
+  +'<h4>The scenario</h4><p class="body">Step 2 of the six-step framework: <strong>estimate scale before drawing boxes</strong>. '
+  +'Set your assumptions, read the load, then decide what architecture it earns. Presets first — predict which one needs '
+  +'more than one server.</p>'
+  +'<div class="lab-actions"><button class="btn" data-preset="0">Startup · 10K users</button>'
+  +'<button class="btn" data-preset="1">Growing · 1M users</button>'
+  +'<button class="btn" data-preset="2">Huge · 100M users</button></div>'
+  +'<div class="ctl-grid">'
+  +'<div class="ctl"><label>Daily active users<input type="number" id="capDau" value="1000000" min="1"></label></div>'
+  +'<div class="ctl"><label>Actions per user / day<input type="number" id="capActions" value="20" min="1"></label></div>'
+  +'<div class="ctl"><label>Avg response size (KB)<input type="number" id="capPayload" value="10" min="0" step="any"></label></div>'
+  +'<div class="ctl"><label>Stored per action (KB)<input type="number" id="capStore" value="2" min="0" step="any"></label></div>'
+  +'<div class="ctl"><label>Peak factor (× average)<input type="number" id="capPeak" value="3" min="1" step="any"></label></div>'
+  +'<div class="ctl"><label>Retention (days)<input type="number" id="capRetention" value="365" min="1"></label></div>'
+  +'</div>'
+  +'<p class="formula">requests/day = <b>DAU × actions</b><br>'
+  +'avg rps = <b>requests/day ÷ 86,400</b> · peak rps = <b>avg × peak factor</b><br>'
+  +'bandwidth = <b>rps × response KB × 8</b> (bits) · storage/day = <b>requests × stored KB</b><br>'
+  +'Units are SI: 1 KB = 1,000 bytes, 1 GB = 1,000,000 KB.</p>'
+  +'</div><div><h4>What that load demands</h4><div id="capOut"></div>'
+  +'<p class="body mt-4" id="capMsg" aria-live="polite"></p>'
+  +'</div></div>'+quizHTML(lab.id);
+ var presets=[
+  {dau:10000,actions:20,payload:10,store:2,peak:3,retention:365},
+  {dau:1000000,actions:20,payload:10,store:2,peak:3,retention:365},
+  {dau:100000000,actions:30,payload:25,store:2,peak:4,retention:365}];
+ function val(id,fallback){var v=parseFloat($(id).value);return isFinite(v)&&v>0?v:fallback;}
+ function paint(){
+  var r=capacityCalc({dau:val('#capDau',1),actions:val('#capActions',1),
+   payloadKB:val('#capPayload',0),storeKB:val('#capStore',0),
+   peak:val('#capPeak',1),retention:val('#capRetention',1)});
+  var servers=Math.max(1,Math.ceil(r.peakRps/500));
+  $('#capOut').innerHTML=statGrid([
+   ['Requests / day',fmtNum(r.reqPerDay)],
+   ['Average rps',fmtNum(r.avgRps)],
+   ['Peak rps',fmtNum(r.peakRps)],
+   ['Peak bandwidth',fmtNum(r.peakMbps)+' Mbps'],
+   ['Storage / day',fmtNum(r.storageGBperDay)+' GB'],
+   ['Retention total',fmtNum(r.retentionTB)+' TB'],
+   ['API servers @500 rps each*',String(servers)],
+   ['Writes/sec at peak†',fmtNum(r.peakRps)]]);
+  $('#capMsg').innerHTML='<strong>Reading it:</strong> '
+   +(r.peakRps<100?'One decent server and one database handle this. Spend your complexity budget on correctness, backups and shipping — not sharding.'
+    :r.peakRps<5000?'Load balancer + a few stateless API servers, cache the hot reads, CDN for media. One primary database still works if reads are cached or replicated.'
+    :r.peakRps<100000?'Queues for slow work, read replicas, rate limits and serious observability are now mandatory. Watch write throughput — it is the usual wall.'
+    :'Sharding, multi-region and capacity planning territory. No single database or region survives this; correctness needs deliberate design.')
+   +'<br><span style="color:var(--faint)">* Stated assumption for sizing only — real per-server capacity depends on your workload; measure it. '
+   +'† Assumes every action writes; state your read/write split out loud in a real design.</span>';
+ }
+ ['#capDau','#capActions','#capPayload','#capStore','#capPeak','#capRetention'].forEach(function(s){
+  $(s).addEventListener('input',paint);});
+ document.querySelectorAll('[data-preset]').forEach(function(b){
+  b.onclick=function(){
+   var p=presets[+b.getAttribute('data-preset')];
+   $('#capDau').value=p.dau;$('#capActions').value=p.actions;$('#capPayload').value=p.payload;
+   $('#capStore').value=p.store;$('#capPeak').value=p.peak;$('#capRetention').value=p.retention;
+   paint();};});
+ paint();
+}
+function renderCacheLab(lab,body){
+ body.innerHTML=
+  '<div class="lab-cols"><div>'
+  +'<h4>Predict first</h4><p class="body">A cache hit answers in <strong>2 ms</strong>; a miss pays the lookup '
+  +'plus an <strong>80 ms</strong> database trip. At 1,000 requests/second, guess the average latency at a 90% hit ratio — '
+  +'then drag and check. The answer surprises most people.</p>'
+  +'<div class="ctl" style="margin-top:1.1rem"><label>Cache hit ratio <span class="val" id="cacheHitVal">90%</span>'
+  +'<input type="range" id="cacheHit" min="0" max="99" step="1" value="90"></label></div>'
+  +'<div class="ctl"><label>Cache latency (ms) <span class="val" id="cacheMsVal">2</span>'
+  +'<input type="range" id="cacheMs" min="1" max="20" step="1" value="2"></label></div>'
+  +'<div class="ctl"><label>Database latency (ms) <span class="val" id="dbMsVal">80</span>'
+  +'<input type="range" id="cacheDb" min="10" max="300" step="5" value="80"></label></div>'
+  +'<div class="ctl"><label>Traffic (requests/sec) <span class="val" id="cacheRpsVal">1,000</span>'
+  +'<input type="range" id="cacheRps" min="100" max="10000" step="100" value="1000"></label></div>'
+  +'<p class="formula">avg latency = <b>cache + (1 − hit ratio) × database</b><br>'
+  +'database load = <b>(1 − hit ratio) × traffic</b></p>'
+  +'</div><div><h4>What the cache buys you</h4><div id="cacheOut"></div>'
+  +'<div id="cacheBars" class="flex flex-col gap-3 mt-5"></div>'
+  +'<p class="body mt-4" id="cacheMsg" aria-live="polite"></p>'
+  +'</div></div>'+quizHTML(lab.id);
+ function paint(){
+  var hit=+$('#cacheHit').value/100,cacheMs=+$('#cacheMs').value,
+      dbMs=+$('#cacheDb').value,rps=+$('#cacheRps').value;
+  $('#cacheHitVal').textContent=$('#cacheHit').value+'%';
+  $('#cacheMsVal').textContent=cacheMs;$('#dbMsVal').textContent=dbMs;
+  $('#cacheRpsVal').textContent=rps.toLocaleString();
+  var r=cacheCalc(hit,cacheMs,dbMs,rps);
+  $('#cacheOut').innerHTML=statGrid([
+   ['Average latency',fmtNum(r.avgMs)+' ms'],
+   ['Hit / miss latency',r.hitMs+' / '+r.missMs+' ms'],
+   ['Served by cache',fmtNum(r.servedByCache)+' rps'],
+   ['Hits database',fmtNum(r.dbRps)+' rps']]);
+  var max=r.missMs;
+  $('#cacheBars').innerHTML=[['Cache hit',r.hitMs,'var(--cyber)'],['Average',r.avgMs,'var(--sys)'],['Cache miss',r.missMs,'#FF453A']]
+   .map(function(row){
+    return '<div class="bar-row"><span style="color:var(--muted)">'+row[0]+'</span>'
+     +'<span class="meter"><i style="background:'+row[2]+';width:'+(row[1]/max*100)+'%"></i></span>'
+     +'<span class="mono text-right">'+fmtNum(row[1])+' ms</span></div>';}).join('');
+  $('#cacheMsg').innerHTML='<strong>Reading it:</strong> '
+   +(hit<0.5?'Most requests still pay full database price. A cache with a low hit ratio is decoration — fix the key design or TTL before adding hardware.'
+    :hit<0.9?'Useful, but the miss fraction still dominates both latency and database load. The road from 90% to 99% is where caches earn their keep.'
+    :hit<0.99?'Strong. Average latency is now cache-shaped, and the database sees a small fraction of traffic. Guard against stampedes when a hot key expires.'
+    :'Elite hit ratio. Remaining risks are correctness ones: staleness, invalidation, and the thundering herd on expiry — not speed.');
+ }
+ ['#cacheHit','#cacheMs','#cacheDb','#cacheRps'].forEach(function(s){
+  $(s).addEventListener('input',paint);});
+ paint();
+}
+function renderRateLab(lab,body){
+ var tb=tokenBucket(10,2);
+ body.innerHTML=
+  '<div class="lab-cols"><div>'
+  +'<h4>How a token bucket thinks</h4><p class="body">Tokens drip in at a fixed rate up to a cap. '
+  +'Each request spends one token; an empty bucket means <strong>HTTP 429 — Too Many Requests</strong>. '
+  +'Bucket size = burst allowance. Refill rate = sustained limit. Two knobs, two different promises.</p>'
+  +'<div class="ctl" style="margin-top:1.1rem"><label>Bucket capacity (burst) <span class="val" id="tbCapVal">10</span>'
+  +'<input type="range" id="tbCap" min="1" max="30" step="1" value="10"></label></div>'
+  +'<div class="ctl"><label>Refill rate (tokens/sec) <span class="val" id="tbRefillVal">2</span>'
+  +'<input type="range" id="tbRefill" min="1" max="20" step="1" value="2"></label></div>'
+  +'<p class="body mt-3">Try it: fire a burst of 15 at the default bucket, then advance time and fire again. '
+  +'Changing either knob resets the bucket.</p>'
+  +'</div><div><h4>Operate the limiter</h4>'
+  +'<div class="meter" style="height:18px"><i id="tbBar" style="background:var(--cyber)"></i></div>'
+  +'<div id="tbStats"></div>'
+  +'<div class="lab-actions"><button class="btn btn-primary" id="tbSend1">Send 1 request</button>'
+  +'<button class="btn" id="tbBurst">Burst of 15</button>'
+  +'<button class="btn" id="tbWait1">Advance 1s</button>'
+  +'<button class="btn" id="tbWait5">Advance 5s</button>'
+  +'<button class="btn" id="tbReset">Reset</button></div>'
+  +'<p class="body mt-4" id="tbMsg" aria-live="polite"></p>'
+  +'</div></div>'+quizHTML(lab.id);
+ function paint(msg){
+  $('#tbCapVal').textContent=tb.cap;$('#tbRefillVal').textContent=tb.refill;
+  $('#tbBar').style.width=(tb.tokens/tb.cap*100)+'%';
+  $('#tbBar').style.background=tb.tokens<1?'#FF453A':(tb.tokens<tb.cap*0.35?'var(--sys)':'var(--cyber)');
+  $('#tbStats').innerHTML=statGrid([
+   ['Tokens available',fmtNum(tb.tokens)+' / '+tb.cap],
+   ['Sustained limit',tb.refill+' req/sec'],
+   ['Allowed total',String(tb.allowed)],
+   ['Rejected (429)',String(tb.rejected)]]);
+  if(msg)$('#tbMsg').innerHTML=msg;
+ }
+ function send(n){
+  var r=tbRequest(tb,n);
+  paint('<strong>Sent '+n+':</strong> '+r.allowed+' allowed, '+r.rejected+' rejected with 429. '
+   +(r.rejected?'The bucket is the contract — clients should back off and retry, ideally honouring a Retry-After header.'
+    :'All within budget. Burst headroom is what the bucket size buys.'));
+ }
+ function reset(){tb=tokenBucket(+$('#tbCap').value,+$('#tbRefill').value);
+  paint('Bucket full: <strong>'+tb.cap+' tokens</strong>, refilling at '+tb.refill+'/sec. Fire a burst.');}
+ $('#tbSend1').onclick=function(){send(1);};
+ $('#tbBurst').onclick=function(){send(15);};
+ $('#tbWait1').onclick=function(){tbAdvance(tb,1);paint('Advanced 1s — <strong>'+tb.refill+' tokens</strong> refilled (capped at '+tb.cap+').');};
+ $('#tbWait5').onclick=function(){tbAdvance(tb,5);paint('Advanced 5s — refilled toward the cap. Idle time never banks more than the bucket size.');};
+ $('#tbReset').onclick=reset;
+ ['#tbCap','#tbRefill'].forEach(function(s){$(s).addEventListener('input',reset);});
+ reset();
+}
+function renderBalancerLab(lab,body){
+ var strategy='rr',rrIndex=0,failed=0,seq=0;
+ var durations=[1,1,2,1,3,1,2,1,5,1,2,1,1,3,1,2];
+ var servers=['Server A','Server B','Server C'].map(function(name){
+  return{name:name,active:true,jobs:[],total:0};});
+ body.innerHTML=
+  '<div class="lab-cols"><div>'
+  +'<h4>Predict first</h4><p class="body">Three identical servers, requests of <strong>varying duration</strong> '
+  +'(most finish in 1 tick, a few take 3–5). Send 10 requests under round-robin, tick time forward, and look at who is '
+  +'actually busy. Then reset, switch to least-connections, and compare. Finally: kill a server mid-traffic.</p>'
+  +'<div class="lab-actions" role="group" aria-label="Balancing strategy">'
+  +'<button class="chip" id="lbRR" aria-pressed="true">Round-robin</button>'
+  +'<button class="chip" id="lbLC" aria-pressed="false">Least-connections</button></div>'
+  +'<div class="lab-actions"><button class="btn btn-primary" id="lbSend1">Send 1 request</button>'
+  +'<button class="btn" id="lbSend10">Send 10 requests</button>'
+  +'<button class="btn" id="lbTick">Tick time +1</button>'
+  +'<button class="btn" id="lbReset">Reset</button></div>'
+  +'<p class="body mt-4" id="lbMsg" aria-live="polite"></p>'
+  +'</div><div><h4>The fleet</h4><div class="server-grid" id="lbServers"></div>'
+  +'<div id="lbStats"></div>'
+  +'</div></div>'+quizHTML(lab.id);
+ function pick(){
+  var active=servers.filter(function(s){return s.active;});
+  if(!active.length)return null;
+  if(strategy==='lc'){
+   return active.slice().sort(function(a,b){return a.jobs.length-b.jobs.length;})[0];
+  }
+  for(var i=0;i<servers.length;i++){
+   var s=servers[(rrIndex+i)%servers.length];
+   if(s.active){rrIndex=(rrIndex+i+1)%servers.length;return s;}
+  }
+  return null;
+ }
+ function send(n){
+  var routed=0,lost=0;
+  for(var i=0;i<n;i++){
+   var s=pick();
+   if(!s){lost++;failed++;continue;}
+   s.jobs.push(durations[seq%durations.length]);seq++;s.total++;routed++;
+  }
+  paint('<strong>Sent '+n+':</strong> '+routed+' routed'+(lost?', <strong style="color:#FF453A">'+lost+' failed (503 — no healthy server)</strong>':'')
+   +'. Tick time to let jobs finish.');
+ }
+ function paint(msg){
+  $('#lbServers').innerHTML=servers.map(function(s,i){
+   return '<div class="server'+(s.active?'':' down')+'"><strong>'+s.name+'</strong> '
+    +'<span class="tag mono" style="background:var(--surface);color:'+(s.active?'var(--cyber)':'#FF453A')+'">'
+    +(s.active?'HEALTHY':'DOWN')+'</span>'
+    +'<div class="load"><i style="width:'+Math.min(100,s.jobs.length*14)+'%"></i></div>'
+    +'<p class="text-sm mt-2" style="color:var(--muted)">'+s.jobs.length+' in flight · '+s.total+' handled total</p>'
+    +'<button class="btn mt-3" data-kill="'+i+'">'+(s.active?'Kill server':'Revive server')+'</button></div>';}).join('');
+  document.querySelectorAll('[data-kill]').forEach(function(b){
+   b.onclick=function(){
+    var s=servers[+b.getAttribute('data-kill')];
+    s.active=!s.active;
+    if(!s.active){var dropped=s.jobs.length;s.jobs=[];failed+=dropped;
+     paint('<strong>'+s.name+' killed.</strong> '+dropped+' in-flight request(s) dropped — that is why clients retry and operations must be idempotent. New traffic reroutes to healthy servers automatically.');
+    }else paint('<strong>'+s.name+' revived</strong> and back in rotation. Watch least-connections feed it extra work until it catches up.');
+   };});
+  $('#lbStats').innerHTML=statGrid([
+   ['Strategy',strategy==='rr'?'Round-robin':'Least-conn.'],
+   ['Handled total',String(servers.reduce(function(a,s){return a+s.total;},0))],
+   ['In flight now',String(servers.reduce(function(a,s){return a+s.jobs.length;},0))],
+   ['Failed / dropped',String(failed)]]);
+  if(msg)$('#lbMsg').innerHTML=msg;
+ }
+ $('#lbRR').onclick=function(){strategy='rr';$('#lbRR').setAttribute('aria-pressed','true');$('#lbLC').setAttribute('aria-pressed','false');paint('Round-robin: next healthy server in turn, blind to how busy it is.');};
+ $('#lbLC').onclick=function(){strategy='lc';$('#lbLC').setAttribute('aria-pressed','true');$('#lbRR').setAttribute('aria-pressed','false');paint('Least-connections: route to whoever has fewest jobs in flight right now.');};
+ $('#lbSend1').onclick=function(){send(1);};
+ $('#lbSend10').onclick=function(){send(10);};
+ $('#lbTick').onclick=function(){
+  var done=0;
+  servers.forEach(function(s){
+   s.jobs=s.jobs.map(function(j){return j-1;}).filter(function(j){
+    if(j<=0){done++;return false;}return true;});});
+  paint('<strong>Tick.</strong> '+done+' job(s) finished. '
+   +(servers.some(function(s){return s.active&&s.jobs.length>2;})
+     ?'Notice the uneven in-flight counts — that is request-duration variance, the thing round-robin cannot see.'
+     :'Load is draining evenly.'));
+ };
+ $('#lbReset').onclick=function(){
+  rrIndex=0;failed=0;seq=0;
+  servers.forEach(function(s){s.active=true;s.jobs=[];s.total=0;});
+  paint('Fleet reset: three healthy servers, no traffic. Send 10 and compare strategies.');
+ };
+ paint('Three healthy servers. Send 10 requests, tick, then kill one server and send 10 more.');
+}
+function renderHashLab(lab,body){
+ var active=['Node A','Node B','Node C','Node D'];
+ var baseline=hashAssign(active);
+ body.innerHTML=
+  '<div class="lab-cols"><div>'
+  +'<h4>The problem</h4><p class="body">Shard data across nodes by hashing each key to a position on a ring; '
+  +'the key belongs to the <strong>next node clockwise</strong>. When you add a node, only keys in the arc it claims '
+  +'should move. Predict how many of the 12 keys move when Node E joins — then do it.</p>'
+  +'<div class="lab-actions"><button class="btn btn-primary" id="hashAddE">Add Node E</button>'
+  +'<button class="btn" id="hashKillB">Remove Node B</button>'
+  +'<button class="btn" id="hashReset">Reset ring</button></div>'
+  +'<div id="hashStats"></div>'
+  +'<p class="body mt-4" id="hashMsg" aria-live="polite"></p>'
+  +'</div><div><h4>The ring — keys are small dots, nodes are labelled</h4><div id="hashRing"></div>'
+  +'<div id="hashTable"></div>'
+  +'</div></div>'+quizHTML(lab.id);
+ function point(pos,r){
+  var rad=(pos-90)*Math.PI/180;
+  return[320+r*Math.cos(rad),175+r*Math.sin(rad)];
+ }
+ function paint(msg){
+  var assign=hashAssign(active);
+  var moved=hashMoved(baseline,assign);
+  var colors={'Node A':'#0A84FF','Node B':'#30D158','Node C':'#FF9F0A','Node D':'#BF5AF2','Node E':'#64D2FF'};
+  var svg='<svg class="lab-svg" viewBox="0 0 640 350" role="img" aria-label="Consistent hashing ring with '
+   +active.length+' nodes and 12 keys">'
+   +'<circle cx="320" cy="175" r="132" fill="none" stroke="var(--border)" stroke-width="2"/>'
+   +HASH_KEYS.map(function(k){
+     var p=point(k.pos,132);
+     var isMoved=moved.indexOf(k.id)>-1;
+     return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(isMoved?7:5)+'" fill="'+colors[assign[k.id]]+'"'
+      +(isMoved?' stroke="var(--text)" stroke-width="2"':'')+'><title>'+k.id+' → '+assign[k.id]+'</title></circle>';}).join('')
+   +HASH_NODES.filter(function(n){return active.indexOf(n.id)>-1;}).map(function(n){
+     var p=point(n.pos,132),lp=point(n.pos,168);
+     return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="17" fill="'+colors[n.id]+'"/>'
+      +'<text x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle" dominant-baseline="central" fill="#fff" font-weight="900" font-size="14">'+n.id.slice(-1)+'</text>'
+      +'<text x="'+lp[0]+'" y="'+lp[1]+'" text-anchor="middle" fill="var(--muted)" font-size="12" font-weight="700">'+n.id+'</text>';}).join('')
+   +'</svg>';
+  $('#hashRing').innerHTML=svg;
+  var counts={};active.forEach(function(id){counts[id]=0;});
+  HASH_KEYS.forEach(function(k){counts[assign[k.id]]++;});
+  $('#hashTable').innerHTML='<table class="lab-table" aria-label="Keys per node"><tr>'
+   +active.map(function(id){return '<th style="color:'+colors[id]+'">'+id+'</th>';}).join('')+'</tr><tr>'
+   +active.map(function(id){return '<td>'+counts[id]+' keys</td>';}).join('')+'</tr></table>';
+  var moduloMoved=HASH_KEYS.filter(function(k){return k.pos%4!==k.pos%5;}).length;
+  $('#hashStats').innerHTML=statGrid([
+   ['Nodes on ring',String(active.length)],
+   ['Keys moved vs. start',moved.length+' of 12'],
+   ['Modulo 4→5 would move',moduloMoved+' of 12'],
+   ['Expected move ≈','1/'+active.length+' of keys']]);
+  $('#hashAddE').disabled=active.indexOf('Node E')>-1;
+  $('#hashKillB').disabled=active.indexOf('Node B')<0;
+  if(msg)$('#hashMsg').innerHTML=msg;
+  return moved;
+ }
+ $('#hashAddE').onclick=function(){
+  active.push('Node E');
+  var moved=paint();
+  var moduloMoved=HASH_KEYS.filter(function(k){return k.pos%4!==k.pos%5;}).length;
+  $('#hashMsg').innerHTML='<strong>Node E joined.</strong> Only <strong>'+moved.length+' of 12 keys</strong> moved ('
+   +(moved.join(', ')||'none')+' — outlined on the ring). Modulo hashing, hash % 4 → hash % 5, would have moved '
+   +'<strong>'+moduloMoved+' of 12</strong>. That difference is a routine scale-out versus a full data migration.';
+ };
+ $('#hashKillB').onclick=function(){
+  active=active.filter(function(id){return id!=='Node B';});
+  var moved=paint();
+  $('#hashMsg').innerHTML='<strong>Node B removed.</strong> Its keys slid clockwise to the next node — '
+   +moved.length+' of 12 keys changed owner versus the starting ring, and every other key stayed put. '
+   +'Failure is a local event, not a reshuffle.';
+ };
+ $('#hashReset').onclick=function(){
+  active=['Node A','Node B','Node C','Node D'];
+  paint('Ring reset to four nodes, 12 keys. Add Node E and count what moves.');
+ };
+ paint('Four nodes, 12 keys, each owned by the next node clockwise. Predict, then add Node E.');
+}
+
+/* --- iOS / algorithms / data / DevOps / Core ML / cybersecurity labs --- */
+function renderRedrawLab(lab,body){
+ var state={count:0,username:'Khan',theme:'Dark'};
+ var views=[
+  {name:'HeaderView',reads:['username','theme'],redraws:0},
+  {name:'CounterView',reads:['count','theme'],redraws:0},
+  {name:'FooterView',reads:['theme'],redraws:0}];
+ body.innerHTML=
+  '<div class="lab-cols"><div>'
+  +'<h4>Predict first</h4><p class="body">With <code class="k">@Observable</code>, SwiftUI tracks which properties '
+  +'each view body <strong>actually reads</strong>. Mutate a value and only its readers redraw. '
+  +'Predict each button before you tap it.</p>'
+  +'<pre class="code">@Observable class AppState {\n    var count = 0\n    var username = "Khan"\n    var theme = "Dark"\n}\n// Header reads username + theme\n// Counter reads count + theme\n// Footer reads theme only</pre>'
+  +'<div class="lab-actions"><button class="btn btn-primary" data-mutate="count">count += 1</button>'
+  +'<button class="btn" data-mutate="username">Change username</button>'
+  +'<button class="btn" data-mutate="theme">Toggle theme</button></div>'
+  +'<p class="body mt-4" id="redrawMsg" aria-live="polite"></p>'
+  +'</div><div><h4>The view tree</h4><div id="redrawViews" class="flex flex-col gap-3"></div>'
+  +'<p class="body mt-4">State now: <code class="k" id="redrawState"></code></p>'
+  +'</div></div>'+quizHTML(lab.id);
+ function paint(changed){
+  $('#redrawViews').innerHTML=views.map(function(v){
+   var hit=changed&&v.reads.indexOf(changed)>-1;
+   return '<div class="server" style="'+(hit?'border-color:var(--ios);box-shadow:0 0 0 2px var(--ios) inset':'')+'">'
+    +'<strong>'+v.name+'</strong> '+(hit?'<span class="tag mono" style="background:var(--ios);color:#fff">REDREW</span>'
+      :'<span class="tag mono" style="background:var(--surface);color:var(--faint)">untouched</span>')
+    +'<p class="text-sm mt-2" style="color:var(--muted)">Reads: '+v.reads.join(', ')
+    +' · total redraws: '+v.redraws+'</p></div>';}).join('');
+  $('#redrawState').textContent='count='+state.count+' · username="'+state.username+'" · theme="'+state.theme+'"';
+ }
+ document.querySelectorAll('[data-mutate]').forEach(function(b){
+  b.onclick=function(){
+   var key=b.getAttribute('data-mutate');
+   if(key==='count')state.count++;
+   if(key==='username')state.username=state.username==='Khan'?'Maestro':'Khan';
+   if(key==='theme')state.theme=state.theme==='Dark'?'Light':'Dark';
+   var hit=[];
+   views.forEach(function(v){if(v.reads.indexOf(key)>-1){v.redraws++;hit.push(v.name);}});
+   paint(key);
+   $('#redrawMsg').innerHTML='<strong>'+key+' changed.</strong> Redrew: <strong>'+hit.join(', ')+'</strong>. '
+    +(hit.length===views.length?'Theme is read everywhere, so everything redraws — shared state has a blast radius.'
+      :'Views that never read '+key+' were not invalidated at all. That precision is free performance.');
+  };});
+ paint(null);
+ $('#redrawMsg').textContent='Tap a mutation. Predict the redraw set first — that prediction skill is SwiftUI performance work.';
+}
+function sortCounts(input){
+ function bubble(a){
+  a=a.slice();var cmp=0,swaps=0;
+  for(var i=0;i<a.length;i++)for(var j=0;j<a.length-1-i;j++){
+   cmp++;if(a[j]>a[j+1]){var t=a[j];a[j]=a[j+1];a[j+1]=t;swaps++;}}
+  return{sorted:a,cmp:cmp,swaps:swaps};
+ }
+ function insertion(a){
+  a=a.slice();var cmp=0,shifts=0;
+  for(var i=1;i<a.length;i++){
+   var key=a[i],j=i-1;
+   while(j>=0){cmp++;if(a[j]<=key)break;a[j+1]=a[j];shifts++;j--;}
+   a[j+1]=key;
+  }
+  return{sorted:a,cmp:cmp,swaps:shifts};
+ }
+ return{bubble:bubble(input),insertion:insertion(input)};
+}
+function renderSortLab(lab,body){
+ var sets={
+  shuffled:[42,7,19,73,3,58,26,91,14,65,31,88],
+  nearly:[3,7,14,19,26,31,42,58,65,73,91,88],
+  reversed:[91,88,73,65,58,42,31,26,19,14,7,3]};
+ var current='shuffled';
+ body.innerHTML=
+  '<div class="lab-cols"><div>'
+  +'<h4>Predict first</h4><p class="body">Same 12 numbers, two algorithms, honest counters. '
+  +'Bubble sort here has <strong>no early-exit check</strong>; insertion sort shifts each element left past bigger neighbours. '
+  +'Predict the winner on shuffled data — then on nearly-sorted data.</p>'
+  +'<div class="lab-actions" role="group" aria-label="Dataset">'
+  +'<button class="chip" data-set="shuffled" aria-pressed="true">Shuffled</button>'
+  +'<button class="chip" data-set="nearly" aria-pressed="false">Nearly sorted</button>'
+  +'<button class="chip" data-set="reversed" aria-pressed="false">Reversed</button></div>'
+  +'<div class="lab-actions"><button class="btn btn-primary" id="sortRun">Run both sorts</button></div>'
+  +'<div id="sortOut"></div>'
+  +'</div><div><h4>The data</h4><div id="sortBars"></div>'
+  +'<p class="body mt-4" id="sortMsg" aria-live="polite"></p>'
+  +'</div></div>'+quizHTML(lab.id);
+ function bars(data,label){
+  var max=Math.max.apply(null,data);
+  return '<p class="mono text-xs font-bold" style="color:var(--faint)">'+label+'</p>'
+   +'<div style="display:flex;align-items:flex-end;gap:4px;height:150px;margin-top:.5rem">'
+   +data.map(function(v){
+     return '<div title="'+v+'" style="flex:1;background:var(--ml);border-radius:4px 4px 0 0;height:'
+      +Math.max(4,v/max*100)+'%"></div>';}).join('')+'</div>'
+   +'<p class="mono text-xs mt-2" style="color:var(--muted)">'+data.join(' · ')+'</p>';
+ }
+ function paint(sorted){
+  $('#sortBars').innerHTML=bars(sets[current],'INPUT — '+current.toUpperCase())
+   +(sorted?'<div style="margin-top:1.2rem">'+bars(sorted,'SORTED OUTPUT')+'</div>':'');
+ }
+ document.querySelectorAll('[data-set]').forEach(function(b){
+  b.onclick=function(){
+   current=b.getAttribute('data-set');
+   document.querySelectorAll('[data-set]').forEach(function(x){
+    x.setAttribute('aria-pressed',x===b?'true':'false');});
+   $('#sortOut').innerHTML='';paint(null);
+   $('#sortMsg').textContent='Dataset: '+current+'. Predict, then run both.';
+  };});
+ $('#sortRun').onclick=function(){
+  var r=sortCounts(sets[current]);
+  paint(r.bubble.sorted);
+  $('#sortOut').innerHTML='<table class="lab-table" aria-label="Sort comparison">'
+   +'<tr><th>Algorithm</th><th>Comparisons</th><th>Swaps / shifts</th></tr>'
+   +'<tr><td>Bubble</td><td>'+r.bubble.cmp+'</td><td>'+r.bubble.swaps+'</td></tr>'
+   +'<tr><td>Insertion</td><td>'+r.insertion.cmp+'</td><td>'+r.insertion.swaps+'</td></tr></table>';
+  $('#sortMsg').innerHTML=current==='nearly'
+   ?'<strong>Insertion adapts:</strong> '+r.insertion.cmp+' comparisons vs. bubble\'s '+r.bubble.cmp
+    +'. Nearly-sorted input is insertion sort\'s home turf — real libraries (Timsort) exploit exactly this.'
+   :current==='reversed'
+    ?'<strong>Worst case for both:</strong> every pair is inverted, so both pay full price. Input shape is part of algorithm analysis.'
+    :'<strong>Shuffled:</strong> bubble always pays n(n−1)/2 = '+r.bubble.cmp+' comparisons; insertion pays only for actual disorder. Same Big-O class, different real work.';
+ };
+ paint(null);
+ $('#sortMsg').textContent='Predict the counts, then run both sorts.';
+}
+function renderQueryLab(lab,body){
+ var rows=[
+  {name:'Amina',city:'Jacksonville',plan:'Pro',orders:14},{name:'Bilal',city:'Orlando',plan:'Free',orders:3},
+  {name:'Chen',city:'Jacksonville',plan:'Pro',orders:22},{name:'Dana',city:'Miami',plan:'Free',orders:1},
+  {name:'Elias',city:'Orlando',plan:'Pro',orders:9},{name:'Fatima',city:'Jacksonville',plan:'Free',orders:6},
+  {name:'George',city:'Miami',plan:'Pro',orders:18},{name:'Hana',city:'Orlando',plan:'Free',orders:2},
+  {name:'Ibrahim',city:'Jacksonville',plan:'Pro',orders:11},{name:'Jia',city:'Miami',plan:'Pro',orders:7}];
+ body.innerHTML=
+  '<div class="lab-cols"><div>'
+  +'<h4>Build the query</h4><p class="body">Goal: return <strong>exactly 3 rows</strong> — the top Jacksonville Pro '
+  +'customers by orders. Set the controls and watch the SQL and the table agree.</p>'
+  +'<div class="ctl-grid">'
+  +'<div class="ctl"><label>City (WHERE)<select id="qCity" class="mt-1"><option>All</option><option>Jacksonville</option><option>Orlando</option><option>Miami</option></select></label></div>'
+  +'<div class="ctl"><label>Plan (WHERE)<select id="qPlan" class="mt-1"><option>All</option><option>Pro</option><option>Free</option></select></label></div>'
+  +'<div class="ctl"><label>Minimum orders (WHERE)<input type="number" id="qMin" value="0" min="0"></label></div>'
+  +'<div class="ctl"><label>Sort (ORDER BY)<select id="qSort" class="mt-1"><option value="orders-desc">Orders, high → low</option><option value="orders-asc">Orders, low → high</option><option value="name">Name A → Z</option></select></label></div>'
+  +'<div class="ctl"><label>Limit (LIMIT)<select id="qLimit" class="mt-1"><option value="10">No limit (10)</option><option value="3">3</option><option value="5">5</option></select></label></div>'
+  +'</div><pre class="code" id="qSql"></pre>'
+  +'</div><div><h4>Result</h4><div id="qOut"></div>'
+  +'<p class="body mt-4" id="qMsg" aria-live="polite"></p>'
+  +'</div></div>'+quizHTML(lab.id);
+ function paint(){
+  var city=$('#qCity').value,plan=$('#qPlan').value,
+      min=+$('#qMin').value||0,sort=$('#qSort').value,limit=+$('#qLimit').value;
+  var where=[];
+  if(city!=='All')where.push("city = '"+city+"'");
+  if(plan!=='All')where.push("plan = '"+plan+"'");
+  if(min>0)where.push('orders >= '+min);
+  var orderSql=sort==='orders-desc'?'orders DESC':sort==='orders-asc'?'orders ASC':'name ASC';
+  $('#qSql').textContent='SELECT name, city, plan, orders\nFROM users'
+   +(where.length?'\nWHERE '+where.join('\n  AND '):'')
+   +'\nORDER BY '+orderSql
+   +(limit<10?'\nLIMIT '+limit:'')+';';
+  var out=rows.filter(function(r){
+   return (city==='All'||r.city===city)&&(plan==='All'||r.plan===plan)&&r.orders>=min;});
+  out.sort(function(a,b){
+   return sort==='orders-desc'?b.orders-a.orders:sort==='orders-asc'?a.orders-b.orders
+    :(a.name<b.name?-1:1);});
+  out=out.slice(0,limit);
+  $('#qOut').innerHTML='<table class="lab-table" aria-label="Query result">'
+   +'<tr><th>Name</th><th>City</th><th>Plan</th><th>Orders</th></tr>'
+   +(out.map(function(r){
+      return '<tr><td style="font-family:inherit;text-align:left">'+r.name+'</td><td>'+r.city+'</td><td>'+r.plan+'</td><td>'+r.orders+'</td></tr>';}).join('')
+     ||'<tr><td colspan="4">No rows match — loosen a filter.</td></tr>')
+   +'</table>';
+  var goal=city==='Jacksonville'&&plan==='Pro'&&sort==='orders-desc'&&limit===3&&out.length===3;
+  $('#qMsg').innerHTML=goal
+   ?'<strong>Goal hit:</strong> top 3 Jacksonville Pro customers — Chen (22), Amina (14), Ibrahim (11). Filter, sort, limit: that order is the whole game.'
+   :'<strong>'+out.length+' row(s).</strong> Logical order is always WHERE → ORDER BY → LIMIT, whatever order you write the clauses in.';
+ }
+ ['#qCity','#qPlan','#qMin','#qSort','#qLimit'].forEach(function(s){
+  $(s).addEventListener('input',paint);$(s).addEventListener('change',paint);});
+ paint();
+}
+function renderDoctorLab(lab,body){
+ var cases=[
+  {title:'Incident 1 — the red secret scan',
+   log:'$ git push origin main\n✗ secret-scan: AWS key found in Config.swift:12\n✗ pipeline blocked before build',
+   q:'The key is real and was committed yesterday. What do you do?',
+   opts:['Delete the line, commit again, move on',
+    'Rotate/revoke the key now, move it to CI secret storage, purge it from history',
+    'Make the repository private',
+    'Disable the secret scanner'],
+   answer:1,
+   why:'Deletion does not un-leak: the key lives in git history and every clone. Rotate first, store the replacement as a CI secret, purge history, keep the scanner on.'},
+  {title:'Incident 2 — the failing test',
+   log:'✗ testCheckoutTotals: expected 42.00, got 40.00\n  (tax rounding changed in this PR)\n✗ 1 test failed, build halted',
+   q:'The PR changed tax rounding. What is the correct move?',
+   opts:['Delete the test — it is outdated',
+    'Change the expected value to 40.00 without checking',
+    'Verify the new rounding against the spec, then update code or test with the reason in the PR',
+    'Skip tests for this release'],
+   answer:2,
+   why:'A failing test is a question, not an obstacle: is the code wrong or the expectation stale? Check the spec, fix whichever is wrong, and document why. Deleting tests to go green destroys the safety net.'},
+  {title:'Incident 3 — signing expired',
+   log:'✗ fastlane match: distribution certificate expired\n✗ archive failed: no valid signing identity',
+   q:'Release day, certificate expired. Correct fix?',
+   opts:['Ship unsigned — TestFlight will sort it out',
+    'Renew the certificate through the team account, update fastlane match storage, re-run the pipeline',
+    'Commit a teammate\'s private key to the repo',
+    'Turn off code signing in the project'],
+   answer:1,
+   why:'Signing is identity: renew through the Apple Developer account and let fastlane match distribute the new certificate from encrypted storage. Private keys never enter git, and unsigned builds do not ship.'}];
+ var idx=0,score=0,answered=false;
+ body.innerHTML='<div id="doctorOut"></div>'+quizHTML(lab.id);
+ function paint(){
+  var c=cases[idx];
+  $('#doctorOut').innerHTML=
+   '<div class="lab-cols"><div><h4>'+esc(c.title)+' · '+(idx+1)+' of '+cases.length+'</h4>'
+   +'<pre class="code">'+esc(c.log)+'</pre>'
+   +'<p class="body mt-4"><strong>'+esc(c.q)+'</strong></p></div>'
+   +'<div><h4>Choose the real fix</h4><div class="quiz-opts" style="grid-template-columns:1fr">'
+   +c.opts.map(function(o,i){return '<button class="quiz-opt" data-doc="'+i+'">'+esc(o)+'</button>';}).join('')
+   +'</div><p class="quiz-why" id="docWhy" aria-live="polite"></p>'
+   +'<div class="lab-actions"><button class="btn btn-primary" id="docNext" disabled>'
+   +(idx<cases.length-1?'Next incident →':'Finish')+'</button></div></div></div>';
+  answered=false;
+  document.querySelectorAll('[data-doc]').forEach(function(b){
+   b.onclick=function(){
+    if(answered)return;answered=true;
+    var i=+b.getAttribute('data-doc');
+    document.querySelectorAll('[data-doc]').forEach(function(x,xi){
+     if(xi===c.answer)x.classList.add('right');});
+    if(i===c.answer){score++;
+     $('#docWhy').innerHTML='<strong>Correct.</strong> '+esc(c.why);
+    }else{b.classList.add('wrong');
+     $('#docWhy').innerHTML='<strong>That would make it worse.</strong> '+esc(c.why);}
+    $('#docNext').disabled=false;
+   };});
+  $('#docNext').onclick=function(){
+   if(idx<cases.length-1){idx++;paint();}
+   else{
+    $('#doctorOut').innerHTML='<div class="lab-note" style="border-color:var(--devops)">'
+     +'<strong>Shift over: '+score+' of '+cases.length+' incidents fixed properly.</strong> '
+     +'The pattern across all three: never bypass the gate — fix the cause, keep the guardrail, document why. '
+     +'Now answer the check question below.</div>'
+     +'<div class="lab-actions"><button class="btn" id="docRestart">Run the shift again</button></div>';
+    $('#docRestart').onclick=function(){idx=0;score=0;paint();};
+   }
+  };
+ }
+ paint();
+}
+function renderRagLab(lab,body){
+ var docs=[
+  {title:'SwiftUI state notes',text:'SwiftUI views are a function of state. When observable state changes, only views that read the changed property redraw. Keep a single source of truth, pass bindings down, and let the framework diff the view tree every frame.'},
+  {title:'Core ML model notes',text:'Quantization shrinks model weights from sixteen bit floats to four bit integers, cutting memory roughly four times. A three billion parameter model drops from about six gigabytes to about one and a half, fitting inside iPhone RAM with headroom for the app.'},
+  {title:'API protection notes',text:'Rate limiting caps requests per client so one abusive caller cannot exhaust the service. A token bucket allows short bursts while enforcing a sustained rate, returning HTTP 429 when the bucket is empty. Cache hot responses to cut database load.'}];
+ var stop={the:1,a:1,an:1,of:1,to:1,in:1,is:1,how:1,does:1,do:1,what:1,when:1,and:1,or:1,for:1,with:1,on:1,it:1};
+ function terms(s){
+  return s.toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/)
+   .filter(function(w){return w&&!stop[w];});
+ }
+ body.innerHTML=
+  '<div class="lab-cols"><div>'
+  +'<h4>The corpus — 3 documents</h4>'
+  +docs.map(function(d){return '<div class="lab-note"><strong>'+esc(d.title)+':</strong> '+esc(d.text)+'</div>';}).join('')
+  +'<div class="ctl" style="margin-top:1.1rem"><label>Chunk size (words) <span class="val" id="ragSizeVal">24</span>'
+  +'<input type="range" id="ragSize" min="10" max="60" step="2" value="24"></label></div>'
+  +'<p class="formula">score = <b>matched query terms ÷ √(chunk words)</b><br>'
+  +'Honest label: this is keyword retrieval. Production RAG swaps in embedding vectors and cosine similarity — '
+  +'the chunking and ranking lessons are the same.</p>'
+  +'</div><div><h4>Ask the corpus</h4>'
+  +'<div class="lab-actions">'
+  +'<button class="btn" data-rag-q="How does state redraw views?">How does state redraw views?</button>'
+  +'<button class="btn" data-rag-q="How do I make a model smaller to fit memory?">Make a model smaller / memory</button>'
+  +'<button class="btn" data-rag-q="What stops too many requests flooding the API?">Too many requests flooding</button></div>'
+  +'<label class="text-sm font-semibold block mt-4">Or type your own question'
+  +'<input type="text" id="ragQuery" class="mt-1" value="How does state redraw views?"></label>'
+  +'<div class="lab-actions"><button class="btn btn-primary" id="ragRun">Retrieve top 3 chunks</button></div>'
+  +'<div id="ragOut" aria-live="polite"></div>'
+  +'</div></div>'+quizHTML(lab.id);
+ function chunks(size){
+  var out=[],overlap=Math.floor(size/5);
+  docs.forEach(function(d){
+   var words=d.text.split(/\s+/);
+   for(var i=0;i<words.length;i+=Math.max(1,size-overlap)){
+    out.push({doc:d.title,text:words.slice(i,i+size).join(' ')});
+    if(i+size>=words.length)break;
+   }
+  });
+  return out;
+ }
+ function run(){
+  var size=+$('#ragSize').value;
+  $('#ragSizeVal').textContent=size;
+  var q=terms($('#ragQuery').value);
+  var scored=chunks(size).map(function(c){
+   var ct=terms(c.text),matched=q.filter(function(w){return ct.indexOf(w)>-1;});
+   return{doc:c.doc,text:c.text,matched:matched,
+    score:matched.length/Math.sqrt(Math.max(1,c.text.split(/\s+/).length))};
+  }).sort(function(a,b){return b.score-a.score;});
+  var top=scored.slice(0,3);
+  $('#ragOut').innerHTML='<p class="body mt-4"><strong>'+scored.length+' chunks</strong> at '+size
+   +' words each. Top 3 for “'+esc($('#ragQuery').value)+'”:</p>'
+   +top.map(function(c,i){
+     return '<div class="lab-note" style="'+(i===0?'border-color:var(--ml)':'')+'">'
+      +'<strong>#'+(i+1)+' · '+esc(c.doc)+' · score '+c.score.toFixed(2)+'</strong>'
+      +(c.matched.length?' · matched: '+esc(c.matched.join(', ')):' · no term overlap')
+      +'<br>'+esc(c.text)+'</div>';}).join('')
+   +'<p class="body mt-3">The model would now answer using only these chunks — that constraint is what makes RAG '
+   +'grounded instead of hallucinating. Drag chunk size to 60 and re-run: ranking gets vaguer as chunks mix topics.</p>';
+ }
+ document.querySelectorAll('[data-rag-q]').forEach(function(b){
+  b.onclick=function(){$('#ragQuery').value=b.getAttribute('data-rag-q');run();};});
+ $('#ragRun').onclick=run;
+ $('#ragSize').addEventListener('input',run);
+ run();
+}
+/*SHA256-START*/
+function sha256Hex(str){
+ var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+  0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+  0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+  0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+  0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+  0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+  0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+  0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+ var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+ var bytes;
+ if(typeof TextEncoder!=='undefined')bytes=Array.from(new TextEncoder().encode(str));
+ else{bytes=[];for(var i=0;i<str.length;i++)bytes.push(str.charCodeAt(i)&0xff);}
+ var bitLen=bytes.length*8;
+ bytes.push(0x80);
+ while(bytes.length%64!==56)bytes.push(0);
+ for(var s=7;s>=0;s--)bytes.push(Math.floor(bitLen/Math.pow(2,s*8))&0xff);
+ function rotr(x,n){return (x>>>n)|(x<<(32-n));}
+ for(var block=0;block<bytes.length;block+=64){
+  var w=new Array(64);
+  for(var t=0;t<16;t++){
+   w[t]=(bytes[block+t*4]<<24)|(bytes[block+t*4+1]<<16)|(bytes[block+t*4+2]<<8)|bytes[block+t*4+3];
+  }
+  for(t=16;t<64;t++){
+   var s0=rotr(w[t-15],7)^rotr(w[t-15],18)^(w[t-15]>>>3);
+   var s1=rotr(w[t-2],17)^rotr(w[t-2],19)^(w[t-2]>>>10);
+   w[t]=(w[t-16]+s0+w[t-7]+s1)|0;
+  }
+  var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+  for(t=0;t<64;t++){
+   var S1=rotr(e,6)^rotr(e,11)^rotr(e,25);
+   var ch=(e&f)^(~e&g);
+   var temp1=(h+S1+ch+K[t]+w[t])|0;
+   var S0=rotr(a,2)^rotr(a,13)^rotr(a,22);
+   var maj=(a&b)^(a&c)^(b&c);
+   var temp2=(S0+maj)|0;
+   h=g;g=f;f=e;e=(d+temp1)|0;d=c;c=b;b=a;a=(temp1+temp2)|0;
+  }
+  H=[(H[0]+a)|0,(H[1]+b)|0,(H[2]+c)|0,(H[3]+d)|0,(H[4]+e)|0,(H[5]+f)|0,(H[6]+g)|0,(H[7]+h)|0];
+ }
+ return H.map(function(x){
+  return ('00000000'+(x>>>0).toString(16)).slice(-8);}).join('');
+}
+/*SHA256-END*/
+function renderHashingLab(lab,body){
+ var stored=null;
+ body.innerHTML=
+  '<div class="lab-cols"><div>'
+  +'<h4>Predict first</h4><p class="body">Hash the same password twice with no salt — identical output, every time. '
+  +'That determinism is perfect for file integrity and terrible for passwords: attackers precompute rainbow tables. '
+  +'A unique random <strong>salt</strong> per user breaks precomputation.</p>'
+  +'<label class="text-sm font-semibold block mt-4">Password (demo only — never type a real one)'
+  +'<input type="text" id="hashPw" class="mt-1" value="correct horse battery staple"></label>'
+  +'<label class="text-sm font-semibold block mt-3">Salt'
+  +'<input type="text" id="hashSalt" class="mt-1" value="" placeholder="(empty = no salt)"></label>'
+  +'<div class="lab-actions"><button class="btn btn-primary" id="hashRun">Compute SHA-256</button>'
+  +'<button class="btn" id="hashSaltBtn">Generate random salt</button></div>'
+  +'<div id="hashOut" aria-live="polite"></div>'
+  +'</div><div><h4>Verify like a login server</h4>'
+  +'<p class="body">Store the salted hash, then try to log in. The server never decrypts anything — '
+  +'it re-hashes your attempt with the stored salt and compares.</p>'
+  +'<div class="lab-actions"><button class="btn" id="hashStore">Store current hash + salt</button></div>'
+  +'<label class="text-sm font-semibold block mt-3">Login attempt'
+  +'<input type="text" id="hashAttempt" class="mt-1" value="correct horse battery staple"></label>'
+  +'<div class="lab-actions"><button class="btn btn-primary" id="hashVerify">Verify attempt</button></div>'
+  +'<div id="hashVerifyOut" aria-live="polite"></div>'
+  +'<div class="lab-note"><strong>Production rule:</strong> passwords get Argon2id or bcrypt (slow + memory-hard) '
+  +'with a unique salt, stored via Keychain/Secure Enclave on device. SHA-256 here teaches the mechanism; '
+  +'its speed is exactly why it must not store passwords.</div>'
+  +'</div></div>'+quizHTML(lab.id);
+ function currentHash(){return sha256Hex($('#hashSalt').value+$('#hashPw').value);}
+ $('#hashRun').onclick=function(){
+  var salt=$('#hashSalt').value;
+  $('#hashOut').innerHTML='<div class="lab-note"><strong>SHA-256('
+   +(salt?'salt + password':'password')+'):</strong><br><code style="word-break:break-all">'
+   +currentHash()+'</code><br>'
+   +(salt?'Change one character of the salt and the whole fingerprint changes — that avalanche effect is the point.'
+     :'Run it again: identical. So is every attacker\'s precomputed table for this password.')
+   +'</div>';
+ };
+ $('#hashSaltBtn').onclick=function(){
+  var hex='';
+  if(window.crypto&&crypto.getRandomValues){
+   var arr=new Uint8Array(8);crypto.getRandomValues(arr);
+   hex=Array.from(arr).map(function(x){return ('0'+x.toString(16)).slice(-2);}).join('');
+  }else{
+   for(var i=0;i<16;i++)hex+='0123456789abcdef'[Math.floor(Math.random()*16)];
+  }
+  $('#hashSalt').value=hex;
+  $('#hashOut').innerHTML='<div class="lab-note">Random salt generated: <code>'+hex
+   +'</code>. In production this is generated per user and stored next to the hash — salts are not secret.</div>';
+ };
+ $('#hashStore').onclick=function(){
+  stored={salt:$('#hashSalt').value,hash:currentHash()};
+  $('#hashVerifyOut').innerHTML='<div class="lab-note"><strong>Stored:</strong> salt <code>'
+   +esc(stored.salt||'(none)')+'</code><br>hash <code style="word-break:break-all">'+stored.hash
+   +'</code><br>The password itself is nowhere in storage.</div>';
+ };
+ $('#hashVerify').onclick=function(){
+  if(!stored){
+   $('#hashVerifyOut').innerHTML='<div class="lab-note">Store a hash first, then verify an attempt against it.</div>';
+   return;
+  }
+  var attempt=sha256Hex(stored.salt+$('#hashAttempt').value);
+  var ok=attempt===stored.hash;
+  $('#hashVerifyOut').innerHTML='<div class="lab-note" style="border-color:'+(ok?'var(--cyber)':'#FF453A')+'">'
+   +'<strong>'+(ok?'Access granted.':'Access denied.')+'</strong> '
+   +(ok?'Re-hashing the attempt with the stored salt reproduced the stored hash exactly.'
+     :'The attempt hashes to something else entirely — one wrong character, completely different fingerprint.')
+   +'</div>';
+ };
+}
+
+/* --- init + chapter drawer links --- */
+renderLabFilters();
+renderLabGrid();
+renderLabProgress();
+window.renderLinkedLabs=function(chapterId){
+ var host=document.getElementById('linkedLabs');
+ if(!host)return;
+ var labs=LABS_HUB.filter(function(l){return l.chapter===chapterId;});
+ if(!labs.length){host.innerHTML='';return;}
+ host.innerHTML='<h3 class="text-lg font-extrabold mt-9">Labs for this chapter</h3>'
+  +'<p class="text-sm mt-1" style="color:var(--muted)">Same discipline as everywhere on this path: predict → run → explain → check.</p>'
+  +'<div class="flex flex-col gap-2 mt-3">'
+  +labs.map(function(l){
+    return '<button class="skill" data-lab-link="'+l.id+'"><span class="box" style="'
+     +(labDone.has(l.id)?'background:var(--cyber);border-color:transparent;color:#fff':'')+'">✓</span>'
+     +'<span class="lbl text-[15px] font-medium flex-1">'+esc(l.title)
+     +'<span class="block text-xs font-bold mt-1" style="color:var(--faint)">'+l.type.toUpperCase()+' · '+l.week.toUpperCase()+' · '+l.mins.toUpperCase()+' · tap to open the lab</span></span></button>';}).join('')
+  +'</div>';
+ host.querySelectorAll('[data-lab-link]').forEach(function(b){
+  b.onclick=function(){
+   var id=b.getAttribute('data-lab-link');
+   if(window.closeDrawer)closeDrawer();
+   document.getElementById('labs').scrollIntoView({behavior:'smooth'});
+   setTimeout(function(){openLab(id,true);},350);
+  };});
+};
 })();
 </script>
 </body>
